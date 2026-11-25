@@ -231,7 +231,7 @@ internal class Program
                 "-r", "win-x64",
                 "-p:SelfContained=true",
                 "-p:PublishProfile=win-x64.pubxml",
-                "-p:WindowsAppSDKSelfContained=true"
+                "-p:BuildWinUITestsSelfContained=true"
             ]);
         }
         else if (testPlatform == "mauiwinui")

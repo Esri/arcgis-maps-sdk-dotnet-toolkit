@@ -1,10 +1,10 @@
 if ([string]::IsNullOrWhiteSpace($env:WORKSPACE)) {
-  Write-Error 'WORKSPACE environment variable is not set. Please set it to the root of your workspace.'
-  exit 1
+    Write-Error 'WORKSPACE environment variable is not set. Please set it to the root of your workspace.'
+    exit 1
 }
 
 if (!(Test-Path -LiteralPath $env:WORKSPACE -PathType Container)) {
-  New-Item -Path $env:WORKSPACE -ItemType Directory -ErrorAction Stop | Out-Null
+    New-Item -Path $env:WORKSPACE -ItemType Directory -ErrorAction Stop | Out-Null
 }
 
 if ([string]::IsNullOrWhiteSpace($env:DOTNET_VERSION)) {
@@ -33,12 +33,12 @@ else {
     $dotnet_exe = Join-Path $dotnet_install_folder 'dotnet.exe'
 
     if ([string]::IsNullOrWhiteSpace($env:DOTENT_CACHE_FOLDER) -or !(Test-Path -Path $dotnet_exe)) {
-    $installerPath = Join-Path $env:WORKSPACE 'dotnet-install.ps1'
-    & curl.exe -fsSL https://dot.net/v1/dotnet-install.ps1 -o $installerPath
-    & $installerPath -Version $dotnet_version -InstallDir $dotnet_install_folder -NoPath
-    if ($LASTEXITCODE -ne 0) {
-        exit 1
-    }
+        $installerPath = Join-Path $env:WORKSPACE 'dotnet-install.ps1'
+        & curl.exe -fsSL https://dot.net/v1/dotnet-install.ps1 -o $installerPath
+        & $installerPath -Version $dotnet_version -InstallDir $dotnet_install_folder -NoPath
+        if ($LASTEXITCODE -ne 0) {
+            exit 1
+        }
 
         Write-Host "Dotnet installed at $dotnet_exe`n"
     }
