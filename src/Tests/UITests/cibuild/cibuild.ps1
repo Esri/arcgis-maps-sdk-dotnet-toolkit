@@ -49,6 +49,6 @@ else {
 
 $env:DOTNET_ROOT = [System.IO.Path]::GetDirectoryName($dotnet_exe)
 
-$test_script = Join-Path $PSScriptRoot 'uitest-installer.cs' 
+$test_script = Join-Path $PSScriptRoot '../uitestutil.cs' 
 & $dotnet_exe $test_script $args
 
