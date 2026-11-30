@@ -766,11 +766,8 @@ internal class AppiumEnvironment : IDisposable
     {
         public override string Name => "android";
 
-        public override async Task<InstalledDependency> Install(IReadOnlyDictionary<string, InstalledDependency> installed)
+        public override Task<InstalledDependency> Install(IReadOnlyDictionary<string, InstalledDependency> installed)
         {
-            if (!TryGetVersion(installed, out var version) || string.IsNullOrWhiteSpace(version))
-                throw new InvalidOperationException("Could not get desired bundletool version to install");
-
             var acceptLicenses = string.Equals(
                 Environment.GetEnvironmentVariable("AcceptAndroidSDKLicenses")?.Trim(),
                 "true",
@@ -796,32 +793,13 @@ internal class AppiumEnvironment : IDisposable
                 $"-p:JavaSdkDirectory={jdkDirectory}",
                 $"-p:AndroidSdkDirectory={androidSdkDirectory}"
             ]);
-            var bundletoolDirectory = Path.Join(AppEnvironment.Workspace, "bundletool");
-            var bundletoolPath = Path.Join(bundletoolDirectory, "bundletool.jar");
-            Directory.CreateDirectory(bundletoolDirectory);
-            Console.WriteLine($"\nInstalling bundletool {version}...");
-            using (var httpClient = new HttpClient())
-            using (var response = await httpClient.GetAsync($"https://github.com/google/bundletool/releases/download/{version}/bundletool-all-{version}.jar"))
-            {
-                response.EnsureSuccessStatusCode();
-                using var output = File.Create(bundletoolPath);
-                await response.Content.CopyToAsync(output);
-            }
-            if (!OperatingSystem.IsWindows())
-            {
-                // Appium locates the JAR using an executable lookup on PATH.
-                File.SetUnixFileMode(bundletoolPath, File.GetUnixFileMode(bundletoolPath) |
-                    UnixFileMode.UserExecute | UnixFileMode.GroupExecute | UnixFileMode.OtherExecute);
-            }
-
-            var dependency = new InstalledDependency(version, info: new()
+            var dependency = new InstalledDependency(info: new()
             {
                 ["java-home"] = jdkDirectory,
-                ["android-home"] = androidSdkDirectory,
-                ["bundletool-path"] = bundletoolPath
+                ["android-home"] = androidSdkDirectory
             });
             Restore(dependency);
-            return dependency;
+            return Task.FromResult(dependency);
         }
 
         public override void Restore(InstalledDependency installed)
@@ -831,16 +809,15 @@ internal class AppiumEnvironment : IDisposable
                 if (!Directory.Exists(installed.Info![key]))
                     throw new DirectoryNotFoundException($"An installed dependency is missing: '{installed.Info[key]}'. Run clean before reinstalling.");
             }
-            var bundletoolPath = installed.Info!["bundletool-path"];
-            if (!File.Exists(bundletoolPath))
-                throw new FileNotFoundException("An installed dependency is missing. Run clean before reinstalling.", bundletoolPath);
             Environment.SetEnvironmentVariable("JAVA_HOME", installed.Info!["java-home"]);
             Environment.SetEnvironmentVariable("ANDROID_HOME", installed.Info["android-home"]);
-            Environment.SetEnvironmentVariable("PATH", $"{Path.GetDirectoryName(bundletoolPath)}{Path.PathSeparator}{Environment.GetEnvironmentVariable("PATH")}");
         }
 
         public override bool TryGetVersion(IReadOnlyDictionary<string, InstalledDependency> installed, out string? version)
-            => AppEnvironment.TryReadYamlVersion("bundletool-version", out version);
+        {
+            version = null;
+            return true;
+        }
     }
 
     class WdaDependency(AppiumEnvironment environment) : TestDependency(environment)
