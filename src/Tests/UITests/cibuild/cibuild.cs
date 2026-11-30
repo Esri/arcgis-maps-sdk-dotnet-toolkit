@@ -730,6 +730,20 @@ internal class AppiumEnvironment : IDisposable
 
         public override Task<InstalledDependency> Install(IReadOnlyDictionary<string, InstalledDependency> installed)
         {
+            var acceptLicenses = string.Equals(
+                Environment.GetEnvironmentVariable("AcceptAndroidSDKLicenses")?.Trim(),
+                "true",
+                StringComparison.OrdinalIgnoreCase);
+            if (!acceptLicenses)
+            {
+                Console.WriteLine("Review the Android SDK license terms: https://developer.android.com/studio/terms");
+                Console.Write("Do you accept the Android SDK licenses? [y/N]: ");
+                var response = Console.ReadLine()?.Trim();
+                if (!string.Equals(response, "y", StringComparison.OrdinalIgnoreCase) &&
+                    !string.Equals(response, "yes", StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidOperationException("Android SDK licenses must be accepted before installation. Set AcceptAndroidSDKLicenses=true to accept them without a prompt.");
+            }
+
             var jdkDirectory = Path.Join(AppEnvironment.Workspace, "jdk");
             var androidSdkDirectory = Path.Join(AppEnvironment.Workspace, "android-sdk");
             var appPath = Path.Join(AppEnvironment.ToolkitSrc, "Tests", "UITests", "Toolkit.UITests.Maui.App", "Toolkit.UITests.Maui.App.csproj");
