@@ -10,6 +10,7 @@ using ClickEventArgs = System.Windows.RoutedEventArgs;
 using Esri.ArcGISRuntime.Geometry;
 using Esri.ArcGISRuntime.Mapping;
 using Esri.ArcGISRuntime;
+using Esri.ArcGISRuntime.UI;
 
 namespace Toolkit.UITests.App.TestPages;
 
@@ -21,6 +22,15 @@ public partial class SearchViewControlMap : TestPage
 
         var map = new Esri.ArcGISRuntime.Mapping.Map(BasemapStyle.ArcGISImagery);
         MyMapView.Map = map;
+        MyMapView.DrawStatusChanged += MyMapView_DrawStatusChanged;
+    }
+
+    private void MyMapView_DrawStatusChanged(object? sender, DrawStatusChangedEventArgs e)
+    {
+        if (e.Status != DrawStatus.Completed)
+            MapNavigationCompletedText.Text = "Drawing";
+        else
+            MapNavigationCompletedText.Text = "Draw complete";
     }
 
     private void UpdateViewpointExtentToUSA_Click(object sender, ClickEventArgs e)
