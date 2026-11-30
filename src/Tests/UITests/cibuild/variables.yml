@@ -1,4 +1,5 @@
 dotnet-version: "10.0.404"
 node-version: "26.13.1"
+bundletool-version: "1.18.3"
 windows-sdk-version: "10.0.19041.0"
 wda-github-tag: "v16.15.3"
