@@ -16,11 +16,17 @@ internal class Program
     {
         try
         {
-            var workspace = Path.GetFullPath(Helpers.GetRequiredEnvironmentPath("WORKSPACE"));
+            string workspace;
+            if (Environment.GetEnvironmentVariable("WORKSPACE") is string envWs && envWs != string.Empty)
+                workspace = envWs;
+            else if (AppContext.GetData("EntryPointFileDirectoryPath") is string entry && entry != string.Empty)
+                workspace = Path.GetFullPath(Path.Join(entry, "../workspace"));
+            else
+                throw new ArgumentException("Could not read WORKSPACE environment variable or cibuild.cs file location");
             using var appEnv = new AppiumEnvironment(workspace);
 
             if (args.Length < 1)
-                throw new ArgumentException($"Must pass at least one argument (clean, run, install)");
+                throw new ArgumentException($"Must pass at least one argument (clean, run, install, appium)");
 
             if (args[0] == "clean")
             {
@@ -39,6 +45,11 @@ internal class Program
                     throw new ArgumentException($"Must pass workload id after install");
 
                 await appEnv.Install(args[1]);
+            }
+            else if (args[0] == "appium")
+            {
+                await appEnv.Install("appium");
+                await appEnv.RunAppium("appium", background: false, additionalArgs: args[1..]);
             }
             else
             {
@@ -300,7 +311,7 @@ internal class Program
 #region AppiumEnvironment
 internal class AppiumEnvironment : IDisposable
 {
-    private const string _dependenciesInstallDir = ".uitest";
+    private const string _dependenciesInstallDir = "test-deps";
     private const string _stateFileName = "installed.json";
 
     // Variables for killing appium afterwards
@@ -322,7 +333,7 @@ internal class AppiumEnvironment : IDisposable
         Console.CancelKeyPress += OnCancelKeyPress;
     }
 
-    public async Task RunAppium(string workloadId)
+    public async Task RunAppium(string workloadId, bool background = true, string[]? additionalArgs = null)
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
         if (_appiumProcess != null)
@@ -331,6 +342,18 @@ internal class AppiumEnvironment : IDisposable
         var nodeExe = GetRequiredInfo(_installed, "node", "node-exe");
         var appiumEntry = GetRequiredInfo(_installed, "appium", "appium-entry");
         Console.WriteLine("\nStarting appium...");
+        if (!background)
+        {
+            _appiumProcess = Process.Start(new ProcessStartInfo(nodeExe, [appiumEntry, .. (additionalArgs ?? [])])
+            {
+                UseShellExecute = false
+            }) ?? throw new InvalidOperationException("Failed to start Appium.");
+            await _appiumProcess.WaitForExitAsync();
+            if (_appiumProcess.ExitCode != 0)
+                throw new InvalidOperationException($"Appium exited with code {_appiumProcess.ExitCode}.");
+            return;
+        }
+
         _appiumProcess = Helpers.RunBinaryBackground(
             nodeExe,
             $"\"{appiumEntry}\"",
@@ -450,6 +473,9 @@ internal class AppiumEnvironment : IDisposable
         var wda = new WdaDependency(this);
         var workloads = new Dictionary<string, IReadOnlyList<TestDependency>>
         {
+            ["appium"] = OperatingSystem.IsWindows()
+                ? [paths, node, appium, winDriver, androidDriver]
+                : [paths, node, appium, macDriver, iosDriver, androidDriver],
             ["windows"] = [paths, nuget, node, appium, winDriver],
             ["maui-windows"] = [paths, nuget, maui, node, appium, winDriver],
             ["maui-android"] = [paths, nuget, maui, node, appium, androidDriver, koffi, android],
@@ -559,7 +585,7 @@ internal class AppiumEnvironment : IDisposable
             if (!TryGetVersion(installed, out var version) || string.IsNullOrWhiteSpace(version))
                 throw new Exception("Could not get desired node.js version to install");
 
-            var workspace = Path.Join(AppEnvironment.Workspace, ".node");
+            var workspace = Path.Join(AppEnvironment.Workspace, "node");
             var nodePlatform = OperatingSystem.IsWindows() ? "win-x64" : "darwin-arm64";
             var nodeRoot = $"node-v{version}-{nodePlatform}";
             var nodeDir = OperatingSystem.IsWindows() ? Path.Join(workspace, nodeRoot) : Path.Join(workspace, nodeRoot, "bin");
@@ -628,8 +654,8 @@ internal class AppiumEnvironment : IDisposable
         public override Task<InstalledDependency> Install(IReadOnlyDictionary<string, InstalledDependency> installed)
         {
             var npmExe = AppiumEnvironment.GetRequiredInfo(installed, "node", "npm-exe");
-            var workspace = Path.Join(AppEnvironment.Workspace, ".node");
-            var appiumHome = Path.Join(AppEnvironment.Workspace, ".appium");
+            var workspace = Path.Join(AppEnvironment.Workspace, "node");
+            var appiumHome = Path.Join(AppEnvironment.Workspace, "appium");
             Helpers.RunBinary(npmExe, ["install", "appium", "--prefix", workspace]);
             var dependency = new InstalledDependency(info: new()
             {
@@ -711,7 +737,7 @@ internal class AppiumEnvironment : IDisposable
         public override Task<InstalledDependency> Install(IReadOnlyDictionary<string, InstalledDependency> installed)
         {
             var npmExe = GetRequiredInfo(installed, "node", "npm-exe");
-            Helpers.RunBinary(npmExe, ["install", "koffi", "--prefix", Path.Join(AppEnvironment.Workspace, ".node")]);
+            Helpers.RunBinary(npmExe, ["install", "koffi", "--prefix", Path.Join(AppEnvironment.Workspace, "node")]);
             return Task.FromResult(new InstalledDependency());
         }
 
@@ -902,7 +928,7 @@ internal class AppiumEnvironment : IDisposable
             mappings!.AppendChild(config.CreateElement("clear"));
             config.Save(configFile);
 
-            var nugetDir = Path.Join(AppEnvironment.ToolkitSrc, ".nuget");
+            var nugetDir = Path.Join(AppEnvironment.ToolkitSrc, "nuget");
             _ = TryGetVersion(installed, out var version);
             var dependency = new InstalledDependency(
                 version: version,
@@ -1006,9 +1032,11 @@ internal class AppiumEnvironment : IDisposable
     #region Appium
     public static void KillAppium(Process appiumProcess, List<string> appiumStandardOutput, List<string> appiumStandardError)
     {
-        Console.WriteLine("\nKilling appium...");
-
-        appiumProcess.Kill(entireProcessTree: true);
+        if (!appiumProcess.HasExited)
+        {
+            Console.WriteLine("\nKilling appium...");
+            appiumProcess.Kill(entireProcessTree: true);
+        }
         appiumProcess.WaitForExit();
 
         if (Environment.GetEnvironmentVariable("PRINT_APPIUM_LOGS")?.ToLower() == "true") {
