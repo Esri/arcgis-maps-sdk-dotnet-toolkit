@@ -323,7 +323,7 @@ internal class Program
 #region AppiumEnvironment
 internal class AppiumEnvironment : IDisposable
 {
-    private const string _dependenciesInstallDir = ".uitest";
+    private const string _dependenciesInstallDir = "test-deps";
     private const string _stateFileName = "installed.json";
 
     // Variables for killing appium afterwards
@@ -597,7 +597,7 @@ internal class AppiumEnvironment : IDisposable
             if (!TryGetVersion(installed, out var version) || string.IsNullOrWhiteSpace(version))
                 throw new Exception("Could not get desired node.js version to install");
 
-            var workspace = Path.Join(AppEnvironment.Workspace, ".node");
+            var workspace = Path.Join(AppEnvironment.Workspace, "node");
             var nodePlatform = OperatingSystem.IsWindows() ? "win-x64" : "darwin-arm64";
             var nodeRoot = $"node-v{version}-{nodePlatform}";
             var nodeDir = OperatingSystem.IsWindows() ? Path.Join(workspace, nodeRoot) : Path.Join(workspace, nodeRoot, "bin");
@@ -666,8 +666,8 @@ internal class AppiumEnvironment : IDisposable
         public override Task<InstalledDependency> Install(IReadOnlyDictionary<string, InstalledDependency> installed)
         {
             var npmExe = AppiumEnvironment.GetRequiredInfo(installed, "node", "npm-exe");
-            var workspace = Path.Join(AppEnvironment.Workspace, ".node");
-            var appiumHome = Path.Join(AppEnvironment.Workspace, ".appium");
+            var workspace = Path.Join(AppEnvironment.Workspace, "node");
+            var appiumHome = Path.Join(AppEnvironment.Workspace, "appium");
             Helpers.RunBinary(npmExe, ["install", "appium", "--prefix", workspace]);
             var dependency = new InstalledDependency(info: new()
             {
@@ -749,7 +749,7 @@ internal class AppiumEnvironment : IDisposable
         public override Task<InstalledDependency> Install(IReadOnlyDictionary<string, InstalledDependency> installed)
         {
             var npmExe = GetRequiredInfo(installed, "node", "npm-exe");
-            Helpers.RunBinary(npmExe, ["install", "koffi", "--prefix", Path.Join(AppEnvironment.Workspace, ".node")]);
+            Helpers.RunBinary(npmExe, ["install", "koffi", "--prefix", Path.Join(AppEnvironment.Workspace, "node")]);
             return Task.FromResult(new InstalledDependency());
         }
 
@@ -941,7 +941,7 @@ internal class AppiumEnvironment : IDisposable
             mappings!.AppendChild(config.CreateElement("clear"));
             config.Save(configFile);
 
-            var nugetDir = Path.Join(AppEnvironment.ToolkitSrc, ".nuget");
+            var nugetDir = Path.Join(AppEnvironment.ToolkitSrc, "nuget");
             _ = TryGetVersion(installed, out var version);
             var dependency = new InstalledDependency(
                 version: version,

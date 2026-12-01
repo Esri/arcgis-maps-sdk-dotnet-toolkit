@@ -24,7 +24,7 @@ if (![string]::IsNullOrWhiteSpace($env:DOTNET_EXE)) {
 else {
     # Install the requested dotnet version if it is not already present.
     if ([string]::IsNullOrWhiteSpace($env:DOTENT_CACHE_FOLDER)) {
-        $dotnet_install_folder = Join-Path $env:WORKSPACE '.dotnet'
+        $dotnet_install_folder = Join-Path $env:WORKSPACE 'dotnet'
     }
     else {
         $dotnet_install_folder = Join-Path $env:DOTENT_CACHE_FOLDER $dotnet_version
