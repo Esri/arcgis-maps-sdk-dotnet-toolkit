@@ -90,7 +90,7 @@ public class SearchViewCustomization : AppiumTestBase
         }
 
         // Check the text values
-        var noResultsMessageElement = FindElementByText(expected.NoResultsMessage);
+        var noResultsMessageElement = FindElementByText(expected.NoResultsMessage, DefaultTimeout);
         Assert.IsTrue(noResultsMessageElement.Displayed, $"Expected the no results message to be visible and equal to {expected.Type} value.");
 
         FindElement("ClearSearchButton").Click();
@@ -364,6 +364,9 @@ public class SearchViewCustomization : AppiumTestBase
     {
         // Enter text to show the clear search button
         SubmitText(FindElement("QueryEntry", DefaultTimeout), "testSearchview");
+
+        // At least on windows, SubmitText can return before the input is completed
+        await Task.Delay(1000);
     }
 
     private async Task ShowRepeatSearchHereButton()
