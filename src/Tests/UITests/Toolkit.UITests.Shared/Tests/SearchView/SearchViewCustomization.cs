@@ -90,7 +90,7 @@ public class SearchViewCustomization : AppiumTestBase
         }
 
         // Check the text values
-        var noResultsMessageElement = FindElementByText(expected.NoResultsMessage);
+        var noResultsMessageElement = FindElementByText(expected.NoResultsMessage, DefaultTimeout);
         Assert.IsTrue(noResultsMessageElement.Displayed, $"Expected the no results message to be visible and equal to {expected.Type} value.");
 
         FindElement("ClearSearchButton").Click();
@@ -364,6 +364,9 @@ public class SearchViewCustomization : AppiumTestBase
     {
         // Enter text to show the clear search button
         SubmitText(FindElement("QueryEntry", DefaultTimeout), "testSearchview");
+
+        // At least on windows, SubmitText can return before the input is completed
+        await Task.Delay(1000);
     }
 
     private async Task ShowRepeatSearchHereButton()
@@ -371,12 +374,14 @@ public class SearchViewCustomization : AppiumTestBase
         // Zoom to the extent of Colorado so the entered query returns expected category suggestions and results.
         FindElement("UpdateViewpointExtentToColorado", DefaultTimeout).Click();
         SubmitText(FindElement("QueryEntry"), "airport");
+        await Task.Delay(1000); // submit text lag windows
         var selectSuggestion = FindElementByName("Airport", DefaultTimeout);
         selectSuggestion.Click();
-        // After selecting a result, SearchView starts auto-navigation and sets IgnoreAreaChangesFlag.
-        // The flag remains set while navigation is awaited and for an additional 1s delay before it is cleared.
-        // If automation pans during that window, requery eligibility updates are ignored and RepeatSearchHereButton may never appear.
-        await Task.Delay(2000);
+
+        // On both Maui and Windows, HandleSelectedResultChanged waits for zoom in to complete plus an extra second before allowing repeat search here to be reevaluated.
+        ElementExistsByName("Draw complete", TimeSpan.FromSeconds(5));
+        await Task.Delay(1500);
+
         // Move the map to a new location so the previous search can be repeated in the new visible extent.
         FindElement("UpdateViewpointExtentToOntario").Click();
     }
@@ -389,6 +394,10 @@ public class SearchViewCustomization : AppiumTestBase
         // Zoom to the extent of Colorado so the entered query returns expected category suggestions and results.
         FindElement("UpdateViewpointExtentToColorado", timeout).Click();
         SubmitText(FindElement("QueryEntry", timeout), "airport");
+#if WINDOWS_TEST
+        // On windows SubmitText can return before text entry is actually complete
+        await Task.Delay(1000);
+#endif
         var selectSuggestion = FindElementByName("Airport", timeout);
         selectSuggestion.Click();
     }

@@ -22,6 +22,7 @@
                     <Button x:Name="UpdateViewpointExtentToUSA" Text="Update Viewpoint to USA" Padding="1" Clicked="UpdateViewpointExtentToUSA_Click" AutomationId="UpdateViewpointExtentToUSA"/>
                     <Button x:Name="UpdateViewpointExtentToOntario" Text="Update Viewpoint to Ontario" Padding="1" Clicked="UpdateViewpointExtentToOntario_Click" AutomationId="UpdateViewpointExtentToOntario"/>
                     <Button x:Name="UpdateViewpointExtentToColorado" Text="Update Viewpoint to Colorado" Padding="1" Clicked="UpdateViewpointExtentToColorado_Click" AutomationId="UpdateViewpointExtentToColorado"/>
+                    <Label x:Name="MapNavigationCompletedText" AutomationId="MapNavigationCompletedText" LineBreakMode="TailTruncation" />
                 </StackLayout>
             </Border>
             <toolkit:SearchView Grid.Column="1" GeoView="{Binding Source={x:Reference MyMapView}}" HorizontalOptions="End" />

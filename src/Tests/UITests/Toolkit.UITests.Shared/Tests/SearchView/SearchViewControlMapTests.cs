@@ -53,6 +53,9 @@ public class SearchViewControlMapTests : AppiumTestBase
         Assert.IsTrue(ElementExistsByText("Ontario International Airport", TimeSpan.FromSeconds(5)), $"Callout title \"Ontario International Airport\" not found.");
         Assert.IsTrue(ElementExistsByText("Ontario, California", TimeSpan.FromSeconds(5)), $"Callout description \"Ontario, California\" not found.");
 
+        // Wait for viewpoint change to complete
+        ElementExistsByName("Draw complete", TimeSpan.FromSeconds(5));
+
         // Verify selecting the suggestion zoomed the map to the expected scale range.
         var scaleText = GetLabelText(FindElement("ScaleTextBlock"));
 
@@ -71,6 +74,11 @@ public class SearchViewControlMapTests : AppiumTestBase
 
         // Enter a partial category name to trigger category suggestions.
         SubmitText(FindElement("QueryEntry"), "rest");
+
+#if WINDOWS_TEST
+        // On windows SubmitText can return before entry is completed
+        await Task.Delay(1000);
+#endif
 
         // Verify the clear button appears once text has been entered.
         Assert.IsTrue(ElementExistsById("ClearSearchButton", TimeSpan.FromSeconds(5)), "Expected clear search button to be visible after starting to enter the query");
@@ -129,6 +137,10 @@ public class SearchViewControlMapTests : AppiumTestBase
         // After selecting a result, the results list should be hidden and repeat search should not be shown yet.
         Assert.IsFalse(ElementExistsById("SearchResultsList"));
         Assert.IsFalse(ElementExistsById("RepeatSearchHereButton"), "Expected 'Repeat Search Here' button to be hidden initially");
+
+        // On both Maui and Windows, HandleSelectedResultChanged waits for zoom in to complete plus an extra second before allowing repeat search here to be reevaluated.
+        ElementExistsByName("Draw complete", TimeSpan.FromSeconds(5));
+        await Task.Delay(1500);
 
         // Move the map to a new location so the previous search can be repeated in the new visible extent.
         FindElement("UpdateViewpointExtentToOntario").Click();

@@ -32,8 +32,17 @@ public partial class SearchViewCustomization : TestPage
         InitializeComponent();
 
         MyMapView.Map = new Esri.ArcGISRuntime.Mapping.Map(BasemapStyle.ArcGISImagery);
+        MyMapView.DrawStatusChanged += MyMapView_DrawStatusChanged;
         MySearchView.GeoView = MyMapView;
         UpdateEventText();
+    }
+
+    private void MyMapView_DrawStatusChanged(object? sender, DrawStatusChangedEventArgs e)
+    {
+        if (e.Status != DrawStatus.Completed)
+            MapNavigationCompletedText.Text = "Drawing";
+        else
+            MapNavigationCompletedText.Text = "Draw complete";
     }
 
     private void AddEventTestSourceButton_Click(object sender, ClickEventArgs e)
