@@ -36,6 +36,7 @@
                         Content="Update Viewpoint to Colorado"
                         Click="UpdateViewpointExtentToColorado_Click"
                         AutomationProperties.AutomationId="UpdateViewpointExtentToColorado"/>
+                <TextBlock x:Name="MapNavigationCompletedText" AutomationProperties.AutomationId="MapNavigationCompletedText" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
                 
                 <Button x:Name="AddEventTestSourceButton"
                         Content="Add Event Test Source"

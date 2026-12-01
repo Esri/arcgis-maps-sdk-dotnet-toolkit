@@ -46,6 +46,7 @@
                     AutomationId="UpdateViewpointExtentToColorado"
                     Text="Update Viewpoint to Colorado"
                     Clicked="UpdateViewpointExtentToColorado_Click" />
+                    <Label x:Name="MapNavigationCompletedText" AutomationId="MapNavigationCompletedText" LineBreakMode="TailTruncation" />
 
                     <Button
                     x:Name="AddEventTestSourceButton"
