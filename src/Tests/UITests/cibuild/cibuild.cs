@@ -16,11 +16,17 @@ internal class Program
     {
         try
         {
-            var workspace = Path.GetFullPath(Helpers.GetRequiredEnvironmentPath("WORKSPACE"));
+            string workspace;
+            if (Environment.GetEnvironmentVariable("WORKSPACE") is string envWs && envWs != string.Empty)
+                workspace = envWs;
+            else if (AppContext.GetData("EntryPointFileDirectoryPath") is string entry && entry != string.Empty)
+                workspace = Path.GetFullPath(Path.Join(entry, "../workspace"));
+            else
+                throw new ArgumentException("Could not read WORKSPACE environment variable or cibuild.cs file location");
             using var appEnv = new AppiumEnvironment(workspace);
 
             if (args.Length < 1)
-                throw new ArgumentException($"Must pass at least one argument (clean, run, install)");
+                throw new ArgumentException($"Must pass at least one argument (clean, run, install, appium)");
 
             if (args[0] == "clean")
             {
@@ -39,6 +45,11 @@ internal class Program
                     throw new ArgumentException($"Must pass workload id after install");
 
                 await appEnv.Install(args[1]);
+            }
+            else if (args[0] == "appium")
+            {
+                await appEnv.Install("appium");
+                await appEnv.RunAppium("appium", background: false, additionalArgs: args[1..]);
             }
             else
             {
@@ -322,7 +333,7 @@ internal class AppiumEnvironment : IDisposable
         Console.CancelKeyPress += OnCancelKeyPress;
     }
 
-    public async Task RunAppium(string workloadId)
+    public async Task RunAppium(string workloadId, bool background = true, string[]? additionalArgs = null)
     {
         ObjectDisposedException.ThrowIf(_disposed, this);
         if (_appiumProcess != null)
@@ -331,6 +342,18 @@ internal class AppiumEnvironment : IDisposable
         var nodeExe = GetRequiredInfo(_installed, "node", "node-exe");
         var appiumEntry = GetRequiredInfo(_installed, "appium", "appium-entry");
         Console.WriteLine("\nStarting appium...");
+        if (!background)
+        {
+            _appiumProcess = Process.Start(new ProcessStartInfo(nodeExe, [appiumEntry, .. (additionalArgs ?? [])])
+            {
+                UseShellExecute = false
+            }) ?? throw new InvalidOperationException("Failed to start Appium.");
+            await _appiumProcess.WaitForExitAsync();
+            if (_appiumProcess.ExitCode != 0)
+                throw new InvalidOperationException($"Appium exited with code {_appiumProcess.ExitCode}.");
+            return;
+        }
+
         _appiumProcess = Helpers.RunBinaryBackground(
             nodeExe,
             $"\"{appiumEntry}\"",
@@ -450,6 +473,9 @@ internal class AppiumEnvironment : IDisposable
         var wda = new WdaDependency(this);
         var workloads = new Dictionary<string, IReadOnlyList<TestDependency>>
         {
+            ["appium"] = OperatingSystem.IsWindows()
+                ? [paths, node, appium, winDriver, android, androidDriver]
+                : [paths, node, appium, macDriver, iosDriver, android, androidDriver],
             ["windows"] = [paths, nuget, node, appium, winDriver],
             ["maui-windows"] = [paths, nuget, maui, node, appium, winDriver],
             ["maui-android"] = [paths, nuget, maui, node, appium, androidDriver, koffi, android],
