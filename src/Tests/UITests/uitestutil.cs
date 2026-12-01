@@ -1,3 +1,15 @@
+/*
+ * This script is a utility for installing the dependencies required to run appium for the toolkit UITests.
+ *
+ * Run `dotnet uitestutil.cs appium` to automatically install and run appium. It can also take additional appium
+ * arguments, for example: `dotnet uitestutil.cs appium driver list`
+ *
+ * If the dependencies get corrupted you may need to run `dotnet uitestutil.cs clean` before attempting to run a
+ * command a second time.
+ *
+ * Additional commands (i.e. "run" and "install") are usable but primarily intended for use in automatic test runs.
+*/
+
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Formats.Tar;
@@ -20,9 +32,9 @@ internal class Program
             if (Environment.GetEnvironmentVariable("WORKSPACE") is string envWs && envWs != string.Empty)
                 workspace = envWs;
             else if (AppContext.GetData("EntryPointFileDirectoryPath") is string entry && entry != string.Empty)
-                workspace = Path.GetFullPath(Path.Join(entry, "../workspace"));
+                workspace = Path.GetFullPath(Path.Join(entry, "workspace"));
             else
-                throw new ArgumentException("Could not read WORKSPACE environment variable or cibuild.cs file location");
+                throw new ArgumentException("Could not read WORKSPACE environment variable or uitestutil.cs file location");
             using var appEnv = new AppiumEnvironment(workspace);
 
             if (args.Length < 1)
@@ -517,8 +529,8 @@ internal class AppiumEnvironment : IDisposable
 
             Console.WriteLine(AppEnvironment.DotnetExe);
 
-            AppEnvironment.ToolkitSrc = Path.GetFullPath(Path.Join(directoryPath, "..", "..", ".."));
-            AppEnvironment.YamlFilePath = Path.Join(directoryPath, "variables.yml");
+            AppEnvironment.ToolkitSrc = Path.GetFullPath(Path.Join(directoryPath, "..", ".."));
+            AppEnvironment.YamlFilePath = Path.Join(directoryPath, "cibuild", "variables.yml");
             if (!File.Exists(AppEnvironment.YamlFilePath))
                 throw new FileNotFoundException("The required variables.yml configuration file was not found.", AppEnvironment.YamlFilePath);
         }

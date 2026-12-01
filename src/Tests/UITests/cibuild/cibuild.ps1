@@ -50,6 +50,6 @@ else {
 $env:DOTNET_PATH = $dotnet_exe
 $env:DOTNET_ROOT = [System.IO.Path]::GetDirectoryName($dotnet_exe)
 
-$test_script = Join-Path $PSScriptRoot 'cibuild.cs' 
+$test_script = Join-Path $PSScriptRoot '../uitestutil.cs' 
 & $dotnet_exe $test_script $args
 

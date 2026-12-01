@@ -1,6 +1,6 @@
 <Project>
   <!-- Keep the file-based utility independent of toolkit library build and packaging settings. -->
-  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" Condition="'$(MSBuildProjectName)' != 'cibuild.cs' And '' != $([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" Condition="'$(MSBuildProjectName)' != 'uitestutil.cs' And '' != $([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
 
   <!-- General Settings -->
   <PropertyGroup>
