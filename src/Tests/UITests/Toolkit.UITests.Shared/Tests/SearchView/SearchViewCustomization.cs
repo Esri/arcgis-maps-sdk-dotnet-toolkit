@@ -374,6 +374,7 @@ public class SearchViewCustomization : AppiumTestBase
         // Zoom to the extent of Colorado so the entered query returns expected category suggestions and results.
         FindElement("UpdateViewpointExtentToColorado", DefaultTimeout).Click();
         SubmitText(FindElement("QueryEntry"), "airport");
+        await Task.Delay(1000); // submit text lag windows
         var selectSuggestion = FindElementByName("Airport", DefaultTimeout);
         selectSuggestion.Click();
 
