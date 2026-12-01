@@ -479,7 +479,6 @@ internal class AppiumEnvironment : IDisposable
         var iosDriver = new AppiumDriverDependency(this, "xcuitest");
         var nuget = new NugetDependency(this);
         var maui = new MauiDependency(this);
-        var koffi = new KoffiDependency(this);
         var android = new AndroidDependency(this);
         var iosConfiguration = new IosConfigurationDependency(this);
         var wda = new WdaDependency(this);
@@ -490,12 +489,12 @@ internal class AppiumEnvironment : IDisposable
                 : [paths, node, appium, macDriver, iosDriver, android, androidDriver],
             ["windows"] = [paths, nuget, node, appium, winDriver],
             ["maui-windows"] = [paths, nuget, maui, node, appium, winDriver],
-            ["maui-android"] = [paths, nuget, maui, node, appium, androidDriver, koffi, android],
+            ["maui-android"] = [paths, nuget, maui, node, appium, androidDriver, android],
             ["maui-mac"] = [paths, nuget, maui, node, appium, macDriver],
             ["maui-ios"] = [paths, iosConfiguration, nuget, maui, node, appium, iosDriver, wda],
             ["all"] = OperatingSystem.IsWindows()
-                ? [paths, nuget, maui, node, appium, winDriver, androidDriver, koffi, android]
-                : [paths, iosConfiguration, nuget, maui, node, appium, macDriver, iosDriver, wda, androidDriver, koffi, android]
+                ? [paths, nuget, maui, node, appium, winDriver, androidDriver, android]
+                : [paths, iosConfiguration, nuget, maui, node, appium, macDriver, iosDriver, wda, androidDriver, android]
         };
         return workloads.AsReadOnly();
     }
@@ -738,26 +737,6 @@ internal class AppiumEnvironment : IDisposable
         {
             var workloadVersion = Environment.GetEnvironmentVariable("MAUI_WORKLOAD_VERSION");
             version = string.IsNullOrWhiteSpace(workloadVersion) ? null : workloadVersion;
-            return true;
-        }
-    }
-
-    class KoffiDependency(AppiumEnvironment environment) : TestDependency(environment)
-    {
-        public override string Name => "koffi";
-
-        public override Task<InstalledDependency> Install(IReadOnlyDictionary<string, InstalledDependency> installed)
-        {
-            var npmExe = GetRequiredInfo(installed, "node", "npm-exe");
-            Helpers.RunBinary(npmExe, ["install", "koffi", "--prefix", Path.Join(AppEnvironment.Workspace, "node")]);
-            return Task.FromResult(new InstalledDependency());
-        }
-
-        public override void Restore(InstalledDependency installed) { }
-
-        public override bool TryGetVersion(IReadOnlyDictionary<string, InstalledDependency> installed, out string? version)
-        {
-            version = null;
             return true;
         }
     }
