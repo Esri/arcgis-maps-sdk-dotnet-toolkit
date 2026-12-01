@@ -14,6 +14,9 @@
 	<Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <DefineConstants>$(DefineConstants);WINUI_APP</DefineConstants>
+    <!-- Building the test app self contained was leading to duplicate winappsdk nugets from the toolkit itself. Using a separate property
+    (BuildWinUITestsSelfContained) lets us specify to only build the test app itself as self contained -->
+    <WindowsAppSDKSelfContained Condition="'$(BuildWinUITestsSelfContained)' == 'true'">true</WindowsAppSDKSelfContained>
   </PropertyGroup>
 
   <ItemGroup>
