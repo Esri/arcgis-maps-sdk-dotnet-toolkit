@@ -29,7 +29,7 @@ internal class Program
             else if (args[0] == "run")
             {
                 if (args.Length < 2)
-                    throw new ArgumentException("Must pass a test platform after run (MauiAndroid, MauiMac, MauiiOS).");
+                    throw new ArgumentException("Must pass a test platform after run (Wpf, WinUI, MauiWinUI, MauiAndroid, MauiMac, MauiiOS).");
 
                 await RunTests(appEnv, workspace, args[1].Trim().ToLowerInvariant(), args);
             }
@@ -58,10 +58,12 @@ internal class Program
     {
         var workloadId = testPlatform switch
         {
+            "wpf" or "winui" => "windows",
+            "mauiwinui" => "maui-windows",
             "mauiandroid" => "maui-android",
             "mauimac" => "maui-mac",
             "mauiios" => "maui-ios",
-            _ => throw new ArgumentException($"The test platform '{testPlatform}' was not recognized. Supported platforms are [MauiAndroid, MauiMac, MauiiOS].")
+            _ => throw new ArgumentException($"The test platform '{testPlatform}' was not recognized. Supported platforms are [Wpf, WinUI, MauiWinUI, MauiAndroid, MauiMac, MauiiOS].")
         };
         var apiKey = Helpers.GetRequiredEnvironmentVariable("ARCGIS_API_KEY");
         await appEnv.Install(workloadId);
@@ -71,7 +73,7 @@ internal class Program
             "mauiandroid" => SetupAndroid(appEnv),
             "mauimac" => SetupMac(),
             "mauiios" => SetupiOS(),
-            _ => throw new ArgumentException($"The test platform '{testPlatform}' was not recognized.")
+            _ => SetupWindows(testPlatform, appEnv.YamlFilePath)
         };
         AppendPlatformIndependentBuildSettings(buildSettings, workspace, apiKey, consoleArgs);
 
@@ -111,8 +113,10 @@ internal class Program
             // Run tests
             Console.WriteLine("\nRunning tests...");
             var artifactsPath = Path.Join(uiTestsPath, "artifacts", "bin");
-            var runnerExe = Path.Join(artifactsPath, buildSettings.RunnerName, "TestBuild", buildSettings.RunnerName);
-            var appExe = Path.Join(artifactsPath, buildSettings.AppName, "TestBuild", buildSettings.BinaryName);
+            var runnerExtension = OperatingSystem.IsWindows() ? ".exe" : string.Empty;
+            var appExtension = testPlatform is "wpf" or "winui" or "mauiwinui" ? ".exe" : string.Empty;
+            var runnerExe = Path.Join(artifactsPath, buildSettings.RunnerName, "TestBuild", $"{buildSettings.RunnerName}{runnerExtension}");
+            var appExe = Path.Join(artifactsPath, buildSettings.AppName, "TestBuild", $"{buildSettings.BinaryName}{appExtension}");
             Environment.SetEnvironmentVariable("TKUITEST_APP", appExe);
             var startInfo = new ProcessStartInfo(runnerExe, buildSettings.TestParams)
             {
@@ -142,7 +146,7 @@ internal class Program
         buildSettings.BinaryName = "com.esri.toolkit.uitests.maui-Signed.apk";
 
         // Enforce vertical orientation since some tests fail on phones in landscape mode.
-        var adb = Path.Join(appEnv.Workspace, "android-sdk", "platform-tools", "adb");
+        var adb = Path.Join(appEnv.Workspace, "android-sdk", "platform-tools", OperatingSystem.IsWindows() ? "adb.exe" : "adb");
         Helpers.RunBinary(adb, ["shell", "settings", "put", "system", "accelerometer_rotation", "0"]);
         Helpers.RunBinary(adb, ["shell", "settings", "put", "system", "user-rotation", "0"]);
         return buildSettings;
@@ -182,6 +186,46 @@ internal class Program
             Console.WriteLine("Failed to kill Maui test app during cleanup. See below error.");
             Console.WriteLine(ex);
         }
+    }
+
+    private static BuildSettings SetupWindows(string testPlatform, string yamlConfig)
+    {
+        var buildSettings = testPlatform switch
+        {
+            "wpf" => new BuildSettings("Toolkit.UITests.Wpf.App", "Toolkit.UITests.Wpf"),
+            "winui" => new BuildSettings("Toolkit.UITests.WinUI.App", "Toolkit.UITests.WinUI"),
+            "mauiwinui" => new BuildSettings("Toolkit.UITests.Maui.App", "Toolkit.UITests.MauiWinUI"),
+            _ => throw new ArgumentException($"The test platform '{testPlatform}' was not recognized.")
+        };
+
+        if (testPlatform == "wpf")
+        {
+            buildSettings.BuildParamsCommon.Add("-p:BuildApp=false");
+        }
+        else if (testPlatform == "winui")
+        {
+            buildSettings.BuildParamsCommon.AddRange([
+                "-r", "win-x64",
+                "-p:SelfContained=true",
+                "-p:PublishProfile=win-x64.pubxml",
+                "-p:WindowsAppSDKSelfContained=true"
+            ]);
+        }
+        else if (testPlatform == "mauiwinui")
+        {
+            buildSettings.BuildParamsCommon.AddRange([
+                "-r", "win-x64", "-p:UseMonoRuntime=false", "-p:BuildApp=false"
+            ]);
+            var dotnetVersion = Helpers.ReadYamlValue(yamlConfig, "dotnet-version");
+            var dotnetMajorVersion = Regex.Match(dotnetVersion, @"\d+\.\d+(?=\.)").Value;
+            var windowsSdkVersion = Helpers.ReadYamlValue(yamlConfig, "windows-sdk-version");
+            buildSettings.BuildParamsApp.AddRange([
+                $"-p:MauiVersion={dotnetMajorVersion}*",
+                "-f", $"net{dotnetMajorVersion}-windows{windowsSdkVersion}"
+            ]);
+        }
+
+        return buildSettings;
     }
 
     private static void AppendPlatformIndependentBuildSettings(BuildSettings settings, string workspace, string apiKey, string[] consoleArgs)
@@ -307,6 +351,8 @@ internal class AppiumEnvironment : IDisposable
 
     public async Task Install(string workloadId)
     {
+            if ((workloadId is "windows" or "maui-windows") && !OperatingSystem.IsWindows())
+                throw new PlatformNotSupportedException($"Workload '{workloadId}' requires Windows.");
             if ((workloadId is "maui-mac" or "maui-ios") && !OperatingSystem.IsMacOS())
                 throw new PlatformNotSupportedException($"Workload '{workloadId}' requires macOS.");
 
@@ -392,6 +438,7 @@ internal class AppiumEnvironment : IDisposable
         var paths = new RequiredPathsDependency(this);
         var node = new NodeDependency(this);
         var appium = new AppiumDependency(this);
+        var winDriver = new AppiumDriverDependency(this, "wincore", "appium-wincore-driver");
         var androidDriver = new AppiumDriverDependency(this, "uiautomator2");
         var macDriver = new AppiumDriverDependency(this, "mac2");
         var iosDriver = new AppiumDriverDependency(this, "xcuitest");
@@ -403,10 +450,14 @@ internal class AppiumEnvironment : IDisposable
         var wda = new WdaDependency(this);
         var workloads = new Dictionary<string, IReadOnlyList<TestDependency>>
         {
+            ["windows"] = [paths, nuget, node, appium, winDriver],
+            ["maui-windows"] = [paths, nuget, maui, node, appium, winDriver],
             ["maui-android"] = [paths, nuget, maui, node, appium, androidDriver, koffi, android],
             ["maui-mac"] = [paths, nuget, maui, node, appium, macDriver],
             ["maui-ios"] = [paths, iosConfiguration, nuget, maui, node, appium, iosDriver, wda],
-            ["all"] = [paths, iosConfiguration, nuget, maui, node, appium, macDriver, iosDriver, wda, androidDriver, koffi, android]
+            ["all"] = OperatingSystem.IsWindows()
+                ? [paths, nuget, maui, node, appium, winDriver, androidDriver, koffi, android]
+                : [paths, iosConfiguration, nuget, maui, node, appium, macDriver, iosDriver, wda, androidDriver, koffi, android]
         };
         return workloads.AsReadOnly();
     }
@@ -509,15 +560,15 @@ internal class AppiumEnvironment : IDisposable
                 throw new Exception("Could not get desired node.js version to install");
 
             var workspace = Path.Join(AppEnvironment.Workspace, ".node");
-            var nodePlatform = "darwin-arm64";
+            var nodePlatform = OperatingSystem.IsWindows() ? "win-x64" : "darwin-arm64";
             var nodeRoot = $"node-v{version}-{nodePlatform}";
-            var nodeDir = Path.Join(workspace, nodeRoot, "bin");
-            var nodeExe = Path.Join(nodeDir, "node");
-            var npmExe = Path.Join(nodeDir, "npm");
+            var nodeDir = OperatingSystem.IsWindows() ? Path.Join(workspace, nodeRoot) : Path.Join(workspace, nodeRoot, "bin");
+            var nodeExe = Path.Join(nodeDir, OperatingSystem.IsWindows() ? "node.exe" : "node");
+            var npmExe = Path.Join(nodeDir, OperatingSystem.IsWindows() ? "npm.cmd" : "npm");
             if (!File.Exists(nodeExe))
             {
                 Directory.CreateDirectory(workspace);
-                var archiveExtension = ".tar.gz";
+                var archiveExtension = OperatingSystem.IsWindows() ? ".zip" : ".tar.gz";
                 var nodeUrl = $"https://nodejs.org/dist/v{version}/{nodeRoot}{archiveExtension}";
                 var nodeArchive = Path.Join(workspace, $"node{archiveExtension}");
 
@@ -530,9 +581,16 @@ internal class AppiumEnvironment : IDisposable
                     await response.Content.CopyToAsync(output);
                 }
 
-                using var archive = File.OpenRead(nodeArchive);
-                using var decompressor = new GZipStream(archive, CompressionMode.Decompress);
-                TarFile.ExtractToDirectory(decompressor, workspace, overwriteFiles: true);
+                if (OperatingSystem.IsWindows())
+                {
+                    ZipFile.ExtractToDirectory(nodeArchive, workspace);
+                }
+                else
+                {
+                    using var archive = File.OpenRead(nodeArchive);
+                    using var decompressor = new GZipStream(archive, CompressionMode.Decompress);
+                    TarFile.ExtractToDirectory(decompressor, workspace, overwriteFiles: true);
+                }
                 Console.WriteLine($"Node.js installed at {nodeExe}");
             }
             else
