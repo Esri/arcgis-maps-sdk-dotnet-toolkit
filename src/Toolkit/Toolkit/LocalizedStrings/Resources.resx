@@ -125,6 +125,10 @@
     <value>Displays a list of available basemaps. Select a basemap to use it for the current map or scene.</value>
     <comment>UIA AutomationProperties.HelpText for the BasemapGallery control, providing context for accessibility tools</comment>
   </data>
+  <data name="BookmarksViewAutomationName" xml:space="preserve">
+    <value>Bookmarks</value>
+    <comment>Accessible name for the BookmarksView list, used by accessibility tools to identify the control</comment>
+  </data>
   <data name="FeatureFormAddAttachmentMenuFromFile" xml:space="preserve">
     <value>Add Attachment</value>
     <comment>Menu text for adding a file attachment</comment>
@@ -517,6 +521,22 @@
     <value>View</value>
     <comment>The text displayed for a hyperlink, that when clicked will view that webpage/link</comment>
   </data>
+  <data name="PopupViewerAttachmentDownloading" xml:space="preserve">
+    <value>Downloading attachment</value>
+    <comment>Accessible name of the progress indicator while a popup attachment is downloading.</comment>
+  </data>
+  <data name="PopupViewerPreviousMediaButtonText" xml:space="preserve">
+    <value>Previous media</value>
+    <comment>Accessible name and tooltip for the button that shows the previous item in a MediaPopupElement with multiple media</comment>
+  </data>
+  <data name="PopupViewerNextMediaButtonText" xml:space="preserve">
+    <value>Next media</value>
+    <comment>Accessible name and tooltip for the button that shows the next item in a MediaPopupElement with multiple media</comment>
+  </data>
+  <data name="PopupViewerMediaPosition" xml:space="preserve">
+    <value>Media item {0} of {1}</value>
+    <comment>Accessible position of the current popup media item or an indicator; {0} is the one-based item position and {1} is the total number of media items.</comment>
+  </data>
   <data name="PopupViewerUtilityAssociationsDefaultTitle" xml:space="preserve">
     <value>Associations</value>
     <comment>The default title used when UtilityAssociationsPopupElement's title is empty</comment>
@@ -589,6 +609,10 @@
     <value>No Results</value>
     <comment>The message to show when a geocode search completes with no results</comment>
   </data>
+  <data name="SearchViewResultsAvailable" xml:space="preserve">
+    <value>Results available</value>
+    <comment>The message announced by screen readers when search results become available</comment>
+  </data>
   <data name="SearchViewRepeatSearch" xml:space="preserve">
     <value>Repeat Search Here</value>
     <comment>The text to display in the 'Repeat Search' button.</comment>
@@ -605,17 +629,41 @@
     <value>Select search source</value>
     <comment>UIA AutomationProperties.Name for the button to display search sources, used by screen readers to identify the control</comment>
   </data>
+  <data name="SearchViewCollapsedAutomationState" xml:space="preserve">
+    <value>collapsed</value>
+    <comment>UIA accessible state announced when the search source list is closed</comment>
+  </data>
+  <data name="SearchViewExpandedAutomationState" xml:space="preserve">
+    <value>expanded</value>
+    <comment>UIA accessible state announced when the search source list is open</comment>
+  </data>
+  <data name="SearchViewSelectedAutomationName" xml:space="preserve">
+    <value>{0}, selected</value>
+    <comment>UIA accessible name for the selected search source; {0} is the source name</comment>
+  </data>
   <data name="SearchViewSearchSources" xml:space="preserve">
     <value>Search sources</value>
     <comment>UIA AutomationProperties.Name for the list view control displaying search sources, used by screen readers to identify the control</comment>
+  </data>
+  <data name="SearchViewSourcesAvailable" xml:space="preserve">
+    <value>Sources available</value>
+    <comment>The message announced by screen readers when search sources become available</comment>
   </data>
   <data name="SearchViewSearchSuggestions" xml:space="preserve">
     <value>Search suggestions</value>
     <comment>UIA AutomationProperties.Name for the list view control displaying search suggestions, used by screen readers to identify the control</comment>
   </data>
+  <data name="SearchViewSuggestionsAvailable" xml:space="preserve">
+    <value>Suggestions available</value>
+    <comment>The message announced by screen readers when search suggestions become available</comment>
+  </data>
   <data name="SearchViewSearchResults" xml:space="preserve">
     <value>Search results</value>
     <comment>UIA AutomationProperties.Name for the list view control displaying search results, used by screen readers to identify the control</comment>
+  </data>
+  <data name="UtilityNetworkTraceToolAddBarrier" xml:space="preserve">
+    <value>Add barrier</value>
+    <comment>The text on button for adding barriers.</comment>
   </data>
   <data name="UtilityNetworkTraceToolAddStartingPoint" xml:space="preserve">
     <value>Add starting point</value>
@@ -628,6 +676,10 @@
   <data name="UtilityNetworkTraceToolAssetDetails" xml:space="preserve">
     <value>Asset details</value>
     <comment>The text for listing the asset information of the starting point.</comment>
+  </data>
+  <data name="UtilityNetworkTraceToolBarriers" xml:space="preserve">
+    <value>Barriers</value>
+    <comment>The text for listing barriers.</comment>
   </data>
   <data name="UtilityNetworkTraceToolCancel" xml:space="preserve">
     <value>Cancel</value>
@@ -660,6 +712,10 @@
   <data name="UtilityNetworkTraceToolFunctionResults" xml:space="preserve">
     <value>Function results</value>
     <comment>The text for expanding function result collection.</comment>
+  </data>
+  <data name="UtilityNetworkTraceToolIdentifyingBarriers" xml:space="preserve">
+    <value>Identifying barriers...</value>
+    <comment>The status message when tapping on features to add as barriers.</comment>
   </data>
   <data name="UtilityNetworkTraceToolIdentifyingStartingPoints" xml:space="preserve">
     <value>Identifying starting points...</value>
@@ -717,6 +773,10 @@
     <value>Previous</value>
     <comment>The text on button for navigating to the previous starting point's information.</comment>
   </data>
+  <data name="UtilityNetworkTraceToolRemoveAllBarriers" xml:space="preserve">
+    <value>Remove all</value>
+    <comment>The text on button for removing all barriers.</comment>
+  </data>
   <data name="UtilityNetworkTraceToolRemoveAllStartingPoints" xml:space="preserve">
     <value>Remove all</value>
     <comment>The text on button for removing all starting points.</comment>
@@ -757,6 +817,10 @@
     <value>Starting points</value>
     <comment>The text for listing starting points.</comment>
   </data>
+  <data name="UtilityNetworkTraceToolTapToIdentifyBarriers" xml:space="preserve">
+    <value>Tap on the map to identify barriers.</value>
+    <comment>The instruction text for identifying barriers on the map.</comment>
+  </data>
   <data name="UtilityNetworkTraceToolTapToIdentifyStartingPoints" xml:space="preserve">
     <value>Tap on the map to identify starting points.</value>
     <comment>The instruction text for identifying starting points on the map.</comment>
@@ -788,6 +852,10 @@
   <data name="UtilityNetworkTraceToolUtilityNetworks" xml:space="preserve">
     <value>Utility networks</value>
     <comment>The text for listing utility networks.</comment>
+  </data>
+  <data name="UtilityNetworkTraceToolUseAsFilterBarrier" xml:space="preserve">
+    <value>Use as filter barrier</value>
+    <comment>The text for choosing whether to use the barrier as a filter barrier.</comment>
   </data>
   <data name="UtilityNetworkTraceToolVisualizationOptions" xml:space="preserve">
     <value>Visualization options</value>
@@ -1037,4 +1105,280 @@
     <value>An error occured. Tap to remove.</value>
     <comment>Accessibility text for error button</comment>
   </data>
+  <data name="OrientedImageViewportAutomationName" xml:space="preserve">
+    <value>Oriented image</value>
+    <comment>UIA AutomationProperties.Name for the OrientedImageViewport control, used by screen readers to identify the control</comment>
+  </data>
+  <data name="OrientedImageryViewerAutomationTypeName" xml:space="preserve">
+    <value>Oriented imagery view</value>
+    <comment>The type of the OrientedImageryViewer control announced by screen readers if recieves focus.</comment>
+  </data>
+  <data name="OrientedImageryViewerSelectMarkerSymbol" xml:space="preserve">
+    <value>Select marker symbol</value>
+    <comment>Tooltip for the OrientedImageryViewer button that selects the marker symbol.</comment>
+  </data>
+  <data name="OrientedImageryViewerToggleAddMarkers" xml:space="preserve">
+    <value>Toggle add markers</value>
+    <comment>Tooltip for the OrientedImageryViewer button that enables or disables adding markers.</comment>
+  </data>
+  <data name="OrientedImageryViewerShowSelectedImageFootprint" xml:space="preserve">
+    <value>Show current footprint</value>
+    <comment>Tooltip for the OrientedImageryViewer button that shows the selected image footprint.</comment>
+  </data>
+  <data name="OrientedImageryViewerShowUnselectedImageFootprints" xml:space="preserve">
+    <value>Show additional footprints</value>
+    <comment>Tooltip for the OrientedImageryViewer button that shows unselected image footprints.</comment>
+  </data>
+  <data name="OrientedImageryViewerImageSearchMode" xml:space="preserve">
+    <value>Image search mode</value>
+    <comment>Tooltip for the image search mode selector.</comment>
+  </data>
+  <data name="OrientedImageryViewerCurrentFootprintLabel" xml:space="preserve">
+    <value>Current Footprint</value>
+    <comment>Single-line automation name for the selected image footprint toggle.</comment>
+  </data>
+  <data name="OrientedImageryViewerCurrentFootprintStackedLabel" xml:space="preserve">
+    <value>Current
+Footprint</value>
+    <comment>Same as OrientedImageryViewerCurrentFootprintLabel, but with manual line breaks for formatting.</comment>
+  </data>
+  <data name="OrientedImageryViewerAdditionalFootprintsLabel" xml:space="preserve">
+    <value>Additional Footprints</value>
+    <comment>Single-line automation name for the unselected image footprints toggle.</comment>
+  </data>
+  <data name="OrientedImageryViewerAdditionalFootprintsStackedLabel" xml:space="preserve">
+    <value>Additional
+Footprints</value>
+    <comment>Same as OrientedImageryViewerAdditionalFootprintsLabel, but with manual line breaks for formatting.</comment>
+  </data>
+  <data name="OrientedImageryViewerCameraLocationsLabel" xml:space="preserve">
+    <value>Camera Locations</value>
+    <comment>Single-line automation name for the camera locations toggle.</comment>
+  </data>
+  <data name="OrientedImageryViewerCameraLocationsStackedLabel" xml:space="preserve">
+    <value>Camera
+Locations</value>
+    <comment>Same as OrientedImageryViewerCameraLocationsLabel, but with manual line breaks for formatting.</comment>
+  </data>
+  <data name="OrientedImageryViewerAddMarkersLabel" xml:space="preserve">
+    <value>Add Markers</value>
+    <comment>Single-line automation name for the marker-creation toggle.</comment>
+  </data>
+  <data name="OrientedImageryViewerAddMarkersStackedLabel" xml:space="preserve">
+    <value>Add
+Markers</value>
+    <comment>Same as OrientedImageryViewerAddMarkersLabel, but with manual line breaks for formatting.</comment>
+  </data>
+  <data name="OrientedImageryViewerClearMarkersLabel" xml:space="preserve">
+    <value>Clear Markers</value>
+    <comment>Single-line label (mobile-only) and automation name for the button that clears markers.</comment>
+  </data>
+  <data name="OrientedImageryViewerClearMarkersTooltip" xml:space="preserve">
+    <value>Clear markers</value>
+    <comment>Single-line tooltip for desktop.</comment>
+  </data>
+  <data name="OrientedImageryViewerClearMarkersStackedLabel" xml:space="preserve">
+    <value>Clear
+Markers</value>
+    <comment>Same as OrientedImageryViewerClearMarkersLabel, but with manual line breaks for formatting.</comment>
+  </data>
+  <data name="OrientedImageryViewerImageSearchModeFind" xml:space="preserve">
+    <value>Find Images</value>
+    <comment>Label for the mode that searches for oriented images that view a tapped location.</comment>
+  </data>
+  <data name="OrientedImageryViewerImageSearchModeFindStackedLabel" xml:space="preserve">
+    <value>Find
+Images</value>
+    <comment>Same as OrientedImageryViewerImageSearchModeFind, but with manual line breaks for formatting.</comment>
+  </data>
+  <data name="OrientedImageryViewerImageSearchModeDisplay" xml:space="preserve">
+    <value>Display Image</value>
+    <comment>Label for the mode that displays individual tapped oriented images.</comment>
+  </data>
+  <data name="OrientedImageryViewerImageSearchModeDisplayStackedLabel" xml:space="preserve">
+    <value>Display
+Image</value>
+    <comment>Same as OrientedImageryViewerImageSearchModeDisplay, but with manual line breaks for formatting.</comment>
+  </data>
+  <data name="OrientedImageryViewerOpenSelectedImagePopup" xml:space="preserve">
+    <value>Open details for selected image</value>
+    <comment>Tooltip for the button that opens the popup for the selected oriented image.</comment>
+  </data>
+  <data name="OrientedImageryViewerImageDetails" xml:space="preserve">
+    <value>Image details</value>
+    <comment>Heading of the selected oriented image information sheet.</comment>
+  </data>
+  <data name="OrientedImageryViewerCloseSelectedImagePopup" xml:space="preserve">
+    <value>Close details</value>
+    <comment>Tooltip for the button that closes the selected oriented image popup.</comment>
+  </data>
+  <data name="OrientedImageryViewerGoToPageFormat" xml:space="preserve">
+    <value>Go to image {0} of {1}</value>
+    <comment>Pagination automation name. {0} is the one-based image number; {1} is the total number of images.</comment>
+  </data>
+  <data name="OrientedImageryViewerSelectedPageFormat" xml:space="preserve">
+    <value>Image {0} of {1}, selected</value>
+    <comment>Selected pagination button automation name. {0} is the one-based image number; {1} is the total number of images.</comment>
+  </data>
+  <data name="OrientedImageryViewerToggleCameraMarkers" xml:space="preserve">
+    <value>Show camera locations</value>
+    <comment>Tooltip for the OrientedImageryViewer button that shows or hides camera locations.</comment>
+  </data>
+  <data name="OrientedImageryViewerSequentialNavigationTooltip" xml:space="preserve">
+    <value>Sequential navigation</value>
+    <comment>Tooltip for the OrientedImageryViewer button that enters sequential navigation.</comment>
+  </data>
+  <data name="OrientedImageryViewerSequentialNavigationLabel" xml:space="preserve">
+    <value>Sequential Navigation</value>
+    <comment>Single-line automation name for the sequential navigation toggle.</comment>
+  </data>
+  <data name="OrientedImageryViewerSequentialNavigationStackedLabel" xml:space="preserve">
+    <value>Sequential
+Navigation</value>
+    <comment>Same as OrientedImageryViewerSequentialNavigationLabel, but with manual line breaks for formatting.</comment>
+  </data>
+  <data name="OrientedImageryViewerPreviousImage" xml:space="preserve">
+    <value>Previous image</value>
+    <comment>Tooltip and accessibility name for the previous image button.</comment>
+  </data>
+  <data name="OrientedImageryViewerNextImage" xml:space="preserve">
+    <value>Next image</value>
+    <comment>Tooltip and accessibility name for the next image button.</comment>
+  </data>
+  <data name="OrientedImageryViewerImageLoading" xml:space="preserve">
+    <value>Image loading...</value>
+    <comment>Message shown by OrientedImageryViewer while an image is loading.</comment>
+  </data>
+  <data name="OrientedImageryViewerImageLoaded" xml:space="preserve">
+    <value>Image loaded</value>
+    <comment>Message announced by screen reader when an image has loaded.</comment>
+  </data>
+  <data name="OrientedImageryViewerNoImageToDisplay" xml:space="preserve">
+    <value>No image to display</value>
+    <comment>Heading shown by OrientedImageryViewer when no image is selected.</comment>
+  </data>
+  <data name="OrientedImageryViewerNoImagesFound" xml:space="preserve">
+    <value>No images found for the tapped location</value>
+    <comment>Message shown when no images found for a tapped location.</comment>
+  </data>
+  <data name="OrientedImageryViewerImageSelectionNoImagesNone" xml:space="preserve">
+    <value>No image to display. Enable find images or display image mode to search for images</value>
+    <comment>Full text for prompt when no images have been selected and interaction mode is set to none. A full text version is needed for screen readers.</comment>
+  </data>
+  <data name="OrientedImageryViewerImageSelectionNoImagesFind" xml:space="preserve">
+    <value>No image to display. Tap on the map to search for images or switch to display image mode.</value>
+    <comment>Full text for prompt when no images have been selected and interaction mode is set to display image. A full text version is needed for screen readers.</comment>
+  </data>
+  <data name="OrientedImageryViewerImageSelectionNoImagesDisplay" xml:space="preserve">
+    <value>No image to display. Tap on a feature to view its image or switch to find images mode.</value>
+    <comment>Full text for prompt when no images have been selected and interaction mode is set to display image. A full text version is needed for screen readers.</comment>
+  </data>
+  <data name="OrientedImageryViewerImageSelectionEnable" xml:space="preserve">
+    <value>Enable</value>
+    <comment>First word in "Enable [icon] or [icon] mode to search for images".</comment>
+  </data>
+  <data name="OrientedImageryViewerImageSelectionOr" xml:space="preserve">
+    <value>or</value>
+    <comment>The "or" in "Enable [icon] or [icon] mode to search for images"</comment>
+  </data>
+  <data name="OrientedImageryViewerImageSelectionSearchMode" xml:space="preserve">
+    <value>mode to search for images</value>
+    <comment>Final part of "Enable [icon] or [icon] mode to search for images"</comment>
+  </data>
+  <data name="OrientedImageryViewerImageSelectionFindImages" xml:space="preserve">
+    <value>Tap on the map to search for images</value>
+    <comment>Instructions for Find Images mode.</comment>
+  </data>
+  <data name="OrientedImageryViewerImageSelectionDisplayImage" xml:space="preserve">
+    <value>Tap on a feature to view its image</value>
+    <comment>Instructions for Display Image mode.</comment>
+  </data>
+  <data name="OrientedImageryViewerImageSelectionSwitchMode" xml:space="preserve">
+    <value>or switch to</value>
+    <comment>First part of "or switch to [icon] mode". Follows OrientedImageryViewerImageSelectionDisplayImage/FindImages instructions. (e.g. "Tap on a feature to view its image or switch to [icon] mode")</comment>
+  </data>
+  <data name="OrientedImageryViewerImageSelectionMode" xml:space="preserve">
+    <value>mode</value>
+    <comment>Last word in "or switch to [icon] mode"</comment>
+  </data>
+  <data name="OrientedImageryViewerNoGeoView" xml:space="preserve">
+    <value>Connect a GeoView to view oriented imagery.</value>
+    <comment>Error shown by OrientedImageryViewer when no GeoView is connected.</comment>
+  </data>
+  <data name="OrientedImageryViewerNoLayerSelected" xml:space="preserve">
+    <value>No layer selected.</value>
+  </data>
+  <data name="OrientedImageryViewerAnnounceTransientError" xml:space="preserve">
+    <value>Error raised</value>
+  </data>
+  <data name="OrientedImageryViewerDismissError" xml:space="preserve">
+    <value>Dismiss error</value>
+  </data>
+  <data name="OrientedImageryViewerPreviousLabel" xml:space="preserve">
+    <value>Prev</value>
+  </data>
+  <data name="OrientedImageryViewerNextLabel" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="OrientedImageryViewerSequenceStartReached" xml:space="preserve">
+    <value>Start of image sequence reached</value>
+    <comment>Screen-reader announcement after confirming there is no previous image in the sequence.</comment>
+  </data>
+  <data name="OrientedImageryViewerSequenceEndReached" xml:space="preserve">
+    <value>End of image sequence reached</value>
+    <comment>Screen-reader announcement after confirming there is no next image in the sequence.</comment>
+  </data>
+  <data name="OrientedImageryViewerSequenceStartAndEndReached" xml:space="preserve">
+    <value>Start and end of image sequence reached</value>
+    <comment>Screen-reader announcement when the current image has neither a previous nor a next image in its sequence.</comment>
+  </data>
+  <data name="OrientedImageryViewerClose" xml:space="preserve"><value>Close oriented imagery</value></data>
+  <data name="OrientedImageryViewerClosePanel" xml:space="preserve"><value>Close panel</value></data>
+  <data name="OrientedImageryViewerOverlays" xml:space="preserve"><value>Overlays</value></data>
+  <data name="OrientedImageryViewerMarkers" xml:space="preserve"><value>Markers</value></data>
+  <data name="OrientedImageryViewerMode" xml:space="preserve"><value>Mode</value></data>
+  <data name="OrientedImageryViewerShowPreviousImageInSequence" xml:space="preserve">
+    <value>Show previous image in sequence</value>
+    <comment>MAUI accessibility name and tooltip for an action that displays the previous image in a sequence.</comment>
+  </data>
+  <data name="OrientedImageryViewerShowNextImageInSequence" xml:space="preserve">
+    <value>Show next image in sequence</value>
+    <comment>MAUI accessibility name and tooltip for an action that displays the next image in a sequence.</comment>
+  </data>
+  <data name="OrientedImageryViewerMore" xml:space="preserve"><value>More</value></data>
+  <data name="OrientedImageryViewerPage" xml:space="preserve"><value>Image {0} of {1}</value></data>
+  <data name="OrientedImageryViewerSelectLayer" xml:space="preserve"><value>Select layer</value></data>
+  <data name="OrientedImagerySampleToggleView" xml:space="preserve">
+    <value>2D/3D</value>
+    <comment>Button in the oriented imagery sample that switches between map and scene views.</comment>
+  </data>
+  <data name="OrientedImagerySampleToggleViewDescription" xml:space="preserve">
+    <value>Switch between 2D map and 3D scene</value>
+    <comment>Accessible description for the oriented imagery sample view switch.</comment>
+  </data>
+  <data name="OrientedImageryViewerMarkerSelection" xml:space="preserve"><value>Marker selection</value></data>
+  <data name="OrientedImageryViewerMarkerOption" xml:space="preserve"><value>Marker {0}</value></data>
+  <data name="OrientedImageryViewerMarkerCircle" xml:space="preserve"><value>Circle marker</value></data>
+  <data name="OrientedImageryViewerMarkerSquare" xml:space="preserve"><value>Square marker</value></data>
+  <data name="OrientedImageryViewerMarkerTriangle" xml:space="preserve"><value>Triangle marker</value></data>
+  <data name="OrientedImageryViewerMarkerDiamond" xml:space="preserve"><value>Diamond marker</value></data>
+  <data name="OrientedImageryViewerMarkerX" xml:space="preserve"><value>Cross marker</value></data>
+  <data name="OrientedImageryViewerMobileSequentialMode" xml:space="preserve"><value>Sequential</value></data>
+  <data name="OrientedImageryViewerNavigation" xml:space="preserve"><value>Explore</value></data>
+  <data name="OrientedImageryViewerModeSelection" xml:space="preserve"><value>Mode Selection</value></data>
+  <data name="OrientedImageryViewerOverlaysSelection" xml:space="preserve"><value>Overlays Selection</value></data>
+  <data name="OrientedImageryViewerMarkerTools" xml:space="preserve"><value>Marker Tools</value></data>
+  <data name="OrientedImageryViewerOpen" xml:space="preserve"><value>Open oriented imagery</value></data>
+  <data name="OrientedImageryViewerOn" xml:space="preserve"><value>On</value></data>
+  <data name="OrientedImageryViewerOff" xml:space="preserve"><value>Off</value></data>
+  <data name="OrientedImageryViewerSelected" xml:space="preserve"><value>Selected</value></data>
+  <data name="OrientedImageryViewerNotSelected" xml:space="preserve"><value>Not selected</value></data>
+  <data name="OrientedImageryViewerMobileBackToMarkers" xml:space="preserve"><value>Back to Marker Tools</value></data>
+  <data name="OrientedImageryViewerMobileSelectMarkerSymbol" xml:space="preserve"><value>Select Symbol</value></data>
+  <data name="OrientedImageryViewerMobileCurrentFootprint" xml:space="preserve"><value>Show Current Footprint</value></data>
+  <data name="OrientedImageryViewerMobileAdditionalFootprints" xml:space="preserve"><value>Show Additional Footprints</value></data>
+  <data name="OrientedImageryViewerMobileCameraLocations" xml:space="preserve"><value>Show Camera Locations</value></data>
+  <data name="OrientedImageryViewerImageNavigation" xml:space="preserve"><value>Image navigation</value></data>
+  <data name="OrientedImageryViewerImageNavigationHint" xml:space="preserve"><value>Use Left Arrow for the previous image or Right Arrow for the next image.</value></data>
+  <data name="OrientedImageryViewerSequenceNavigation" xml:space="preserve"><value>Sequential image navigation</value></data>
 </root>
