@@ -214,9 +214,24 @@
                                                                 AutomationHeadingLevel="Level3" IsAccessible="{Binding Description,Converter={StaticResource EmptyStringToBooleanConverter}}"/>
                             </StackPanel>
 
-                        <StackPanel DataContext="{TemplateBinding CurrentItem}" Grid.Column="1" Grid.Row="1">
+                        <Grid DataContext="{TemplateBinding CurrentItem}" Grid.Column="1" Grid.Row="1">
                             <primitives:PopupMediaView x:Name="CurrentMediaView" PopupMedia="{Binding}" Margin="0,5" IsTabStop="False"/>
-                        </StackPanel>
+                            <primitives:AccessibleTextBlock Text="{internal:LocalizedString Key=PopupMediaImageLoadError}" FontSize="{internal:TextScaledFontSize FontSize=12}" Foreground="Red"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Stretch"
+                                       TextAlignment="Center">
+                                <primitives:AccessibleTextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding HasImageError, ElementName=CurrentMediaView}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </primitives:AccessibleTextBlock.Style>
+                            </primitives:AccessibleTextBlock>
+                        </Grid>
                         <StackPanel DataContext="{TemplateBinding CurrentItem}" Grid.Column="1" Grid.Row="2" Margin="0,0,0,20">
                             <primitives:AccessibleTextBlock Text="{Binding Title, Mode=OneWay}" Style="{StaticResource PopupViewerTitleStyle}" Visibility="{Binding Title, Converter={StaticResource PopupViewerVisibilityConverter}}" IsAccessible="{Binding Title,Converter={StaticResource EmptyStringToBooleanConverter}}" />
                             <primitives:AccessibleTextBlock Text="{Binding Caption, Mode=OneWay}" Style="{StaticResource PopupViewerCaptionStyle}" Visibility="{Binding Caption, Converter={StaticResource PopupViewerVisibilityConverter}}" IsAccessible="{Binding Caption,Converter={StaticResource EmptyStringToBooleanConverter}}" />
