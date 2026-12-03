@@ -217,9 +217,10 @@
                         <Grid DataContext="{TemplateBinding CurrentItem}" Grid.Column="1" Grid.Row="1">
                             <primitives:PopupMediaView x:Name="CurrentMediaView" PopupMedia="{Binding}" Margin="0,5" IsTabStop="False"/>
                             <primitives:AccessibleTextBlock Text="{internal:LocalizedString Key=PopupMediaImageLoadError}" FontSize="{internal:TextScaledFontSize FontSize=12}" Foreground="Red"
+                                                            AutomationProperties.Name="{internal:LocalizedString Key=PopupMediaImageLoadError}" IsAccessible="{Binding HasImageError, ElementName=CurrentMediaView}"
                                        VerticalAlignment="Center"
                                        HorizontalAlignment="Stretch"
-                                       TextAlignment="Center">
+                                       TextAlignment="Center" Margin="0,44">
                                 <primitives:AccessibleTextBlock.Style>
                                     <Style TargetType="TextBlock">
                                         <Setter Property="Visibility" Value="Collapsed" />

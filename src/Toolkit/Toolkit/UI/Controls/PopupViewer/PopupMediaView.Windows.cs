@@ -74,6 +74,20 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
             base.OnDpiChanged(oldDpi, newDpi);
         }
 #endif
+#if WINUI
+        private void OnMediaLoaded()
+        {
+            for (var parent = VisualTreeHelper.GetParent(this); parent != null; parent = VisualTreeHelper.GetParent(parent))
+            {
+                if (parent is MediaPopupElementView mediaElementView)
+                {
+                    mediaElementView.OnMediaLoaded(this);
+                    return;
+                }
+            }
+        }
+#endif
+
         /// <inheritdoc />
         protected override Size MeasureOverride(Size constraint)
         {

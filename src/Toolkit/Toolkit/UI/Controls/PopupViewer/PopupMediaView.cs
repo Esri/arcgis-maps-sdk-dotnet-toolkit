@@ -48,15 +48,21 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
         private double _lastChartSize = 0;
         private const double MaxChartSize = 1024;
         private DispatcherTimer? _refreshTimer;
-#if WPF
+#if WPF || WINUI
         private readonly PopupImageLoader _imageLoader = new();
 
+        /// <summary>
+        /// Gets a value indicating whether the popup image failed to load.
+        /// </summary>
         public bool HasImageError
         {
             get => (bool)GetValue(HasImageErrorProperty);
             private set => SetValue(HasImageErrorProperty, value);
         }
 
+        /// <summary>
+        /// Identifies the <see cref="HasImageError"/> dependency property.
+        /// </summary>
         public static readonly DependencyProperty HasImageErrorProperty =
             PropertyHelper.CreateProperty<bool, PopupMediaView>(
                 nameof(HasImageError), false);
@@ -75,8 +81,11 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
             VerticalOptions = LayoutOptions.Fill;
 #endif
 
-#if WPF
+#if WPF || WINUI
             _imageLoader.ImageErrorChanged += hasError => HasImageError = hasError;
+#endif
+#if WINUI
+            _imageLoader.ImageLoaded += OnMediaLoaded;
 #endif
 
             Loaded += OnViewLoaded;
@@ -115,9 +124,14 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
                 Image img = Content as Image ?? new Image();
 #endif
                 var sourceUrl = PopupMedia.Value?.SourceUrl;
-#if WPF
+#if WPF || WINUI
                 _imageLoader.UpdateSource(img, sourceUrl, _refreshTimer?.IsEnabled == true);
+#if WPF
                 System.Windows.Automation.AutomationProperties.SetName(img, GetAltText() ?? string.Empty);
+#else
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(img, "FlipViewImage");
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(img, GetAltText() ?? string.Empty);
+#endif
 #else
                 if (!string.IsNullOrEmpty(sourceUrl))
                 {
@@ -131,10 +145,6 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
                     {
                         if (TryCreateImageSource(sourceUrl, out var source, _refreshTimer?.IsEnabled == true))
                         {
-#endif
-#if WINUI
-                            Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(img, "FlipViewImage");
-                            Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(img, GetAltText());
 #endif
                             img.Source = source;
                         }
@@ -233,6 +243,8 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
                         Content = await GenerateChartAsync(desiredWidth, desiredWidth, VisualTreeHelper.GetDpi(this).PixelsPerInchX);
 #elif WINUI
                         Content = await GenerateChartAsync(desiredWidth, desiredWidth, (XamlRoot?.RasterizationScale ?? 1) * 96);
+                        if (Content is Image)
+                            OnMediaLoaded();
 #elif WINDOWS_UWP
                         Content = await GenerateChartAsync(desiredWidth, desiredWidth, Windows.Graphics.Display.DisplayInformation.GetForCurrentView()?.LogicalDpi ?? 96);
 #endif
@@ -299,8 +311,13 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
 
         private void OnPopupMediaPropertyChanged()
         {
-#if WPF
+            System.Diagnostics.Debug.WriteLine(
+    $"View={System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(this)} " +
+    $"Type={PopupMedia?.Type} " + 
+    $"URL={PopupMedia?.Value?.SourceUrl}");
+#if WPF || WINUI
             _imageLoader.Cancel(clearSource: PopupMedia?.Type != PopupMediaType.Image);
+            HasImageError = false;
 #endif
             // Stop any existing timer
             StopRefreshTimer();
@@ -443,7 +460,7 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
         {
             if (PopupMedia?.Type == PopupMediaType.Image)
             {
-#if WPF
+#if WPF || WINUI
                 UpdateImage();
 #endif
                 StartRefreshTimer(PopupMedia.ImageRefreshInterval);
@@ -497,7 +514,7 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
             e)
         {
             StopRefreshTimer();
-#if WPF
+#if WPF || WINUI
             _imageLoader.Cancel();
 #endif
 #if MAUI && WINDOWS
