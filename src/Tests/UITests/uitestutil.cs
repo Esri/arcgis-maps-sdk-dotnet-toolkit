@@ -473,7 +473,7 @@ internal class AppiumEnvironment : IDisposable
         var paths = new RequiredPathsDependency(this);
         var node = new NodeDependency(this);
         var appium = new AppiumDependency(this);
-        var winDriver = new AppiumDriverDependency(this, "wincore", "appium-wincore-driver");
+        var winDriver = new AppiumDriverDependency(this, "wincore");
         var androidDriver = new AppiumDriverDependency(this, "uiautomator2");
         var macDriver = new AppiumDriverDependency(this, "mac2");
         var iosDriver = new AppiumDriverDependency(this, "xcuitest");
@@ -664,11 +664,14 @@ internal class AppiumEnvironment : IDisposable
 
         public override Task<InstalledDependency> Install(IReadOnlyDictionary<string, InstalledDependency> installed)
         {
+            if (!TryGetVersion(installed, out var version))
+                throw new Exception($"Could not get desired appium version to install");
+
             var npmExe = AppiumEnvironment.GetRequiredInfo(installed, "node", "npm-exe");
             var workspace = Path.Join(AppEnvironment.Workspace, "node");
             var appiumHome = Path.Join(AppEnvironment.Workspace, "appium");
-            Helpers.RunBinary(npmExe, ["install", "appium", "--prefix", workspace]);
-            var dependency = new InstalledDependency(info: new()
+            Helpers.RunBinary(npmExe, ["install", $"appium@{version}", "--prefix", workspace]);
+            var dependency = new InstalledDependency(version, info: new()
             {
                 ["appium-entry"] = Path.Join(workspace, "node_modules", "appium", "index.js"),
                 ["appium-home"] = appiumHome
@@ -686,31 +689,32 @@ internal class AppiumEnvironment : IDisposable
         }
 
         public override bool TryGetVersion(IReadOnlyDictionary<string, InstalledDependency> installed, out string? version)
-        {
-            version = null;
-            return true;
-        }
+            => AppEnvironment.TryReadYamlVersion("appium-version", out version);
     }
 
-    class AppiumDriverDependency(AppiumEnvironment environment, string driverName, string? npmPackage = null) : TestDependency(environment)
+    class AppiumDriverDependency(AppiumEnvironment environment, string driverName) : TestDependency(environment)
     {
-        public override string Name => $"appium-driver-{driverName}";
+        private string _driverName = driverName;
+
+        public override string Name => $"appium-driver-{_driverName}";
 
         public override Task<InstalledDependency> Install(IReadOnlyDictionary<string, InstalledDependency> installed)
         {
+            if (!TryGetVersion(installed, out var version))
+                throw new Exception($"Could not get desired {Name} version to install");
+
             var nodeExe = AppiumEnvironment.GetRequiredInfo(installed, "node", "node-exe");
             var appiumEntry = AppiumEnvironment.GetRequiredInfo(installed, "appium", "appium-entry");
-            InstallAppiumDriver(nodeExe, appiumEntry, driverName, npmPackage);
-            return Task.FromResult(new InstalledDependency());
+
+            Helpers.RunBinary(nodeExe, [appiumEntry, "driver", "install", $"{_driverName}@{version}"]);
+
+            return Task.FromResult(new InstalledDependency(version));
         }
 
         public override void Restore(InstalledDependency installed) { }
 
         public override bool TryGetVersion(IReadOnlyDictionary<string, InstalledDependency> installed, out string? version)
-        {
-            version = null;
-            return true;
-        }
+            => AppEnvironment.TryReadYamlVersion($"{_driverName}-version", out version);
     }
 
     // Install maui workload if required
@@ -974,19 +978,6 @@ internal class AppiumEnvironment : IDisposable
                 version = _unconfiguredVersion;
             return true;
         }
-    }
-
-    private static void InstallAppiumDriver(string nodeExe, string appiumEntry, string driverName, string? npmPackage = null)
-    {
-        Console.WriteLine($"\nInstalling appium {driverName} driver...");
-        var installCheck = Helpers.RunBinary(nodeExe, [appiumEntry, "driver", "list", "--installed"], true);
-        var driverInstalled = Regex.IsMatch(installCheck!.StandardError, Regex.Escape(driverName));
-        if (driverInstalled)
-            Helpers.RunBinary(nodeExe, [appiumEntry, "driver", "update", driverName]);
-        else if (npmPackage != null)
-            Helpers.RunBinary(nodeExe, [appiumEntry, "driver", "install", "--source=npm", npmPackage]);
-        else
-            Helpers.RunBinary(nodeExe, [appiumEntry, "driver", "install", driverName]);
     }
 
     private static void AssertVersion(TestDependency dependency, InstalledDependency existing, Dictionary<string, InstalledDependency> installed)
