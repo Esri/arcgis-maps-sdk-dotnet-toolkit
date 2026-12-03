@@ -23,16 +23,16 @@ if (![string]::IsNullOrWhiteSpace($env:DOTNET_EXE)) {
 }
 else {
     # Install the requested dotnet version if it is not already present.
-    if ([string]::IsNullOrWhiteSpace($env:DOTENT_CACHE_FOLDER)) {
+    if ([string]::IsNullOrWhiteSpace($env:DOTNET_CACHE_FOLDER)) {
         $dotnet_install_folder = Join-Path $env:WORKSPACE 'dotnet'
     }
     else {
-        $dotnet_install_folder = Join-Path $env:DOTENT_CACHE_FOLDER $dotnet_version
+        $dotnet_install_folder = Join-Path $env:DOTNET_CACHE_FOLDER $dotnet_version
     }
 
     $dotnet_exe = Join-Path $dotnet_install_folder 'dotnet.exe'
 
-    if ([string]::IsNullOrWhiteSpace($env:DOTENT_CACHE_FOLDER) -or !(Test-Path -Path $dotnet_exe)) {
+    if ([string]::IsNullOrWhiteSpace($env:DOTNET_CACHE_FOLDER) -or !(Test-Path -Path $dotnet_exe)) {
         $installerPath = Join-Path $env:WORKSPACE 'dotnet-install.ps1'
         & curl.exe -fsSL https://dot.net/v1/dotnet-install.ps1 -o $installerPath
         & $installerPath -Version $dotnet_version -InstallDir $dotnet_install_folder -NoPath
