@@ -14,7 +14,7 @@ function main {
   install_dotnet "${WORKSPACE}" "${dotnet_version}" "${DOTNET_CACHE_FOLDER}"
 
   export TOOLKIT_SRC=$(realpath "${script_dir}/../../../")
-  "${DOTNET_PATH}" run "${script_dir}/cibuild.cs" -- $@
+  "${DOTNET_PATH}" "${script_dir}/../uitestutil.cs" $@
 }
 
 function install_dotnet {
@@ -24,7 +24,7 @@ function install_dotnet {
 
   # Install the desired dotnet version if not already cached
   if [ -z "${dotnet_cache_dir}" ]; then
-    dotnet_install_dir="${workspace}/.dotnet"
+    dotnet_install_dir="${workspace}/dotnet"
   else
     dotnet_install_dir="${dotnet_cache_dir}/${dotnet_version}"
   fi

@@ -69,7 +69,30 @@ It is highly recommended that you install Appium Inspector for troubleshooting a
 ## Setting Up the Tests
 Appium must be installed and running on the machine before executing any tests.
 
-See the appium documentation for instructions installing appium and drivers: https://appium.io/docs/en/latest/quickstart/install/
+### Installing Appium
+The [`uitestutil.cs`](./uitestutil.cs) utility can be used to automatically install and run appium, its dependencies (namely Node.js), and required drivers. With the .NET 10+ SDK installed, run this from the repository root to start appium:
+
+```sh
+dotnet src/Tests/UITests/uitestutil.cs appium
+```
+
+Appium runs in the foreground with output displayed in the terminal. Keep the terminal open while running tests, and press Ctrl+C to stop the server.
+
+Additional arguments are passed through to Appium, including driver commands:
+
+```sh
+dotnet src/Tests/UITests/uitestutil.cs appium driver list
+```
+
+Dependencies are stored in `src/Tests/UITests/workspace/.uitest` by default. Set the `WORKSPACE` environment variable to choose a different workspace. If dependencies become corrupted, clean them before retrying:
+
+```sh
+dotnet src/Tests/UITests/uitestutil.cs clean
+```
+
+The utility also provides `run` and `install` commands, primarily intended for automated test runs.
+
+For manual installation, see the Appium documentation: https://appium.io/docs/en/latest/quickstart/install/
 
 ### Drivers
 The following drivers are needed to run the tests:
@@ -90,7 +113,7 @@ XCUITest can be an involved setup. Some of the install settings listed in the do
 
 
 ## Running the Tests
-Before running any tests, first open a terminal on the host machine and start appium. (This is done by executing the `appium` command with no arguments.)
+Before running any tests, first open a terminal on the host machine and start Appium using the `uitestutil.cs` utility's `appium` command above, or the `appium` command with no arguments if installed manually.
 
 The `.Wpf`, `.MauiWinUI`, and `.MauiiOS` test runners will automatically build their respective `.App`s before tests are run. The `WinUI`, `MauiAndroid`, and `MauiMac` test apps must be built and run manually before starting their test runners.
 

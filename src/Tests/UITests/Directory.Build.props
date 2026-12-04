@@ -1,5 +1,6 @@
 <Project>
-  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" Condition="'' != $([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+  <!-- Keep the file-based utility independent of toolkit library build and packaging settings. -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" Condition="'$(MSBuildProjectName)' != 'uitestutil.cs' And '' != $([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
 
   <!-- General Settings -->
   <PropertyGroup>
@@ -45,7 +46,7 @@
   <!-- These are unlikely to need to be changed in normal use -->
   <PropertyGroup>
     <TestRunnerNetVersion>net10.0</TestRunnerNetVersion>
-    <AppiumWebDriverVersion>8.3.2</AppiumWebDriverVersion>
+    <AppiumWebDriverVersion>9.1.0</AppiumWebDriverVersion>
     <MagickNetVersion>14.16.0</MagickNetVersion>
   </PropertyGroup>
 

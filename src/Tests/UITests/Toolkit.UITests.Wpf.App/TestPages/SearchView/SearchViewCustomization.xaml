@@ -21,6 +21,7 @@
                 <Button x:Name="UpdateToCustomValuesButton" Content="Update to custom text" Padding="1" Click="UpdateToCustomValuesButton_Click" AutomationProperties.AutomationId="UpdateToCustomValuesButton"/>
                 <Button x:Name="UpdateViewpointExtentToOntario" Content="Update Viewpoint to Ontario" Padding="1" Click="UpdateViewpointExtentToOntario_Click" AutomationProperties.AutomationId="UpdateViewpointExtentToOntario"/>
                 <Button x:Name="UpdateViewpointExtentToColorado" Content="Update Viewpoint to Colorado" Padding="1" Click="UpdateViewpointExtentToColorado_Click" AutomationProperties.AutomationId="UpdateViewpointExtentToColorado"/>
+                <TextBlock x:Name="MapNavigationCompletedText" AutomationProperties.AutomationId="MapNavigationCompletedText" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
                 <Button x:Name="AddEventTestSourceButton" Content="Add Event Test Source" Padding="1" Click="AddEventTestSourceButton_Click" AutomationProperties.AutomationId="AddEventTestSourceButton"/>
                 <Button x:Name="EnableGeoViewBindingButton" Click="EnableGeoViewBindingButton_Click" Content="Enable Binding to GeoView" AutomationProperties.AutomationId="EnableGeoViewBindingButton"/>
                 <Button x:Name="DisableGeoViewBindingButton" Click="DisableGeoViewBindingButton_Click" Content="Disable Binding to GeoView" AutomationProperties.AutomationId="DisableGeoViewBindingButton"/>
