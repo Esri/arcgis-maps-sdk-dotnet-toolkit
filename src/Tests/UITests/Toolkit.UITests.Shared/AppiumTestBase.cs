@@ -15,7 +15,7 @@ public abstract partial class AppiumTestBase
     public TestContext TestContext { get; set; } = null!;
 
 #if WINDOWS_TEST
-    protected WindowsDriver Driver => AppiumSetup.Driver!;
+    protected WincoreDriver Driver => AppiumSetup.Driver!;
 #elif ANDROID_TEST
     protected AndroidDriver Driver => AppiumSetup.Driver!;
 #elif IOS_TEST

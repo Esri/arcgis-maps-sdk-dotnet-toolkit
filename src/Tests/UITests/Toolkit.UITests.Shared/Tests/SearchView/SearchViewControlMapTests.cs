@@ -1,4 +1,4 @@
-using OpenQA.Selenium;
+using OpenQA.Selenium.Appium;
 
 namespace Toolkit.UITest.Shared.SearchViewControl;
 
@@ -36,7 +36,7 @@ public class SearchViewControlMapTests : AppiumTestBase
         FindElement("UpdateViewpointExtentToUSA").Click();
 
         // Enter a partial place name to trigger search suggestions.
-        SubmitText(FindElement("QueryEntry", TimeSpan.FromSeconds(5)), "onta");
+        SubmitText_d(FindElement("QueryEntry", TimeSpan.FromSeconds(5)), "onta");
 
         // Verify the clear button appears once text has been entered.
         Assert.IsTrue(ElementExistsById("ClearSearchButton", TimeSpan.FromSeconds(5)), "Expected clear search button to be visible after starting to enter the query");
@@ -53,10 +53,8 @@ public class SearchViewControlMapTests : AppiumTestBase
         Assert.IsTrue(ElementExistsByText("Ontario International Airport", TimeSpan.FromSeconds(5)), $"Callout title \"Ontario International Airport\" not found.");
         Assert.IsTrue(ElementExistsByText("Ontario, California", TimeSpan.FromSeconds(5)), $"Callout description \"Ontario, California\" not found.");
 
-        // Wait for viewpoint change to complete
-        ElementExistsByName("Draw complete", TimeSpan.FromSeconds(5));
-
         // Verify selecting the suggestion zoomed the map to the expected scale range.
+        ElementExistsByName("Draw complete", TimeSpan.FromSeconds(5));
         var scaleText = GetLabelText(FindElement("ScaleTextBlock"));
 
         Assert.IsTrue(double.TryParse(scaleText, out var currentScale), $"Invalid scale value: {scaleText}");
@@ -73,12 +71,7 @@ public class SearchViewControlMapTests : AppiumTestBase
         FindElement("UpdateViewpointExtentToOntario").Click();
 
         // Enter a partial category name to trigger category suggestions.
-        SubmitText(FindElement("QueryEntry"), "rest");
-
-#if WINDOWS_TEST
-        // On windows SubmitText can return before entry is completed
-        await Task.Delay(1000);
-#endif
+        SubmitText_d(FindElement("QueryEntry"), "rest");
 
         // Verify the clear button appears once text has been entered.
         Assert.IsTrue(ElementExistsById("ClearSearchButton", TimeSpan.FromSeconds(5)), "Expected clear search button to be visible after starting to enter the query");
@@ -110,7 +103,7 @@ public class SearchViewControlMapTests : AppiumTestBase
         FindElement("UpdateViewpointExtentToColorado").Click();
 
         // Enter a partial category name to trigger category suggestions.
-        SubmitText(FindElement("QueryEntry"), "air");
+        SubmitText_d(FindElement("QueryEntry"), "air");
 
         // Verify the clear button appears once text has been entered.
         Assert.IsTrue(ElementExistsById("ClearSearchButton", TimeSpan.FromSeconds(5)), "Expected clear search button to be visible after starting to enter the query");
@@ -154,5 +147,17 @@ public class SearchViewControlMapTests : AppiumTestBase
         // Verify new results are shown and are relevant to the updated map location.
         Assert.IsTrue(ElementExistsById("SearchResultsList", TimeSpan.FromSeconds(5)), "Expected search results to be visible after clicking 'Repeat Search Here'");
         Assert.IsTrue(ElementExistsByName("Ontario International Airport, Ontario, California", TimeSpan.FromSeconds(5)), "Expected to see search results relevant to the new map location after clicking 'Repeat Search Here'");
+    }
+
+    /// <summary>
+    /// On Windows the new wincore driver is so fast the SearchView can't seem to update
+    /// itself fast enough unless we add a manual delay
+    /// </summary>
+    private void SubmitText_d(AppiumElement element, string text)
+    {
+        SubmitText(element, text);
+#if WINDOWS_TEST
+        Thread.Sleep(200);
+#endif
     }
 }

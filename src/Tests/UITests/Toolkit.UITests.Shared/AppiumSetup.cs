@@ -10,8 +10,8 @@ namespace Toolkit.UITest.Shared;
 public static partial class AppiumSetup
 {
 #if WINDOWS_TEST
-    private static WindowsDriver? driver;
-    public static WindowsDriver? Driver => driver;
+    private static WincoreDriver? driver;
+    public static WincoreDriver? Driver => driver;
 #elif ANDROID_TEST
     private static AndroidDriver? driver;
     public static AndroidDriver? Driver => driver;
@@ -25,7 +25,7 @@ public static partial class AppiumSetup
 
     public static double? ScreenDensity { get; private set; }
 
-    private static WindowsDriver MakeWindowsDriver(string app, string port = "4723", int timeoutSeconds = 60)
+    private static WincoreDriver MakeWindowsDriver(string app, string port = "4723", int timeoutSeconds = 60)
     {
         var serverUri = new Uri(Environment.GetEnvironmentVariable("APPIUM_HOST") ?? "http://127.0.0.1:" + port);
         var driverOptions = new AppiumOptions()
@@ -36,7 +36,7 @@ public static partial class AppiumSetup
             App = app
         };
 
-        var windowsDriver = new WindowsDriver(serverUri, driverOptions, TimeSpan.FromSeconds(timeoutSeconds));
+        var windowsDriver = new WincoreDriver(serverUri, driverOptions, TimeSpan.FromSeconds(timeoutSeconds));
 
         return windowsDriver;
     }

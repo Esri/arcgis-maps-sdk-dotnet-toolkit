@@ -1,3 +1,5 @@
+using OpenQA.Selenium.Appium;
+
 namespace Toolkit.UITest.Shared.SearchViewControl;
 
 [TestClass]
@@ -113,7 +115,7 @@ public class SearchViewCustomization : AppiumTestBase
 
         // Restrict the GeoView to Colorado so the query should not return results near Ontario, California.
         FindElement("UpdateViewpointExtentToColorado", DefaultTimeout).Click();
-        SubmitText(FindElement("QueryEntry", DefaultTimeout), "ontario international");
+        SubmitText_d(FindElement("QueryEntry", DefaultTimeout), "ontario international");
 
         Assert.IsFalse(
             ElementExistsByName(OntarioInternationalAirportAddress, DefaultTimeout),
@@ -122,7 +124,7 @@ public class SearchViewCustomization : AppiumTestBase
         // Clear the previous search and disable GeoView binding so the search is no longer constrained by the current map extent.
         FindElement("ClearSearchButton").Click();
         FindElement("DisableGeoViewBindingButton").Click();
-        SubmitText(FindElement("QueryEntry", DefaultTimeout), "ontario international");
+        SubmitText_d(FindElement("QueryEntry", DefaultTimeout), "ontario international");
 
         Assert.IsTrue(
             ElementExistsByName(OntarioInternationalAirportAddress, DefaultTimeout),
@@ -249,7 +251,7 @@ public class SearchViewCustomization : AppiumTestBase
         await SearchWithEventSource(DefaultTimeout);
 
         // Workaround for issue: https://devtopia.esri.com/runtime/dotnet-api/issues/14195
-        SubmitText(
+        SubmitText_d(
             FindElement("QueryEntry", DefaultTimeout),
             "air");
         FindElement("ClearSearchButton").Click();
@@ -295,7 +297,7 @@ public class SearchViewCustomization : AppiumTestBase
         await SearchWithEventSource(DefaultTimeout);
 
         // Workaround for issue: https://devtopia.esri.com/runtime/dotnet-api/issues/14195
-        SubmitText(
+        SubmitText_d(
             FindElement("QueryEntry", DefaultTimeout),
             "air");
         FindElement("ClearSearchButton").Click();
@@ -344,7 +346,7 @@ public class SearchViewCustomization : AppiumTestBase
         Assert.AreEqual("0", GetLabelText(FindElement("DeselectedEventCountValue")));
 
         // Submit a query to show search results.
-        SubmitText(FindElement("QueryEntry", DefaultTimeout), "sugg");
+        SubmitText_d(FindElement("QueryEntry", DefaultTimeout), "sugg");
 
         FindElementByName("suggestion one", DefaultTimeout).Click();
 
@@ -363,18 +365,14 @@ public class SearchViewCustomization : AppiumTestBase
     private async Task ShowClearSearchButtonAndNoResultsMessage()
     {
         // Enter text to show the clear search button
-        SubmitText(FindElement("QueryEntry", DefaultTimeout), "testSearchview");
-
-        // At least on windows, SubmitText can return before the input is completed
-        await Task.Delay(1000);
+        SubmitText_d(FindElement("QueryEntry", DefaultTimeout), "testSearchview");
     }
 
     private async Task ShowRepeatSearchHereButton()
     {
         // Zoom to the extent of Colorado so the entered query returns expected category suggestions and results.
         FindElement("UpdateViewpointExtentToColorado", DefaultTimeout).Click();
-        SubmitText(FindElement("QueryEntry"), "airport");
-        await Task.Delay(1000); // submit text lag windows
+        SubmitText_d(FindElement("QueryEntry"), "airport");
         var selectSuggestion = FindElementByName("Airport", DefaultTimeout);
         selectSuggestion.Click();
 
@@ -393,11 +391,7 @@ public class SearchViewCustomization : AppiumTestBase
     {
         // Zoom to the extent of Colorado so the entered query returns expected category suggestions and results.
         FindElement("UpdateViewpointExtentToColorado", timeout).Click();
-        SubmitText(FindElement("QueryEntry", timeout), "airport");
-#if WINDOWS_TEST
-        // On windows SubmitText can return before text entry is actually complete
-        await Task.Delay(1000);
-#endif
+        SubmitText_d(FindElement("QueryEntry", timeout), "airport");
         var selectSuggestion = FindElementByName("Airport", timeout);
         selectSuggestion.Click();
     }
@@ -419,9 +413,21 @@ public class SearchViewCustomization : AppiumTestBase
 
     private void SubmitOntarioConventionCenterAddressQuery()
     {
-        SubmitText(
+        SubmitText_d(
             FindElement("QueryEntry", DefaultTimeout),
             OntarioConventionCenterAddress);
+    }
+
+    /// <summary>
+    /// On Windows the new wincore driver is so fast the SearchView can't seem to update
+    /// itself fast enough unless we add a manual delay
+    /// </summary>
+    private void SubmitText_d(AppiumElement element, string text)
+    {
+        SubmitText(element, text);
+#if WINDOWS_TEST
+        Thread.Sleep(200);
+#endif
     }
 
 #endregion
