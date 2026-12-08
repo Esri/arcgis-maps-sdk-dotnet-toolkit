@@ -92,23 +92,6 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
             Unloaded += OnViewUnloaded;
         }
 
-        private void UpdateMedia(Size desiredSize)
-        {
-            if (PopupMedia is null || PopupMedia.Value is null)
-            {
-                Content = null;
-                return;
-            }
-            if (PopupMedia.Type == PopupMediaType.Image)
-            {
-                UpdateImage();
-            }
-            else
-            {
-                UpdateChart(desiredSize);
-            }
-        }
-
         private void UpdateImage()
         {
             if (PopupMedia is null)
@@ -131,8 +114,8 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
 #else
                 Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(img, "FlipViewImage");
                 Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(img, GetAltText() ?? string.Empty);
-#endif
-#else
+#endif // End WPF
+#else // IF NOT WPF || WINUI
                 if (!string.IsNullOrEmpty(sourceUrl))
                 {
 #if MAUI
@@ -150,7 +133,7 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
                         }
                     }
                 }
-#endif
+#endif // END WPF || WINUI
 
 #if MAUI && __IOS__
                 UpdateImageContent(img);
@@ -311,10 +294,6 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
 
         private void OnPopupMediaPropertyChanged()
         {
-            System.Diagnostics.Debug.WriteLine(
-    $"View={System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(this)} " +
-    $"Type={PopupMedia?.Type} " + 
-    $"URL={PopupMedia?.Value?.SourceUrl}");
 #if WPF || WINUI
             _imageLoader.Cancel(clearSource: PopupMedia?.Type != PopupMediaType.Image);
             HasImageError = false;
