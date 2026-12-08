@@ -2,7 +2,9 @@
 
 ## Scope
 
-Exercise the default WPF Legend templates and its sample before applying this skill to additional controls. LayerLegend is a different control; do not treat this pilot as its validation.
+This optional example exercises the default WPF Legend templates and sample.
+Apply the parent skill directly to the requested control; running Legend first
+is not required. LayerLegend is different and is not validated by this example.
 
 Files:
 
@@ -27,11 +29,23 @@ Use existing toolkit scaling for explicit label sizes. Scale inherited sample te
 
 ## Real Windows check
 
-Have the user operate **Settings > Accessibility > Text size**. Record the initial setting and display scale. Keep the sample open while applying intermediate sizes, 200%, and the available maximum (Windows commonly exposes 225%).
+Follow the [shared verification contract](../../references/accessibility-verification.md).
+Ask permission for this run, save the original text setting and display scale,
+and automate **Settings > Accessibility > Text size** using available native UI
+automation. Keep the sample open while applying supported intermediate sizes,
+200%, and the actual available maximum; do not assume a particular Windows range.
 
-Verify labels and action captions update without restarting, stay readable, and remain reachable when the pane/window shrinks. Exercise Tab/Shift+Tab, activation, Narrator names/state, focus visibility, and high contrast. The user restores their original setting afterward.
+Verify setting readback, computed font sizes, text/clip bounds, reflow, and action
+reachability without restarting. Exercise Tab/Shift+Tab and activation, inspect
+native names/state and focus visibility, and use the theming skill for affected
+contrast checks. Restore and read back the exact original setting in guaranteed
+cleanup, including failure/cancellation, and confirm the app returns to baseline.
 
-Do not change the user's settings, use synthetic registry updates, or require magnification as the only way to resize text. An offline fixture is useful for repeatable layout checks; also record whether the real service-backed sample was exercised.
+Do not change settings without per-run permission or use synthetic registry
+updates. If supported automation is unavailable, run isolated checks and mark
+real-system delivery pending rather than requiring the user to test manually.
+Do not operate Narrator or infer speech from native names. Record whether the
+real service-backed sample was exercised.
 
 ## Evidence boundaries
 

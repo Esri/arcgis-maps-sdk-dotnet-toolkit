@@ -9,87 +9,63 @@ Make complete tasks discoverable and operable without sight. A populated name,
 a passing automation test, or a delivered notification does not prove that a
 screen-reader user can understand and operate the interface.
 
-## Start here: five gates
+Read the [shared verification contract](../references/accessibility-verification.md)
+for permissions, automation, cleanup, evidence, and the screen-reader boundary.
+This skill verifies native semantics and outcomes, not spoken reader output.
 
-Follow these gates in order. Use only the platform references relevant to the
-task; do not expand a targeted fix into an all-platform or full-WCAG audit.
-For requests to author or improve this skill, change documentation only.
+## Execution workflow
 
-1. **Scope and permission.** Identify the control/sample, target platforms,
-   intended reader and input routes, and allowed changes. Inspect repository
-   instructions and preserve user-owned work. Ask only for unresolved scope,
-   permissions, or decisions that affect the fix. Establish what verification is
-   available: automated regression, native inspection, or static review.
-   User-provided reader observations are optional supplementary evidence. Follow
-   the automation workflow below. Record unknown versions/settings as unknown,
-   not assumed defaults.
-2. **Reproduce the actual failure.** Use the shipping sample/host and intended
+Follow this workflow once for the scoped task. The action-to-outcome reference,
+feedback rules, scenario matrix, and platform references below support these
+steps; they are not additional execution workflows.
+
+1. **Scope and discover capabilities.** Identify the control/sample, target
+   platforms, input routes, and allowed changes. Apply the shared contract;
+   ask only for unresolved scope, permissions, or decisions. Inspect existing
+   targeted tests, `src\Tests\UITests\README.md`, and available native
+   inspection/input tools before choosing checks. Automate supported checks
+   rather than delegating them to the user. Do not install tools or create a
+   new harness without authorization.
+2. **Reproduce and inventory outcomes.** Use the shipping sample/host and intended
    action, including pointer opening when reported. Confirm the loaded toolkit
-   build, not just the source branch. Record the steps and observed failure before
-   changing behavior. Perform the action-to-outcome audit below before deciding
-   which semantics or announcements to add. Use available automation to reproduce
-   defects; a user bug report is helpful but not a prerequisite. State the
-   verification limit when reader output cannot be observed; do not require a
-   manual reader run before proceeding with supported checks.
-3. **Locate the failing layer.** Trace host/ancestors, applied styles/templates,
-   generated content, native semantics, actions/events, and reader behavior.
-   Inspect the actual exposed tree, not just properties on a child. Verify
-   unfamiliar APIs against official documentation for the target framework/OS.
-   Proceed with a demonstrated defect; do not invent peers or focus workarounds
-   merely because speech has not been observed.
-4. **Make the smallest supported fix.** Prefer native controls, existing peers,
-   handlers, and repository helpers. Correct the failing layer instead of
-   compensating with longer names or extra announcements. Preserve useful
-   children, native editing/actions, caller overrides, and lifecycle behavior.
-   Use the semantic and feedback rules below.
-5. **Retest and report.** Repeat the original failing task in the actual host,
-   then the applicable checklist routes and directly affected edge cases. Add
-   focused regressions and build the relevant head/sample for code changes.
-   Report each result with its evidence type. Stop when the scoped tasks are
-   verified or the remaining blocker is explicit; do not keep adding speculative
-   fixes to obtain a success-shaped result.
+   build and record the original steps and observed failure. Use the
+   action-to-outcome reference and ledger below to inventory scoped actions and
+   identify missing accessible information before choosing announcements.
+   Inspect reachable names, roles, values, state, children, supported patterns,
+   and events where available. User reports supplement this investigation;
+   they are not required to start it.
+3. **Locate and fix the defect.** Trace the full actual-host ancestor/template
+   path, styles, generated content, and native semantics/events before claiming
+   a child is reachable. A fixture that replaces templates or removes a parent
+   can bypass the defect. Prefer native controls, existing peers, handlers, and
+   repository helpers; preserve useful children, native editing/actions, caller
+   overrides, and lifecycle behavior. Apply the semantic and feedback rules
+   below to the demonstrated failing layer. If reproduction or inspection is
+   blocked, report the exact gap and request necessary guidance before
+   speculative native/focus changes. Clearly sourced static defects may be
+   addressed with live checks pending. Do not invent peers, blame reader settings,
+   or move focus merely because speech has not been observed.
+4. **Verify affected scenarios.** Repeat the original interaction in the actual
+   host and select directly affected cases from the scenario matrix below.
+   Verify exact application outcomes and native semantics/events, using native
+   input for navigation rather than direct Focus/Invoke. Keep fixture evidence
+   separate; add a production-composition regression when that layer changes.
+   Keep regressions focused on changed semantics, lifecycle, or hosting defects,
+   and build the affected head/sample for code changes. Apply the sizing/theming
+   skills' automatic checks only when those behaviors are affected; real settings
+   changes require per-run permission and restoration under the shared contract.
+5. **Report evidence and gaps.** Use the shared results format and action ledger
+   to show which actions passed, failed, or remain pending, including feedback
+   gaps and missing tools/permissions. Record the tested build, input routes,
+   assertions, and rerun commands; distinguish tests added from tests executed.
+   Official documentation establishes API behavior, not reader compatibility.
+   Mark reader speech/navigation untested unless the user supplies observations;
+   native checks alone do not establish reader accessibility. Do not call the
+   control fully audited when scoped actions/states remain unexamined. Stop when
+   scoped checks are complete or blockers are explicit, not after speculative
+   fixes produce a success-shaped result.
 
-Do not install readers/tools, alter machine-wide settings, enable recording, or
-take over a shared desktop without authorization. Let the user operate settings
-UI and restore original settings afterward. Use nonsensitive representative
-data in logs; do not commit automatically.
-
-## Practical automated verification
-
-Automate the checks that available tooling can establish; do not ask the user to
-perform checks Copilot can safely run. User reports can supply additional bugs
-and reader observations, but are not required to begin a scoped investigation.
-
-1. **Discover capabilities before choosing a test.** Inspect existing targeted
-   tests, `src\Tests\UITests\README.md`, and available native inspection/input
-   tools. Distinguish builds, fixture tests, actual-host native accessibility
-   inspection, and native keyboard/pointer input. Use only capabilities actually
-   available in the environment. Do not install dependencies or create a new
-   harness without the required authorization.
-2. **Run the supported checks.** Build the affected head/sample and add or run
-   focused regressions for demonstrated defects. Audit scoped actions and their
-   outcomes through the production host. Inspect reachable names, roles, values,
-   state, children, and patterns; inspect events where tooling supports them.
-   Exercise activation, search, selection, dismissal, and return where affected.
-   Use native input for navigation checks, not direct Invoke as a substitute.
-   Keep fixture and actual-host results separate. Desktop-driving tests need
-   permission even when the user requests automated testing.
-3. **Keep unsupported reader testing out of the workflow.** Do not start/stop
-   Narrator, inject screen-reader shortcuts, capture speech, or build a
-   reader-control harness as part of this skill. Native accessibility events,
-   app-authored announcement strings, and successful input do not establish
-   spoken output or eyes-free use. Report reader behavior as untested unless
-   the user supplies observations. Additional user-reported bugs are optional;
-   do not ask for a manual reader run as a completion prerequisite.
-4. **Leave repeatable regressions and an honest handoff.** Use existing test
-   projects, bounded waits, and readiness signals. Record the tested build,
-   routes, assertions, outcomes, and exact commands needed to rerun. Distinguish
-   tests added from tests executed, and list missing tools/permissions explicitly.
-   Stop test-owned helpers and release injected keys. Stop desktop-driving tests
-   on unexpected foreground changes or user interruption. Do not mark the sample
-   reader-accessible solely because automation passed.
-
-## Behavior first: action-to-outcome audit
+## Action-to-outcome reference
 
 Do not stop after checking names or Tab navigation. First understand what the
 control does, then check whether a user who cannot see the screen has equivalent
@@ -97,14 +73,14 @@ information about the outcome. Audit all distinct user-facing actions within the
 requested control/task, not the entire application. User reports supplement this
 inventory; do not wait for the user to enumerate every missing announcement.
 
-1. **Inventory actions and consequential changes.** Inspect the public behavior,
+- **Actions and consequential changes.** Inspect the public behavior,
    event handlers, applied templates, and sample usage. List opening, toggling,
    editing, clearing, selecting, committing, navigation, dismissal, retry, and
    relevant asynchronous/system-driven updates. Include dependent controls and
    content changed by an action, not just the clicked element. Use representative
    data and safe test routes; do not perform destructive actions or external
    side effects without authorization.
-2. **Observe before and after.** Capture the relevant application state, exposed
+- **Before-and-after evidence.** Capture the relevant application state, exposed
    native subtree, input focus, selected/expanded/enabled states, values, titles,
    and durable status text. Activate through the supported pointer or keyboard
    route and wait for the specific expected outcome. Requery replaced elements;
@@ -112,13 +88,13 @@ inventory; do not wait for the user to enumerate every missing announcement.
    ID, changed screenshot, arbitrary delay, or any changed result name is not
    proof that the correct page/data/outcome arrived. Static code tracing can
    supplement inspection but must not be reported as observed behavior.
-3. **Identify the information gap.** For each meaningful outcome, establish what
+- **Information gaps.** For each meaningful outcome, establish what
    the user needs to know, where that information is reachable, and how a change
    is exposed. Inspect native events when supported. If event capture is absent,
    record that limit and review the notification implementation separately;
    missing capture is not proof that no event was raised. Do not infer Narrator
    silence from tree differences alone.
-4. **Choose feedback, then retest.** Apply the decision rules below only to
+- **Feedback and retest evidence.** Apply the decision rules below only to
    demonstrated gaps. Repeat the action through the original route and check
    the expected data/state, reachable information, applicable native feedback,
    and focus behavior. Do not add an announcement merely to make a test pass.
@@ -161,7 +137,7 @@ Cover normal, empty, failure, recovery, and repeated-action states where relevan
   feedback. Do not invent extra speech when native feedback already represents
   the result.
 
-### Behavior regression checks
+### Scenario matrix
 
 Choose applicable cases from this table; mark omissions as untested or not
 applicable with a reason. Do not expand a scoped task into every possible platform
@@ -188,72 +164,11 @@ payload without claiming spoken delivery. Keep probes bounded and reuse existing
 test/inspection helpers; unavailable event tooling is a reported limit, not a
 reason to create an unrequested reader-control harness.
 
-## Core task checklist
-
-Apply only relevant rows using native inspection and supported input; mark others
-not applicable with a reason. Test forward and reverse native navigation where
-available. Reader scan/structural navigation and spoken output are not established
-by these automated checks.
-
-| Task | Required check |
-| --- | --- |
-| Discover and understand | Inspect reachable titles, instructions, headings, meaningful static text, reading order, and task-relevant alternatives in the native tree. |
-| Open or change context | Verify the new dialog/pane/page's title, content, and actions are exposed after native activation or pointer opening. |
-| Navigate and operate | Check each action's name/role/state and native patterns; exercise supported input and verify the resulting state. Inspect heading/link/list/table semantics where applicable. |
-| Edit, search, or select | Identify the input and value; preserve caret/editing/IME behavior. Reach results and accept/cancel selection without unexpected navigation. |
-| Handle changes and recovery | Verify zero/one/many results, loading/completion, warnings/errors, disabled states, and recovery. Status text remains exposed after updates; inspect native events where tooling supports them. |
-| Dismiss and return | Leave without a native keyboard trap, restore meaningful input focus, and reopen successfully. Removed focused content has a surviving destination. |
-
-For changed dynamic behavior, also cover rapid updates, delayed/out-of-order
-responses, unchanged counts with changed content, dismissal/unload, and repeated
-actions. For affected templates/lists, cover scrolling, virtualization/recycling,
-retemplate/reload, multiple instances, and representative custom templates.
-Include long/localized text and right-to-left layout where they affect the fix.
-Do not require irrelevant scenarios for every control.
-
-## Evidence and stopping rules
-
-Use precise claims. The evidence types below establish different things:
-
-| Evidence | What it establishes | What it does not establish |
-| --- | --- | --- |
-| Official documentation | An API or limitation is documented for a target version. | Compatibility of this control with a particular reader. |
-| Static review | A code/template defect or implementation property is identified. | Native exposure, activation, or speech. |
-| Native tree/actions/events | The inspected host exposes particular semantics, actions, or events. | Reader discovery, spoken output, or gesture behavior. |
-| Automated regression | The tested production path or explicitly scoped fixture passes its assertions. | Untested hosts, input routes, or live-reader behavior. |
-| Optional user-provided reader report | The user observed success or failure for the reported reader, build, mode, and input. | Other readers/platforms/settings or complete conformance. |
-
-- Label outcomes **verified**, **failed**, **pending**, or **not applicable**,
-  always paired with evidence type and scope. Reserve **reader-verified** for an
-  observed successful reader task; record user-reported evidence as such.
-- A user's report of silence or unreachable content is a failed reader check,
-  even if fixtures pass. Preserve that failure in the record. After a fix, mark
-  the new build's reader retest pending until performed; native success does not
-  erase the earlier failure.
-- Inspect the full actual-host ancestor/template path before claiming a child
-  is reachable. A fixture that overrides `Template`, changes styles, or removes
-  a parent can bypass the defect. Keep fixture evidence scoped and add a
-  regression through the production composition when that layer changes.
-- Record user-reported speech as reported, not an expected speech script.
-  If tools inspect events but not audio, say so. Direct automation Invoke,
-  screenshots, OCR, or sighted mouse rescue do not prove eyes-free operation.
-- If reproduction or native inspection is blocked, report the exact gap and
-  request necessary guidance before speculative native/focus changes. Clearly
-  sourced static defects may be addressed within the agreed scope, with live
-  checks left pending. Do not blame reader settings without evidence.
-- Use scoped, bounded probes and readiness signals. No arbitrary sleeps, global
-  listeners, infinite retries, or silent fallbacks for unavailable support.
-  Reuse existing tooling; do not build a new harness unless needed and authorized.
-
-Record OS/framework and loaded build once, plus the native tooling and input
-routes used. Include reader/version/settings only when supplied with a user
-report; otherwise mark them unknown without requesting them for automated checks.
-For each task report expected information, observed output, outcome/evidence, and
-any remaining gap. Do not repeatedly ask for known information or invent missing
-configuration. Correct earlier reports when new evidence contradicts them.
-Report which action-ledger entries were exercised, failed, or could not be
-verified. Do not call the control fully audited if only names were checked or
-other scoped actions/states remain unexamined.
+For discovery, inspect reachable titles, instructions, headings, static text,
+reading order, and task-relevant alternatives in the native tree. Include
+heading/link/list/table semantics where applicable. Use the scenario matrix
+above for affected actions and edge cases, including long/localized text and
+right-to-left layout when relevant, rather than running a second task checklist.
 
 ## Semantic rules
 
@@ -461,18 +376,3 @@ Assess AAA criteria such as 2.4.9 and 2.4.10 only when requested; do not label t
 AA. Use `accessible-keyboard`, `accessible-theming`, and `accessible-text-sizing`
 for their separate contracts when relevant. Screen-reader checks alone do not
 establish complete WCAG or all-platform accessibility.
-
-## Validation and handoff
-
-For code changes, use existing targeted tests/builds and
-`src\Tests\UITests\README.md` for Appium setup. Keep tests focused on the changed
-semantics, events, lifecycle, or production hosting defect. Documentation-only
-skill edits need no platform builds.
-
-Complete the scoped native checks with available tooling and report any blocked
-checks explicitly. User reader reports may supplement the results but are not
-required. Report changed files, action/outcome coverage and identified feedback
-gaps, a compact task/evidence table, and verification limits, including untested
-speech and reader navigation. Native keyboard success does not establish reader
-gestures or eyes-free use. Never claim reader compatibility from nonempty names,
-successful event dispatch, or passing native automation tests.

@@ -10,6 +10,9 @@ Prefer native semantic colors and existing theme resources over fixed colors.
 Dark appearance is not the same as high contrast. Using a system resource alone
 does not prove that the rendered foreground/background pair meets contrast requirements.
 
+Read the [shared verification contract](../references/accessibility-verification.md)
+for automated checks, per-run settings permission, restoration, and evidence limits.
+
 ## 1. Establish scope and platform expectations
 
 - Identify the control, sample, target platforms, supported OS versions, and allowed
@@ -22,11 +25,9 @@ does not prove that the rendered foreground/background pair meets contrast requi
 - Follow system settings by default, both at startup and while the control is open.
   Preserve an intentional host application's theme override outside contrast mode;
   do not let an ordinary light/dark choice suppress system contrast adaptation.
-- Do not change registry values, system themes, accessibility settings, or another
-  user's environment automatically. Have the user operate the real settings UI and
-  restore their initial settings after live checks.
-- Do not install tools, commit changes, or expand into unrelated control fixes
-  without authorization. For skill-authoring requests, change documentation only.
+- Automate isolated palette checks and, with per-run permission, real settings
+  changes using the shared contract. Do not alter system appearance without that
+  permission or treat a test palette as proof of OS theme-change delivery.
 
 ## 2. Inventory the entire control
 
@@ -213,39 +214,47 @@ This workflow provides engineering evidence, not conformance certification.
   for every possible user palette. Distinguish application-authored failures from
   user palette choices and unmodified native appearance; document exceptions narrowly.
 
-## 5. Verify behavior and report boundaries
+## 5. Automated verification
 
 1. Reproduce the problem with representative offline content and the real control
    templates. Include nested popups and generated content, not a parallel mock UI.
-2. Verify startup in every applicable mode, then switch modes while the same
-   instance stays open. Include normal to contrast, changes between contrast
-   palettes, and contrast back to the prior light/dark appearance.
-3. On Windows, have the user test available light- and dark-background contrast
-   themes and a custom palette. On mobile/Catalyst, record the exact OS setting,
-   version, and available contrast levels. Do not automate machine-wide changes.
+2. Automate isolated checks through the existing production theme mechanism for
+   applicable normal appearance and contrast modes. On Windows, cover light- and
+   dark-background contrast palettes plus a custom role palette. On Android,
+   iOS, and Mac Catalyst, use their actual supported contrast model, not assumed
+   Windows roles. Where injection is unavailable, report the gap rather than
+   adding production bypasses. Verify startup, live transitions on the same
+   instance, palette changes, and restoration to prior appearance.
+3. For each requested platform, discover supported device/emulator or Settings UI
+   automation. With permission for this run, change real appearance/contrast
+   settings using the shared restoration protocol. Read back the selected mode
+   and palette/contrast value, assert resolved application colors/state updates,
+   and verify startup separately. Restore exact original settings and app
+   appearance even after failures. Unsupported or declined real-settings checks
+   remain pending; do not require manual testing to finish supported checks.
 4. Open menus/flyouts before and after switching; add/recycle list items, change
    selection, show errors/loading/empty states, and reopen/retemplate the control.
    Check for stale brushes, missing borders/icons, lost focus, and reset user styles.
 5. Exercise keyboard focus, hover, press, selection, disabled states, and touch
    where applicable. Verify focus and selection remain distinguishable together.
-   Confirm accessible names, roles, and states with the target screen reader when
-   templates/handlers change.
+   Inspect native accessible names, roles, and states when templates/handlers
+   change. Reader speech/navigation are not verified by these checks.
 6. Preserve public templates, brushes, and style customization. Test defaults and
    representative overrides separately; do not silently replace host-set values.
-7. Add focused regressions using existing tests for changed resource/state behavior
-   and runtime updates. Build the relevant head/sample with repository commands;
-   use `src\Tests\UITests\README.md` for UI-test setup. Do not install tooling merely
-   for this audit. Documentation-only skill edits do not require platform builds.
-8. Label static inspection, simulated palette/resource checks, real-system changes,
-   visual review, measured contrast, and screen-reader checks separately. A build,
-   resource-key check, screenshot alone, or simulated theme is not full verification.
+7. Automate assertions for effective foreground/background, opacity/compositing,
+   state indicators, borders, and glyphs using runtime-resolved values. Calculate
+   and assert the full-precision ratios in section 4 for each affected state.
+   A resource-key assertion or screenshot alone is insufficient; report pairs
+   that cannot be measured reliably instead of declaring them passed. Use scoped
+   rendered evidence to check gradients, variable surfaces, and thin indicators.
+8. Add focused regressions for changed resource/state behavior and runtime updates,
+   and build the affected head/sample. Include affected enlarged-text layouts
+   using `accessible-text-sizing`; do not expand into an unrelated sizing audit.
 
-Report changed files and a compact evidence table with platform/control part,
-OS/app theme and contrast setting, interaction state, resolved color pair and ratio
-where measured, outcome, and evidence type. Mark **verified**, **failed**, **pending**,
-or **not applicable**, with reasons. Record unavailable tools/settings, untested
-targets, user-reported checks without details, and remaining live checks plainly.
-Never infer all-parts or all-platform accessibility from a single passing template.
+Use the shared results format. Include platform/control part, actual OS/app mode,
+palette/contrast value, interaction state, resolved color pair, measured ratio,
+applicable threshold/exception, and settings-restoration result. Distinguish
+isolated palette behavior from real OS integration; reader output remains untested.
 
 ## Official references
 

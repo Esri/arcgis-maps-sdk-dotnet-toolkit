@@ -11,6 +11,9 @@ leave it in both directions. Use platform-native interaction patterns and a
 meaningful focus order; adding every visual element to the Tab sequence is not
 accessibility.
 
+Read the [shared verification contract](../references/accessibility-verification.md)
+for permissions, automated settings checks, cleanup, and evidence limits.
+
 ## 1. Establish scope and expected interactions
 
 - Identify the control, sample, target platforms, supported OS/framework versions,
@@ -41,9 +44,8 @@ accessibility.
 - Record the host controls immediately before and after the toolkit control.
   Control-local navigation must integrate with the application's focus sequence,
   not stop at the toolkit boundary.
-- Do not change global keyboard/accessibility settings, install tools, or commit
-  changes automatically. Have the user operate settings UI for real-system checks
-  and restore their original settings afterward.
+- Apply the shared per-run permission/restoration protocol before changing real
+  keyboard/accessibility settings. Never change keymaps merely to make a test pass.
 
 ## 2. Design a meaningful keyboard contract
 
@@ -284,11 +286,15 @@ Establish trustworthy evidence for each live run:
 5. Test empty/loading/error states, disabled/hidden actions, filtering, removal of
    the focused item, async refreshes, virtualization, scrolling, resize/reflow,
    right-to-left layouts, custom templates, reload, and multiple instances.
+   Select cases affected by the requested change; this is not a requirement to
+   audit every platform/state for a targeted fix.
    Ensure async completion does not steal focus after the user leaves.
-6. Check focus in normal and contrast themes and with enlarged text. Use
-   `accessible-theming` and `accessible-text-sizing` when those concerns need fixes.
-   Verify names, roles, values, and focus/state announcements with Narrator,
-   TalkBack, or VoiceOver as applicable, separately from keyboard-only checks.
+6. Automate affected focus checks in normal/contrast appearance and enlarged text
+   using `accessible-theming` and `accessible-text-sizing`. Use isolated checks
+   first; real settings changes require per-run permission and restoration.
+   Inspect native names, roles, values, and focus/state events where available.
+   Do not operate a screen reader or require a manual reader run; speech and
+   reader navigation remain untested unless the user supplies observations.
 7. Add focused regressions for changed behavior in existing tests. Use
    `src\Tests\UITests\README.md` for Appium setup. Send real keyboard events for
    traversal tests; direct `Focus()` calls or automation Invoke cannot prove the
@@ -301,13 +307,10 @@ Establish trustworthy evidence for each live run:
    changes. Documentation-only skill edits do not require platform builds.
    Static review, simulated key handlers, and builds are not live keyboard evidence.
 
-Report changed files and a compact evidence table: platform/control, OS/framework
-and keyboard-navigation settings, action/keys, expected and actual focus/result,
-outcome, and evidence type (static, simulated, real-keyboard, real-pointer,
-screen-reader).
-Mark **verified**, **failed**, **pending**, or **not applicable**, with reasons.
-State missing tooling, untested targets, and remaining live checks plainly; never
-infer all-platform support or absence of traps from a single passing entry path.
+Use the shared results format with action/keys, expected and actual focus/result,
+host entry/exit sequence, native input route, and keyboard-navigation settings.
+Label simulated handlers separately from native input. Never infer absence of
+traps from one passing entry path or reader compatibility from keyboard success.
 
 ## Official references
 
