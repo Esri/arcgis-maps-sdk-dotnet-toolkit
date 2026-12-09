@@ -106,6 +106,7 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
 #else
                 Image img = Content as Image ?? new Image();
 #endif
+
                 var sourceUrl = PopupMedia.Value?.SourceUrl;
 #if WPF || WINUI
                 _imageLoader.UpdateSource(img, sourceUrl, _refreshTimer?.IsEnabled == true);
@@ -115,20 +116,13 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
                 Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(img, "FlipViewImage");
                 Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(img, GetAltText() ?? string.Empty);
 #endif // End WPF
-#else // IF NOT WPF || WINUI
+#else
                 if (!string.IsNullOrEmpty(sourceUrl))
                 {
-#if MAUI
                     if (img.Source is not RuntimeStreamImageSource rsis || rsis.Source?.OriginalString != sourceUrl || _refreshTimer?.IsRunning == true)
                     {
                         if (TryCreateImageSource(sourceUrl, out var source, _refreshTimer?.IsRunning == true))
                         {
-#else
-                    if (img.Source is not BitmapImage bmi || bmi.UriSource?.OriginalString != sourceUrl || _refreshTimer?.IsEnabled == true)
-                    {
-                        if (TryCreateImageSource(sourceUrl, out var source, _refreshTimer?.IsEnabled == true))
-                        {
-#endif
                             img.Source = source;
                         }
                     }
