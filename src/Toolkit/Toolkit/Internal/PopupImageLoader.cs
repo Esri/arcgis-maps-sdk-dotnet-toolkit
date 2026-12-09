@@ -1,4 +1,3 @@
-#if WPF || WINUI || MAUI
 using System.IO;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -230,4 +229,3 @@ namespace Esri.ArcGISRuntime.Toolkit.Internal
         }
     }
 }
-#endif
