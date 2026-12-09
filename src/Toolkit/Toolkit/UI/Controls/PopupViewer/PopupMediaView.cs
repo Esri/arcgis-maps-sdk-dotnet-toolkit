@@ -57,15 +57,18 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
         public bool HasImageError
         {
             get => (bool)GetValue(HasImageErrorProperty);
-            private set => SetValue(HasImageErrorProperty, value);
+            private set => SetValue(HasImageErrorPropertyKey, value);
         }
+
+        private static readonly DependencyPropertyKey HasImageErrorPropertyKey =
+            PropertyHelper.CreateReadOnlyProperty<bool, PopupMediaView>(
+                nameof(HasImageError), false);
 
         /// <summary>
         /// Identifies the <see cref="HasImageError"/> dependency property.
         /// </summary>
         public static readonly DependencyProperty HasImageErrorProperty =
-            PropertyHelper.CreateProperty<bool, PopupMediaView>(
-                nameof(HasImageError), false);
+            PropertyHelper.GetProperty(HasImageErrorPropertyKey);
 #endif
 
         /// <summary>
@@ -106,6 +109,7 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
 #else
                 Image img = Content as Image ?? new Image();
 #endif
+
                 var sourceUrl = PopupMedia.Value?.SourceUrl;
 #if WPF || WINUI || MAUI
 #if MAUI
@@ -122,17 +126,10 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
 #else
                 if (!string.IsNullOrEmpty(sourceUrl))
                 {
-#if MAUI
                     if (img.Source is not RuntimeStreamImageSource rsis || rsis.Source?.OriginalString != sourceUrl || _refreshTimer?.IsRunning == true)
                     {
                         if (TryCreateImageSource(sourceUrl, out var source, _refreshTimer?.IsRunning == true))
                         {
-#else
-                    if (img.Source is not BitmapImage bmi || bmi.UriSource?.OriginalString != sourceUrl || _refreshTimer?.IsEnabled == true)
-                    {
-                        if (TryCreateImageSource(sourceUrl, out var source, _refreshTimer?.IsEnabled == true))
-                        {
-#endif
                             img.Source = source;
                         }
                     }

@@ -141,15 +141,7 @@ namespace Esri.ArcGISRuntime.Toolkit.Internal
             catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
             {
             }
-            catch (Exception ex) when (ex is ArcGISServerException || ex is HttpRequestException || ex is IOException || ex is NotSupportedException || ex is ArgumentException || ex is OperationCanceledException
-#if WPF
-                || ex is FileFormatException
-#elif WINUI
-                || ex is System.Runtime.InteropServices.COMException
-#elif MAUI
-                || ex is ArcGISRuntimeException || ex is InvalidOperationException
-#endif
-                )
+            catch (Exception ex)
             {
                 await InvokeAsync(image, () =>
                 {
