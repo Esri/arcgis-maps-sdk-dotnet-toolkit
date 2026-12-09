@@ -57,15 +57,18 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
         public bool HasImageError
         {
             get => (bool)GetValue(HasImageErrorProperty);
-            private set => SetValue(HasImageErrorProperty, value);
+            private set => SetValue(HasImageErrorPropertyKey, value);
         }
+
+        private static readonly DependencyPropertyKey HasImageErrorPropertyKey =
+            PropertyHelper.CreateReadOnlyProperty<bool, PopupMediaView>(
+                nameof(HasImageError), false);
 
         /// <summary>
         /// Identifies the <see cref="HasImageError"/> dependency property.
         /// </summary>
         public static readonly DependencyProperty HasImageErrorProperty =
-            PropertyHelper.CreateProperty<bool, PopupMediaView>(
-                nameof(HasImageError), false);
+            PropertyHelper.GetProperty(HasImageErrorPropertyKey);
 #endif
 
         /// <summary>
