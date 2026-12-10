@@ -10,13 +10,10 @@ Prefer native semantic colors and existing theme resources over fixed colors.
 Dark appearance is not the same as high contrast. Using a system resource alone
 does not prove that the rendered foreground/background pair meets contrast requirements.
 
-Read the [shared verification contract](../references/accessibility-verification.md)
-for automated checks, per-run settings permission, restoration, and evidence limits.
+Follow the [shared audit and fix workflow](../references/accessibility-verification.md).
 
-## 1. Establish scope and platform expectations
+## Platform expectations
 
-- Identify the control, sample, target platforms, supported OS versions, and allowed
-  changes. Inspect repository instructions and preserve user-owned changes.
 - This repository's WPF controls support normal appearance and Windows contrast
   themes; do not introduce or require WPF dark-theme support for this work.
 - WinUI and .NET MAUI controls should support light, dark, and the contrast settings
@@ -25,11 +22,8 @@ for automated checks, per-run settings permission, restoration, and evidence lim
 - Follow system settings by default, both at startup and while the control is open.
   Preserve an intentional host application's theme override outside contrast mode;
   do not let an ordinary light/dark choice suppress system contrast adaptation.
-- Automate isolated palette checks and, with per-run permission, real settings
-  changes using the shared contract. Do not alter system appearance without that
-  permission or treat a test palette as proof of OS theme-change delivery.
 
-## 2. Inventory the entire control
+## Control parts and states
 
 Trace default styles, merged dictionaries, data/control templates, native handlers,
 code-created views, generated rich text, and runtime state changes. Inspect the
@@ -54,7 +48,7 @@ Do not recolor user imagery or map symbology indiscriminately; document any esse
 content exception narrowly. Adjacent captions, controls, and focus indicators are
 not exempt merely because the control contains a map or photograph.
 
-## 3. Reuse repository mechanisms
+## Repository theme mechanisms
 
 Read the relevant references below before implementing. They are prior art, not a
 certified list of accessible controls; inspect their limitations and measure the
@@ -179,7 +173,7 @@ References:
 - `src\Toolkit\Toolkit\UI\Controls\PopupViewer\`: MAUI companions for contrast-aware
   captions, fields, attachments, navigation, glyphs, and nested surfaces.
 
-## 4. Measure WCAG contrast, not just resource usage
+## Contrast thresholds and measurement
 
 Use [WCAG 2.2](https://www.w3.org/TR/WCAG22/) with
 [WCAG2ICT](https://www.w3.org/TR/wcag2ict/) for native software interpretation.
@@ -214,7 +208,7 @@ This workflow provides engineering evidence, not conformance certification.
   for every possible user palette. Distinguish application-authored failures from
   user palette choices and unmodified native appearance; document exceptions narrowly.
 
-## 5. Automated verification
+## Palette and interaction checks
 
 1. Reproduce the problem with representative offline content and the real control
    templates. Include nested popups and generated content, not a parallel mock UI.
@@ -225,13 +219,8 @@ This workflow provides engineering evidence, not conformance certification.
    Windows roles. Where injection is unavailable, report the gap rather than
    adding production bypasses. Verify startup, live transitions on the same
    instance, palette changes, and restoration to prior appearance.
-3. For each requested platform, discover supported device/emulator or Settings UI
-   automation. With permission for this run, change real appearance/contrast
-   settings using the shared restoration protocol. Read back the selected mode
-   and palette/contrast value, assert resolved application colors/state updates,
-   and verify startup separately. Restore exact original settings and app
-   appearance even after failures. Unsupported or declined real-settings checks
-   remain pending; do not require manual testing to finish supported checks.
+3. For authorized real-settings checks, compare OS mode and palette/contrast
+   readback with resolved app colors and states, both live and at startup.
 4. Open menus/flyouts before and after switching; add/recycle list items, change
    selection, show errors/loading/empty states, and reopen/retemplate the control.
    Check for stale brushes, missing borders/icons, lost focus, and reset user styles.
@@ -243,13 +232,12 @@ This workflow provides engineering evidence, not conformance certification.
    representative overrides separately; do not silently replace host-set values.
 7. Automate assertions for effective foreground/background, opacity/compositing,
    state indicators, borders, and glyphs using runtime-resolved values. Calculate
-   and assert the full-precision ratios in section 4 for each affected state.
+   and assert the full-precision contrast ratios for each affected state.
    A resource-key assertion or screenshot alone is insufficient; report pairs
    that cannot be measured reliably instead of declaring them passed. Use scoped
    rendered evidence to check gradients, variable surfaces, and thin indicators.
-8. Add focused regressions for changed resource/state behavior and runtime updates,
-   and build the affected head/sample. Include affected enlarged-text layouts
-   using `accessible-text-sizing`; do not expand into an unrelated sizing audit.
+8. Include affected enlarged-text layouts using `accessible-text-sizing`; do
+   not expand into an unrelated sizing audit.
 
 Use the shared results format. Include platform/control part, actual OS/app mode,
 palette/contrast value, interaction state, resolved color pair, measured ratio,

@@ -9,61 +9,12 @@ Make complete tasks discoverable and operable without sight. A populated name,
 a passing automation test, or a delivered notification does not prove that a
 screen-reader user can understand and operate the interface.
 
-Read the [shared verification contract](../references/accessibility-verification.md)
-for permissions, automation, cleanup, evidence, and the screen-reader boundary.
-This skill verifies native semantics and outcomes, not spoken reader output.
-
-## Execution workflow
-
-Follow this workflow once for the scoped task. The action-to-outcome reference,
-feedback rules, scenario matrix, and platform references below support these
-steps; they are not additional execution workflows.
-
-1. **Scope and discover capabilities.** Identify the control/sample, target
-   platforms, input routes, and allowed changes. Apply the shared contract;
-   ask only for unresolved scope, permissions, or decisions. Inspect existing
-   targeted tests, `src\Tests\UITests\README.md`, and available native
-   inspection/input tools before choosing checks. Automate supported checks
-   rather than delegating them to the user. Do not install tools or create a
-   new harness without authorization.
-2. **Reproduce and inventory outcomes.** Use the shipping sample/host and intended
-   action, including pointer opening when reported. Confirm the loaded toolkit
-   build and record the original steps and observed failure. Use the
-   action-to-outcome reference and ledger below to inventory scoped actions and
-   identify missing accessible information before choosing announcements.
-   Inspect reachable names, roles, values, state, children, supported patterns,
-   and events where available. User reports supplement this investigation;
-   they are not required to start it.
-3. **Locate and fix the defect.** Trace the full actual-host ancestor/template
-   path, styles, generated content, and native semantics/events before claiming
-   a child is reachable. A fixture that replaces templates or removes a parent
-   can bypass the defect. Prefer native controls, existing peers, handlers, and
-   repository helpers; preserve useful children, native editing/actions, caller
-   overrides, and lifecycle behavior. Apply the semantic and feedback rules
-   below to the demonstrated failing layer. If reproduction or inspection is
-   blocked, report the exact gap and request necessary guidance before
-   speculative native/focus changes. Clearly sourced static defects may be
-   addressed with live checks pending. Do not invent peers, blame reader settings,
-   or move focus merely because speech has not been observed.
-4. **Verify affected scenarios.** Repeat the original interaction in the actual
-   host and select directly affected cases from the scenario matrix below.
-   Verify exact application outcomes and native semantics/events, using native
-   input for navigation rather than direct Focus/Invoke. Keep fixture evidence
-   separate; add a production-composition regression when that layer changes.
-   Keep regressions focused on changed semantics, lifecycle, or hosting defects,
-   and build the affected head/sample for code changes. Apply the sizing/theming
-   skills' automatic checks only when those behaviors are affected; real settings
-   changes require per-run permission and restoration under the shared contract.
-5. **Report evidence and gaps.** Use the shared results format and action ledger
-   to show which actions passed, failed, or remain pending, including feedback
-   gaps and missing tools/permissions. Record the tested build, input routes,
-   assertions, and rerun commands; distinguish tests added from tests executed.
-   Official documentation establishes API behavior, not reader compatibility.
-   Mark reader speech/navigation untested unless the user supplies observations;
-   native checks alone do not establish reader accessibility. Do not call the
-   control fully audited when scoped actions/states remain unexamined. Stop when
-   scoped checks are complete or blockers are explicit, not after speculative
-   fixes produce a success-shaped result.
+Follow the [shared audit and fix workflow](../references/accessibility-verification.md).
+This skill checks native semantics and outcomes, not spoken reader output.
+Use the original input route, including pointer opening when reported. Inspect
+the full actual-host ancestor/template path: removing a parent in a fixture can
+make otherwise unreachable children appear accessible. When that layer changes,
+include a production-composition regression.
 
 ## Action-to-outcome reference
 
@@ -99,15 +50,9 @@ inventory; do not wait for the user to enumerate every missing announcement.
    the expected data/state, reachable information, applicable native feedback,
    and focus behavior. Do not add an announcement merely to make a test pass.
 
-Maintain an action ledger in the investigation output or existing session
-tracking, not a new repository document unless requested:
-
-| Action and starting state | Observed application outcome | Information needed without sight | Existing accessible information/event | Gap and chosen fix | Retest outcome/evidence |
-| --- | --- | --- | --- | --- | --- |
-
-Record the input route, tested host/build, and expected final state with each
-action. Separate observed facts from expected behavior and proposed feedback.
-Cover normal, empty, failure, recovery, and repeated-action states where relevant.
+For each action in the shared table, record the information needed without
+sight, what was actually reachable, and any observed native event. Distinguish
+proposed feedback from the result observed on retest.
 
 ### Feedback decision rules
 

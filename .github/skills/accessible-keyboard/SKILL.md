@@ -11,46 +11,19 @@ leave it in both directions. Use platform-native interaction patterns and a
 meaningful focus order; adding every visual element to the Tab sequence is not
 accessibility.
 
-Read the [shared verification contract](../references/accessibility-verification.md)
-for permissions, automated settings checks, cleanup, and evidence limits.
+Follow the [shared audit and fix workflow](../references/accessibility-verification.md).
+In its inventory, pair **every pointer action** with the expected keyboard route,
+focus destination, and observable result. Include hover, double-click, context
+menus, drag/reorder, map navigation, and automatic dependent selection. Identify
+the host controls on either side. Baseline actual keyboard input and, before
+changing selection or activation, actual pointer behavior. Never change keymaps
+to make a test pass or add speculative focus code when native input is blocked.
 
-## 1. Establish scope and expected interactions
+## Expected keyboard interactions
 
-- Identify the control, sample, target platforms, supported OS/framework versions,
-  and allowed changes. Inspect repository instructions and preserve user-owned
-  changes. For skill-authoring requests, change documentation only.
-- Before changing keyboard behavior, establish and record a real-keyboard baseline
-  for each target being changed, using the existing controls and templates.
-  Code inspection, successful builds, and behavior on another platform are not
-  substitutes. Fix only demonstrated gaps: leave working native behavior unchanged
-  and do not copy handlers or workarounds between platforms without reproducing
-  the need. If native verification is unavailable, report the blocker and ask for
-  guidance rather than adding speculative keyboard code. Preserve a reproducible
-  pre-change state without reverting user-owned edits, and compare the same
-  interactions before and after the fix. Include pointer behavior in the baseline
-  when changing selection or activation. When attributing a newly reported failure
-  to the change, compare that scenario against the preserved baseline where
-  feasible; otherwise state that the attribution is inferred, not verified.
-- Inventory every pointer action and record its keyboard equivalent, including
-  hover-revealed actions, double-click, right-click/context menus, drag/reorder,
-  sliders, map/image pan and zoom, media, links, pagination, and dismiss buttons.
-  Include default and public custom templates, generated content, and popups.
-- Provide equivalent outcomes, not simulated mouse coordinates. Prefer native
-  commands and shared action logic so keyboard and pointer paths have the same
-  validation, enabled state, errors, and result. Do not remove pointer behavior.
-- Establish the intended navigation pattern for each component before editing:
-  independent controls normally use Tab; native composite widgets commonly use
-  one Tab entry point with arrow-key navigation within the group.
-- Record the host controls immediately before and after the toolkit control.
-  Control-local navigation must integrate with the application's focus sequence,
-  not stop at the toolkit boundary.
-- Apply the shared per-run permission/restoration protocol before changing real
-  keyboard/accessibility settings. Never change keymaps merely to make a test pass.
-
-## 2. Design a meaningful keyboard contract
-
-Write a small action/key/focus-result matrix for the actual control. Use native
-defaults unless a demonstrated gap requires custom handling.
+Use the patterns below as expectations, not assumed passes. Prefer native
+commands and shared action logic so keyboard and pointer input produce the same
+validation, enabled state, errors, and result.
 
 | Interaction | Expected behavior |
 | --- | --- |
@@ -113,7 +86,7 @@ defaults unless a demonstrated gap requires custom handling.
   actually succeeds. Do not swallow Tab, Shift+Tab, Escape, modifiers, or unrelated
   keys at a parent merely to patch one child.
 
-## 3. Manage focus deliberately, only when necessary
+## Focus management
 
 - Prefer built-in focus traversal and control behavior. Add explicit focus
   management for demonstrated gaps, not to continuously force focus into a widget.
@@ -152,7 +125,7 @@ defaults unless a demonstrated gap requires custom handling.
 - Stop continuous pan/zoom/key-repeat actions on key release, lost focus, unload,
   or window deactivation so missed key-up events cannot leave content moving.
 
-## 4. Apply platform-specific behavior
+## Platform-specific behavior
 
 Verify official platform documentation and repository prior art before using an
 unfamiliar API. The following references are starting points, not proof that the
@@ -221,7 +194,7 @@ referenced implementation is accessible or a pattern to copy without review.
   `src\Toolkit\Toolkit.Maui\Internal\PopupKeyboardNavigation`.
   Reuse applicable lifecycle/focus helpers instead of adding global listeners.
 
-## 5. Use WCAG for native-software accessibility
+## WCAG guidance for native software
 
 Interpret [WCAG 2.2](https://www.w3.org/TR/WCAG22/) using
 [WCAG2ICT](https://www.w3.org/TR/wcag2ict/). This is an engineering workflow, not
@@ -245,7 +218,7 @@ If explicitly requested, assess 2.1.3 Keyboard (No Exception), 2.4.12 Focus Not
 Obscured (Enhanced), and 2.4.13 Focus Appearance as AAA criteria. Do not label
 AAA requirements as AA or claim full WCAG compliance from keyboard checks alone.
 
-## 6. Reproduce, verify, and report
+## Native keyboard checks
 
 Establish trustworthy evidence for each live run:
 
@@ -261,6 +234,16 @@ Establish trustworthy evidence for each live run:
   windows, and input that missed its target are invalid attempts, not passes.
   If a window disappears, check process liveness and available crash evidence
   before calling it either an automation failure or an application crash.
+- Reuse existing UI-test infrastructure and scoped input/focus diagnostics before
+  creating a new harness. Assert the starting view, actual focus target, and data
+  readiness before activation; wait for the resulting view/content and reacquire
+  replaced elements before the next action. Do not send an unverified Tab/Enter
+  chain across asynchronous transitions or assume reopening shows the initial view.
+- When repeated UIA focus reports are inconclusive, stop repeating the same probe.
+  Escalate to scoped framework focus diagnostics and native action/outcome checks;
+  a Window/Pane report alone does not prove a missing target or extra Tab stop.
+  Use the [Windows verification reference](references/windows-verification.md)
+  for provider limitations, input sequencing, and evidence capture.
 
 1. Reproduce the failure using the real control/templates with representative data.
    In a host page, place a focusable control before and after the control under
@@ -277,9 +260,10 @@ Establish trustworthy evidence for each live run:
    Separately regression-test affected actions with actual pointer input, not
    automation Invoke or keyboard equivalents. For selection changes, cover
    unfiltered and filtered results, switching after a prior selection, reselecting
-   the current item, and zero/one/multiple-item cases. Include automatic dependent
-   selection and Back/reopen transitions; verify the final selection, navigation,
-   and process stability, not merely the absence of an immediate exception.
+   the current item, zero/one/multiple-item cases, and first/last-result boundaries.
+   Include automatic dependent selection and native Back -> reopen -> Close,
+   including nested views where applicable; verify the final selection, navigation,
+   owning host, and process stability, not merely the absence of an exception.
 4. Open and dismiss menus, suggestions, flyouts, sheets, and dialogs. Verify
    initial focus, background availability, cancellation, restoration, and that
    neither entry nor exit requires pointer input. Test nested surfaces.
@@ -295,6 +279,8 @@ Establish trustworthy evidence for each live run:
    Inspect native names, roles, values, and focus/state events where available.
    Do not operate a screen reader or require a manual reader run; speech and
    reader navigation remain untested unless the user supplies observations.
+   Record unavailable checks and their exact blocker once; retry only when a new
+   capability, permission, or relevant observation changes that blocker.
 7. Add focused regressions for changed behavior in existing tests. Use
    `src\Tests\UITests\README.md` for Appium setup. Send real keyboard events for
    traversal tests; direct `Focus()` calls or automation Invoke cannot prove the
@@ -303,9 +289,9 @@ Establish trustworthy evidence for each live run:
    another platform's tests or direct handler calls do not cover generated-binding
    feedback. If automated coverage is unavailable, preserve the manual regression
    case and identify that coverage gap explicitly.
-8. Build the relevant head/sample and run the smallest applicable tests for code
-   changes. Documentation-only skill edits do not require platform builds.
-   Static review, simulated key handlers, and builds are not live keyboard evidence.
+8. On the final build of each changed target, verify host entry/exit in both
+   directions, affected activation, and dismissal/focus restoration. This smoke
+   check does not replace the affected before/after journeys.
 
 Use the shared results format with action/keys, expected and actual focus/result,
 host entry/exit sequence, native input route, and keyboard-navigation settings.

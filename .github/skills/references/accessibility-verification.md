@@ -1,15 +1,64 @@
 # Shared accessibility verification
 
-Read this reference when using any of the four accessibility skills. It defines
-their common permissions, automation, and evidence contract; each skill supplies
-the checks for its own discipline. For skill-authoring requests, edit documentation
-only. Do not start application tests or change system settings to validate prose.
+Use **one workflow and one coverage table** for the selected runtime skills.
+Each skill supplies checks, not another audit sequence. For skill-authoring
+requests, edit documentation only; do not run apps or change settings.
 
-## Scope and automation
+## Audit and fix workflow
 
-- Inspect repository instructions and preserve user-owned work. Audit the requested
-  control, affected actions/states, and target platforms, not the entire host app.
-  Cross-skill checks cover affected behavior, not an automatic full audit.
+1. **Confirm scope.** Use the control, platforms, accessibility areas, and audit
+   or fix intent the user supplied. Use their page/app if specified, otherwise
+   the representative sample. Ask only for missing decisions. An audit reports
+   findings; it does not authorize production edits.
+2. **Inventory from code before opening an app.** In one source pass across the
+   selected platforms, trace shared code, platform templates/handlers, public
+   customization, and host usage. List every in-scope component, action, and
+   consequential state: include hidden pages, conditional commands, popups,
+   generated/virtualized items, and loading, empty, error, and recovery paths.
+   Record platform differences, source location, route/data prerequisite, and
+   expected outcome for each applicable check.
+3. **Baseline one app at a time, before fixes.** Preserve a reproducible
+   pre-change build/configuration without reverting user edits. Open the first
+   platform's host and exercise all reachable inventory rows. While each state
+   is available, collect evidence for **all selected areas** (for example,
+   keyboard focus at enlarged text size and its contrast on the same button).
+   Keep distinct assertions, and test setting transitions and startup where
+   required. Finish that app's checks and cleanup before operating the next.
+   Record all failures, not just the first.
+4. **Reconcile coverage.** Compare observations to the code inventory for every
+   selected platform and area. For missing UI, try existing routes, valid data,
+   and supported public configuration. Distinguish a visible component missing
+   from the accessibility tree from a state the host never entered. Mark
+   unreachable or untested rows **pending** with the prerequisite and blocker;
+   use **not applicable** only for a demonstrated platform/configuration exclusion.
+   Do not hold up reachable work or substitute another platform's results.
+5. **Resolve confirmed issues according to intent.** For audit only, report
+   confirmed defects without applying fixes. For a fix request, address all
+   confirmed in-scope defects in one coding phase across platforms; change
+   shared code once where appropriate. Reverify affected rows and dependent
+   behavior on each affected target, **one app at a time**, combining selected
+   checks as in the baseline. Compare the same routes, data, and outcomes.
+   Iterate on remaining failures; distinguish applied changes from verified fixes.
+6. **Follow up on pending states.** Summarize the first pass, then ask for the
+   specific route, context, or sample data needed for each missing state. If
+   unavailable, propose the smallest temporary data or sample/test-host change:
+   name the files, state it exposes, and how it will be removed. **Get explicit
+   approval for that setup before creating it**, even on a fix request. If
+   declined or infeasible, leave the rows pending. Use the real control and
+   production template through a supported data path; do not mock the UI,
+   bypass the failing layer, or force private visibility.
+7. **Close only the newly reachable rows.** With supplied data or approved
+   setup, baseline those rows on the pre-fix build before claiming a repair.
+   Apply fixes only in fix mode and recheck using the same setup and per-app
+   sequence. If a comparable baseline is unavailable, state that limit.
+   Remove only the temporary edits/data you introduced, including after failure
+   or cancellation. Check the resulting diff preserves user work and intended
+   fixes/regressions. Smoke-check affected normal-host paths on the final build;
+   distinguish setup-only evidence from what the original sample exposes.
+   Update the same report rather than restarting the audit.
+
+## Evidence collection
+
 - Prefer existing tests, native inspection/input tools, and production templates.
   Discover capabilities before choosing commands. Verify unfamiliar APIs against
   official documentation; do not invent supported automation or install tools
@@ -40,9 +89,7 @@ only. Do not start application tests or change system settings to validate prose
 
 Desktop/device input, screenshots, and recordings require authorization. Use
 nonsensitive representative data and inspect only the intended test target.
-Check scanner scope, severity filters, and automatic-upload behavior before
-recording or generating reports; local files do not guarantee local-only
-processing. Uploads and issue submissions require separate authorization.
+Uploads and issue submissions require separate authorization.
 
 Before **each run that changes real OS/device accessibility settings**, ask for
 permission naming the target machine/device, settings, intended values, shared
@@ -89,16 +136,23 @@ it. Record reader/version/settings only when supplied, without guessing.
 
 ## Evidence and handoff
 
-Use one scoped results table across loaded skills, with **verified**, **failed**,
-**pending**, or **not applicable** and a reason. Pair each outcome with its
+Lead with **Fixed and reverified**, **Confirmed issues still open** (including
+audit-only findings), and **Pending verification** (what is missing and what
+would unblock it). Do not count a fix awaiting retest as verified. Back the
+summary with the same coverage table used during the run:
+
+| Platform / component / state | Area and expected outcome | Baseline | Fix or finding | Final status and evidence / blocker |
+| --- | --- | --- | --- | --- |
+
+Use **verified**, **failed**, **pending**, or **not applicable**, with a reason.
+Distinguish unchanged passes from verified fixes. Pair each outcome with its
 evidence type: static review, isolated simulation, native inspection/input/events,
 real-system settings, measured contrast, visual review, or user-reported reader
 observation. Record the scenario, expected and actual outcome, tested configuration,
 and artifact/rerun command where useful.
 
-An unexecuted check is pending, not passed. A missing scan, excluded severity,
-unresolved target, or scanner warning is not evidence that the control passed.
+An unexecuted check is pending, not passed.
 Attribute findings to the actual control versus host/tool before fixing them.
-Native events, screenshots, scanner totals, and passing regressions do not
+Native events, screenshots, and passing regressions do not
 certify reader compatibility or complete WCAG conformance. Report meaningful
 coverage and gaps once; do not duplicate reports for every loaded skill.

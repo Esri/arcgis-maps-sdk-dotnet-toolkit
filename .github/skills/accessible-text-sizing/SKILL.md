@@ -7,18 +7,11 @@ description: Audit, fix, and verify system text sizing and readable layouts in W
 
 Make text follow the user's system settings without losing content or functionality. Font scaling alone is not sufficient: verify the rendered layout and interaction.
 
-Read the [shared verification contract](../references/accessibility-verification.md)
-for automated checks, per-run settings permission, restoration, and evidence limits.
+Follow the [shared audit and fix workflow](../references/accessibility-verification.md).
+Record system text size, display/DPI scaling, application zoom, and magnification
+independently so a change in one is not mistaken for another.
 
-## 1. Establish a bounded scope
-
-- Identify the control, sample, platforms, and allowed changes. Start with one representative control when piloting this skill.
-- Inspect repository instructions, existing helpers, templates, generated text, and related tests before editing. Preserve user-owned changes.
-- Separate system text size, display/DPI scaling, application zoom, and magnification. Record each independently.
-- Automate isolated checks and, with per-run permission, real system-setting checks
-  using the shared contract. Do not change settings without that permission.
-
-## 2. Trace the actual text-sizing mechanism
+## Text-sizing mechanisms
 
 Inventory layer and item labels, captions, buttons, input text, error/loading/empty states, popups, and code-generated text. Check inherited font sizes and custom templates, not only explicit `FontSize` attributes.
 
@@ -46,7 +39,7 @@ For untested platform APIs, verify current official platform documentation and r
 
 Platform references: [Windows text scaling](https://learn.microsoft.com/en-us/windows/apps/develop/input/text-scaling) and [.NET MAUI fonts](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/fonts).
 
-## 3. Fix the layout, not just the font
+## Layout requirements
 
 - Use finite-width text containers, Auto/star grid sizing, wrapping, and content-driven heights.
 - A horizontal StackPanel can measure text at infinite width: `TextWrapping=Wrap` alone will not make its labels fit. Constrain the text column and verify the item presenter stretches.
@@ -56,7 +49,7 @@ Platform references: [Windows text scaling](https://learn.microsoft.com/en-us/wi
 - Keep app-defined glyph icons separate from text-scaling decisions. Verify icons and controls remain visible and operable.
 - Preserve public customization, localized content, bindings, normal-size appearance, and pointer/keyboard behavior.
 
-## 4. Apply native-software accessibility guidance
+## Native-software accessibility guidance
 
 Use [WCAG2ICT](https://www.w3.org/TR/wcag2ict/) to interpret [WCAG 2.2](https://www.w3.org/TR/WCAG22/) for native software. This is an engineering audit, not a conformance certification.
 
@@ -73,7 +66,7 @@ Use [WCAG2ICT](https://www.w3.org/TR/wcag2ict/) to interpret [WCAG 2.2](https://
 
 References: [resize text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html), [reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), [text spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html).
 
-## 5. Automated verification
+## Scale and reflow checks
 
 1. Reproduce against the real control/templates with representative long,
    multiline, localized, and unbroken labels, empty content, symbols, and finite
@@ -94,21 +87,11 @@ References: [resize text](https://www.w3.org/WAI/WCAG22/Understanding/resize-tex
    affected layout, focus, editing, and activation assertions. Include default
    and representative caller templates. Cross-check contrast only for affected
    text/state pairs using `accessible-theming`, not a full unrelated theme audit.
-5. Discover the available native automation for each requested Windows, Android,
-   iOS, or Mac Catalyst target. With permission for this run, automate real text
-   settings using the shared restoration protocol. Verify setting readback,
-   effective app text sizes, runtime reflow, and startup behavior. If the route
-   is unsupported or permission is declined, retain the isolated results and
-   mark OS notification/integration checks pending with the exact reason.
-6. Add focused regressions and build the affected head/sample for code changes.
-   Suggest skill improvements separately; edit skills only when requested.
+5. For authorized real-settings checks, compare the OS setting readback with
+   effective app text sizes and reflow, both live and at startup.
 
 The [WPF Legend example](references/windows-pilot.md) illustrates this protocol;
 it is not a prerequisite or evidence that other controls/platforms passed.
 
-## Report
-
-Use the shared results format. Include native scale/category, effective font
-sizes, DPI/viewport, layout measurements, input outcomes, and settings-restoration
-result. Separate isolated layout evidence from real OS event delivery and mark
-reader speech/navigation untested.
+In the shared table, include native scale/category, effective font sizes,
+DPI/viewport, layout measurements, input outcomes, and settings restoration.
