@@ -173,6 +173,24 @@ namespace Esri.ArcGISRuntime.Toolkit.Maui.Primitives
             layout.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
             pm.SetBinding(PopupMediaView.PopupMediaProperty, static (PopupMedia media) => media);
             layout.Add(pm);
+            Label imageError = new Label()
+            {
+                Text = Properties.Resources.GetString("PopupMediaImageLoadError"),
+                TextColor = Colors.Red,
+                FontSize = 12,
+                HorizontalTextAlignment = TextAlignment.Center,
+                HorizontalOptions = LayoutOptions.Fill,
+                VerticalOptions = LayoutOptions.Center,
+                Margin = new Thickness(0, 44),
+                IsVisible = pm.HasImageError,
+            };
+            pm.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(PopupMediaView.HasImageError))
+                    imageError.IsVisible = pm.HasImageError;
+            };
+            SemanticProperties.SetDescription(imageError, imageError.Text);
+            layout.Add(imageError);
             Label title = new Label();
             title.SetBinding(Label.TextProperty, static (PopupMedia media) => media.Title);
             title.SetBinding(VisualElement.IsVisibleProperty, static (PopupMedia media) => media.Title, converter: Internal.EmptyToFalseConverter.Instance);

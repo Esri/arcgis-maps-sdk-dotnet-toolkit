@@ -1,4 +1,3 @@
-#if WPF || WINUI
 using System.IO;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -7,12 +6,17 @@ using System.Windows.Media.Imaging;
 #elif WINUI
 using Microsoft.UI.Xaml.Media.Imaging;
 #endif
+#if MAUI
+using Esri.ArcGISRuntime.Toolkit.Maui.Primitives;
+using Esri.ArcGISRuntime.UI;
+#else
 using Esri.ArcGISRuntime.Toolkit.Primitives;
+#endif
 
 namespace Esri.ArcGISRuntime.Toolkit.Internal
 {
     /// <summary>
-    /// Loads Windows popup images using the SDK HTTP configuration and manages pending downloads.
+    /// Loads popup images using the SDK HTTP configuration and manages pending downloads.
     /// </summary>
     internal sealed class PopupImageLoader
     {
@@ -116,6 +120,21 @@ namespace Esri.ArcGISRuntime.Toolkit.Internal
                         ImageLoaded?.Invoke();
                     }
                 });
+#elif MAUI
+                var runtimeImage = new RuntimeImage(buffer.ToArray());
+                await runtimeImage.LoadAsync();
+                if (runtimeImage.LoadError is Exception loadError)
+                    throw loadError;
+                var source = await Esri.ArcGISRuntime.Maui.RuntimeImageExtensions.ToImageSourceAsync(runtimeImage);
+                await InvokeAsync(image, () =>
+                {
+                    if (_imageLoadCancellation == cancellation && !cancellation.IsCancellationRequested)
+                    {
+                        image.Source = source;
+                        ImageErrorChanged?.Invoke(false);
+                        ImageLoaded?.Invoke();
+                    }
+                });
 #endif
             }
             catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
@@ -173,8 +192,40 @@ namespace Esri.ArcGISRuntime.Toolkit.Internal
                 completion.SetException(new InvalidOperationException("The popup image dispatcher is unavailable."));
             }
             return completion.Task;
+#elif MAUI
+            var completion = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            if (image.Dispatcher.IsDispatchRequired)
+            {
+                if (!image.Dispatcher.Dispatch(() =>
+                {
+                    try
+                    {
+                        action().GetAwaiter().GetResult();
+                        completion.SetResult(true);
+                    }
+                    catch (Exception ex)
+                    {
+                        completion.SetException(ex);
+                    }
+                }))
+                {
+                    completion.SetException(new InvalidOperationException("The popup image dispatcher is unavailable."));
+                }
+            }
+            else
+            {
+                try
+                {
+                    action().GetAwaiter().GetResult();
+                    completion.SetResult(true);
+                }
+                catch (Exception ex)
+                {
+                    completion.SetException(ex);
+                }
+            }
+            return completion.Task;
 #endif
         }
     }
 }
-#endif

@@ -48,7 +48,6 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
         private double _lastChartSize = 0;
         private const double MaxChartSize = 1024;
         private DispatcherTimer? _refreshTimer;
-#if WPF || WINUI
         private readonly PopupImageLoader _imageLoader = new();
 
         /// <summary>
@@ -69,7 +68,6 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
         /// </summary>
         public static readonly DependencyProperty HasImageErrorProperty =
             PropertyHelper.GetProperty(HasImageErrorPropertyKey);
-#endif
 
         /// <summary>
         /// Initializes a new instance of the <see cref="PopupMediaView"/> class.
@@ -84,10 +82,12 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
             VerticalOptions = LayoutOptions.Fill;
 #endif
 
-#if WPF || WINUI
             _imageLoader.ImageErrorChanged += hasError => HasImageError = hasError;
-#endif
+
 #if WINUI
+            // On WinUI, the image is loaded asynchronously and may not be fully rendered when the ImageOpened event fires,
+            // so we also listen for the ImageLoaded event to ensure the media is fully loaded before raising the MediaLoaded event.
+            // This helps to execute the code to size the control to the proper height.
             _imageLoader.ImageLoaded += OnMediaLoaded;
 #endif
 
@@ -111,26 +111,19 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
 #endif
 
                 var sourceUrl = PopupMedia.Value?.SourceUrl;
-#if WPF || WINUI
+
+#if MAUI
+                _imageLoader.UpdateSource(img, sourceUrl, _refreshTimer?.IsRunning == true);
+#else
                 _imageLoader.UpdateSource(img, sourceUrl, _refreshTimer?.IsEnabled == true);
+#endif
+
 #if WPF
                 System.Windows.Automation.AutomationProperties.SetName(img, GetAltText() ?? string.Empty);
-#else
+#elif WINUI
                 Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(img, "FlipViewImage");
                 Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(img, GetAltText() ?? string.Empty);
-#endif // End WPF
-#else
-                if (!string.IsNullOrEmpty(sourceUrl))
-                {
-                    if (img.Source is not RuntimeStreamImageSource rsis || rsis.Source?.OriginalString != sourceUrl || _refreshTimer?.IsRunning == true)
-                    {
-                        if (TryCreateImageSource(sourceUrl, out var source, _refreshTimer?.IsRunning == true))
-                        {
-                            img.Source = source;
-                        }
-                    }
-                }
-#endif // END WPF || WINUI
+#endif
 
 #if MAUI && __IOS__
                 UpdateImageContent(img);
@@ -291,10 +284,9 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
 
         private void OnPopupMediaPropertyChanged()
         {
-#if WPF || WINUI
             _imageLoader.Cancel(clearSource: PopupMedia?.Type != PopupMediaType.Image);
             HasImageError = false;
-#endif
+
             // Stop any existing timer
             StopRefreshTimer();
             _lastChartSize = 0;
@@ -436,9 +428,7 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
         {
             if (PopupMedia?.Type == PopupMediaType.Image)
             {
-#if WPF || WINUI
                 UpdateImage();
-#endif
                 StartRefreshTimer(PopupMedia.ImageRefreshInterval);
             }
 #if WINUI
@@ -490,9 +480,7 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
             e)
         {
             StopRefreshTimer();
-#if WPF || WINUI
             _imageLoader.Cancel();
-#endif
 #if MAUI && WINDOWS
             DisconnectImage();
 #endif
