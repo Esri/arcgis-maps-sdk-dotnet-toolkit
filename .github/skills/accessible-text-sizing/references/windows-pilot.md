@@ -14,8 +14,8 @@ Files:
 
 ## Reproduction and isolated checks
 
-1. Load the actual default templates with representative layer, sublayer, and symbol descriptions: short text, long sentences, multiline text, and a long unbroken word.
-2. Exercise 250- and 320-unit widths at factors 1, 1.25, 1.5, 1.75, 2, and 2.25. Use the correct framework's logical units; these are layout regression cases, not an automatic mapping of WCAG's CSS viewport.
+1. Load the actual default templates with representative layer, sublayer, and symbol descriptions: short text, long sentences, multiline text, and a long unbroken word. Use an STA host with a Dispatcher; load into a test window where the scenario needs a presentation source.
+2. Exercise 250- and 320-unit widths at 100% and 200% after the fix. Run the same checks before editing if needed to establish the cause. Intermediate or maximum factors are supplemental. Use the correct framework's logical units; these are layout regression cases, not an automatic mapping of WCAG's CSS viewport.
 3. Assert the effective font size follows the base size exactly once, text is constrained to the available width, labels grow vertically, and symbols do not overlap labels. Check empty data and custom-template compatibility.
 4. Constrain the sample height and verify enlarged action captions can scroll into view and retain keyboard focus and accessible names.
 5. Exercise a scale change on an already displayed instance. A simulated binding input can isolate the layout, but must not be presented as proof of Windows event delivery.
@@ -25,15 +25,19 @@ Two common failures this pilot targets:
 - Fixed WPF font sizes ignore accessibility text size even in a DPI-aware application.
 - A horizontal StackPanel can defeat wrapping by giving the text unlimited width.
 
-Use existing toolkit scaling for explicit label sizes. Scale inherited sample text at one ancestor, not at every descendant. Prefer a constrained star text column beside the symbol.
+Use existing toolkit scaling for explicit label sizes when they do not
+already scale. For inherited text, check the host's effective size first.
+If it needs scaling, apply it once at an ancestor, not at every descendant.
+Prefer a constrained star text column beside the symbol.
 
 ## Real Windows check
 
-Follow the [shared verification contract](../../references/accessibility-verification.md).
-Ask permission for this run, save the original text setting and display scale,
-and automate **Settings > Accessibility > Text size** using available native UI
-automation. Keep the sample open while applying supported intermediate sizes,
-200%, and the actual available maximum; do not assume a particular Windows range.
+Follow the [shared verification contract](../../references/accessibility-verification.md)
+for per-run approval. Once approved, save the original text setting and display
+scale, and automate **Settings > Accessibility > Text size** using available native UI
+automation. A live pre-change baseline is optional. After the fix, use a
+focused live check at 100% and 200% to verify Windows integration. Keep the
+sample open for live changes and check startup at the enlarged setting separately.
 
 Verify setting readback, computed font sizes, text/clip bounds, reflow, and action
 reachability without restarting. Exercise Tab/Shift+Tab and activation, inspect

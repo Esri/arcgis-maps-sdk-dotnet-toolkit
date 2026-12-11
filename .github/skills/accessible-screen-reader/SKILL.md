@@ -1,6 +1,6 @@
 ---
 name: accessible-screen-reader
-description: Audit and improve screen-reader accessibility in WPF, WinUI, and .NET MAUI toolkit controls and samples using behavior-first action/outcome checks, native inspection, and automated regressions. Use for missing feedback after clicks or state changes, accessible names, roles, values, headings, reading order, errors, warnings, suggestions, dynamic status announcements, and user-reported reader issues.
+description: Audit and improve screen-reader accessibility in WPF, WinUI, and .NET MAUI toolkit controls and samples using behavior-first action/outcome checks and native inspection. Use for missing feedback after clicks or state changes, accessible names, roles, values, headings, reading order, errors, warnings, suggestions, dynamic status announcements, and user-reported reader issues.
 ---
 
 # Accessible screen-reader experience
@@ -14,7 +14,7 @@ This skill checks native semantics and outcomes, not spoken reader output.
 Use the original input route, including pointer opening when reported. Inspect
 the full actual-host ancestor/template path: removing a parent in a fixture can
 make otherwise unreachable children appear accessible. When that layer changes,
-include a production-composition regression.
+reverify the complete path in the production host.
 
 ## Action-to-outcome reference
 

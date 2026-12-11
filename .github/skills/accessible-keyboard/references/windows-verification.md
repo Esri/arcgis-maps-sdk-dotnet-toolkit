@@ -58,7 +58,7 @@ viewport, and applicable settings. Capture useful focus transitions and settled
 screenshots at meaningful state changes, not whole trees after every key.
 Keep baselines and final evidence distinct; mark superseded attempts explicitly.
 
-Prefer the existing UI-test projects for reusable native-input regressions.
+Reuse existing UI tests when they cover the native-input route.
 Keep helpers scoped to a verified target window/process with bounded waits and
 cleanup; do not hardcode session PIDs, screen coordinates, or sample-only routes
 into the generic skill. Framework MoveFocus and simulated handler tests remain

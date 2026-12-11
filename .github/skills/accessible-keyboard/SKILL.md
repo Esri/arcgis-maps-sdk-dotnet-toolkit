@@ -281,14 +281,15 @@ Establish trustworthy evidence for each live run:
    reader navigation remain untested unless the user supplies observations.
    Record unavailable checks and their exact blocker once; retry only when a new
    capability, permission, or relevant observation changes that blocker.
-7. Add focused regressions for changed behavior in existing tests. Use
-   `src\Tests\UITests\README.md` for Appium setup. Send real keyboard events for
-   traversal tests; direct `Focus()` calls or automation Invoke cannot prove the
-   keyboard route works. Coordinate tests that take over the shared desktop.
+7. Verify changed behavior in the production host. Run relevant existing tests
+   when available; otherwise proceed with direct native-input checks.
+   Send real keyboard events for traversal checks; direct `Focus()` calls or
+   automation Invoke cannot prove the keyboard route works. Coordinate checks
+   that take over the shared desktop.
    Exercise the failing platform's native selection/binding path where feasible:
    another platform's tests or direct handler calls do not cover generated-binding
-   feedback. If automated coverage is unavailable, preserve the manual regression
-   case and identify that coverage gap explicitly.
+   feedback. If automated coverage is unavailable, record the manual verification
+   scenario and identify the coverage gap explicitly.
 8. On the final build of each changed target, verify host entry/exit in both
    directions, affected activation, and dismissal/focus restoration. This smoke
    check does not replace the affected before/after journeys.

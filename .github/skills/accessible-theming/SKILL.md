@@ -15,7 +15,9 @@ Follow the [shared audit and fix workflow](../references/accessibility-verificat
 ## Platform expectations
 
 - This repository's WPF controls support normal appearance and Windows contrast
-  themes; do not introduce or require WPF dark-theme support for this work.
+  themes. Exercise both Windows light and dark settings; the same normal WPF
+  appearance in both is expected when the host does not support an ordinary
+  dark palette. This is not a requirement to introduce WPF dark-theme support.
 - WinUI and .NET MAUI controls should support light, dark, and the contrast settings
   exposed by each target OS. Windows contrast themes, Apple Increase Contrast, and
   Android contrast settings are not interchangeable APIs or palettes.
@@ -212,20 +214,33 @@ This workflow provides engineering evidence, not conformance certification.
 
 1. Reproduce the problem with representative offline content and the real control
    templates. Include nested popups and generated content, not a parallel mock UI.
-2. Automate isolated checks through the existing production theme mechanism for
-   applicable normal appearance and contrast modes. On Windows, cover light- and
-   dark-background contrast palettes plus a custom role palette. On Android,
-   iOS, and Mac Catalyst, use their actual supported contrast model, not assumed
-   Windows roles. Where injection is unavailable, report the gap rather than
-   adding production bypasses. Verify startup, live transitions on the same
-   instance, palette changes, and restoration to prior appearance.
+2. List every built-in appearance and contrast preset available on the target
+   OS version. Run the following matrices on the live host:
+   - **Windows baseline before edits:** normal light, normal dark, one
+     light-background contrast theme, and one dark-background contrast theme.
+     Record the selected contrast themes by name.
+   - **Windows final verification:** repeat normal light and normal dark, and
+     test **every built-in Windows contrast theme by name**, covering both light
+     and dark contrast palettes. The two baseline contrast themes do not replace
+     the full final set. Also check one custom palette.
+   - **Android, iOS, and Mac Catalyst:** before and after fixes, test each
+     supported contrast mode or preset in every appearance it can be combined
+     with.
+
+   Track each combination separately. Mark untested ones pending and follow the
+   shared baseline gate if a required baseline configuration is blocked.
+   Automate isolated checks through the production theme mechanism where
+   supported. Verify startup, live changes on the same instance, and restoration.
 3. For authorized real-settings checks, compare OS mode and palette/contrast
    readback with resolved app colors and states, both live and at startup.
 4. Open menus/flyouts before and after switching; add/recycle list items, change
    selection, show errors/loading/empty states, and reopen/retemplate the control.
    Check for stale brushes, missing borders/icons, lost focus, and reset user styles.
-5. Exercise keyboard focus, hover, press, selection, disabled states, and touch
-   where applicable. Verify focus and selection remain distinguishable together.
+5. In each applicable theme, measure contrast while each supported interaction
+   state is active: resting, hovered, pressed, focused, selected or checked,
+   and disabled. Include combinations that change the rendering, such as a
+   selected item under the pointer. Check that focus and selection remain
+   distinguishable when both apply. Report unobserved states as pending.
    Inspect native accessible names, roles, and states when templates/handlers
    change. Reader speech/navigation are not verified by these checks.
 6. Preserve public templates, brushes, and style customization. Test defaults and
