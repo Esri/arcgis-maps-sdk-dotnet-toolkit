@@ -92,12 +92,15 @@ References: [resize text](https://www.w3.org/WAI/WCAG22/Understanding/resize-tex
 
 ## Scale and reflow checks
 
-1. **For text-sizing fixes, a live pre-change baseline is recommended, not
-   required.** After completing the source inventory, proceed on clear
-   evidence, such as a fixed font size or a measured layout constraint.
-   If the cause is uncertain, reproduce the affected path in the production
-   template or real host before choosing a fix. Missing fixtures for other
-   paths do not block fixing a confirmed defect.
+1. **On Android and iOS, a live pre-change baseline is required.** Follow the
+   [shared mobile target selection and baseline rules](../references/accessibility-verification.md#android-and-ios-target-selection-and-baselines)
+   before editing, even if source evidence is clear.
+   **On other platforms, a live pre-change baseline is recommended, not
+   required for text-sizing fixes.** After completing the source inventory,
+   proceed on clear evidence, such as a fixed font size or a measured layout
+   constraint. If the cause is uncertain, reproduce the affected path in the
+   production template or real host before choosing a fix. This exception does
+   not waive another selected skill's baseline requirement.
 2. Verify each distinct rendering path in the production control/templates.
    Prefer automated layout checks through the production scaling mechanism
    at **100% and 200%** where supported. Otherwise verify the native default

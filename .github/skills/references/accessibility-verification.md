@@ -39,7 +39,8 @@ requests, edit documentation only; do not run apps or change settings.
      and update the inventory before continuing checks for that surface.
 3. **When collecting a live baseline, do it one app at a time before editing
    production code.** Preserve a reproducible pre-change build/configuration
-   without reverting user edits.
+   without reverting user edits. For Android and iOS, follow the
+   [mobile target selection and baseline rules](#android-and-ios-target-selection-and-baselines).
    Open the first platform's host and exercise the inventory in every baseline
    configuration required by the selected skills. Do not treat
    the initial view as the full control. Use normal interaction routes to
@@ -75,11 +76,11 @@ requests, edit documentation only; do not run apps or change settings.
    explicitly narrows scope, document the excluded rows and apply the same gate
    to the remaining scope.
 
-   **Text-sizing fix exception:** Follow the
+   **Text-sizing fix exception outside Android and iOS:** Follow the
    [text-sizing skill](../accessible-text-sizing/SKILL.md) for what evidence
    is sufficient to edit. The complete source inventory still applies, but a
    live pre-change text-sizing baseline does not gate fixes supported by source
-   or production-template evidence. Leave unexercised states pending and
+   or production-template evidence on other platforms. Leave unexercised states pending and
    verify them on the revised build when reachable. This exception does not
    waive another selected area's required baseline for the same change.
 5. **Resolve confirmed issues according to intent.** For audit only, report
@@ -109,6 +110,33 @@ requests, edit documentation only; do not run apps or change settings.
    fixes. Smoke-check affected normal-host paths on the final build;
    distinguish setup-only evidence from what the original sample exposes.
    Update the same report rather than restarting the audit.
+
+## Android and iOS target selection and baselines
+
+- **Require a live pre-fix baseline for every selected runtime skill** on
+  Android and iOS: keyboard, screen reader, text sizing, and theming. After the
+  source inventory, exercise and record every required in-scope row before
+  production edits, even when a text-sizing defect is clear in source. This
+  does not change AllyHawk Code Scan or report-triage requirements.
+- **Confirm the target before the baseline.** Unless the user already explicitly
+  chose a target, ask whether to use an Android emulator or iOS simulator, or
+  whether a connected physical device is available for testing. If both
+  platforms are in scope, collect the choice for each in one request. Confirm
+  the specific target if the choice is ambiguous; do not silently substitute
+  another target. Target selection does not authorize input, settings changes,
+  or recording.
+- **On iOS, prefer Xcode MCP Bridge.** Discover its available capabilities and
+  verify that it supports the selected target and the required checks. If it is
+  unavailable or cannot test the selected device or simulator, stop before
+  switching targets or tools. Ask the user whether to use an iOS simulator, use
+  another supported route, or leave the affected checks pending. Only offer
+  routes that can actually exercise the required behavior.
+- **Reverify on the baseline target.** Record the target model or simulator
+  profile, OS version, and relevant settings. If it becomes unavailable, ask
+  before switching. On the approved replacement, exercise the required rows
+  on the preserved pre-change build before comparing the revised build. If the
+  pre-change build cannot be run there, report the comparison as pending;
+  results from different targets are not a before/after comparison.
 
 ## Evidence collection
 
