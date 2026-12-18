@@ -814,9 +814,10 @@ class MauiDependency(AppiumEnvironment environment) : TestDependency(environment
 
     public override bool TryGetTargetVersion(IReadOnlyDictionary<string, InstalledDependency> installed, out string? version)
     {
-        var workloadVersion = Environment.GetEnvironmentVariable("MAUI_WORKLOAD_VERSION");
-        version = string.IsNullOrWhiteSpace(workloadVersion) ? null : workloadVersion;
-        return true;
+        version = Environment.GetEnvironmentVariable("MAUI_WORKLOAD_VERSION");
+        if (!string.IsNullOrWhiteSpace(version))
+            return true;
+        return TryReadYamlVersion("dotnet-version", out version);
     }
 }
 
