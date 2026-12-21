@@ -814,9 +814,10 @@ class MauiDependency(AppiumEnvironment environment) : TestDependency(environment
 
     public override bool TryGetTargetVersion(IReadOnlyDictionary<string, InstalledDependency> installed, out string? version)
     {
-        var workloadVersion = Environment.GetEnvironmentVariable("MAUI_WORKLOAD_VERSION");
-        version = string.IsNullOrWhiteSpace(workloadVersion) ? null : workloadVersion;
-        return true;
+        version = Environment.GetEnvironmentVariable("MAUI_WORKLOAD_VERSION");
+        if (!string.IsNullOrWhiteSpace(version))
+            return true;
+        return TryReadYamlVersion("dotnet-version", out version);
     }
 }
 
@@ -914,22 +915,6 @@ class WdaDependency(AppiumEnvironment environment) : TestDependency(environment)
 
         var wdaPath = Path.Join(wdaBuild, "Build", "Products", "Debug-iphoneos", "WebDriverAgentRunner-Runner.app");
 
-        // The WebDriverAgent breaks if duplicate libraries are installed: https://appium.github.io/appium-xcuitest-driver/v13/guides/run-preinstalled-wda/#additional-requirement-for-real-devices-on-iostvos-17
-        var frameworksPath = Path.Join(wdaPath, "Frameworks");
-        if (Directory.Exists(frameworksPath))
-        {
-            foreach (var pattern in new[] { "XC*", "libXCTestSwiftSupport.dylib", "Testing.framework" })
-            {
-                foreach (var path in Directory.GetFileSystemEntries(frameworksPath, pattern))
-                {
-                    if (Directory.Exists(path))
-                        Directory.Delete(path, true);
-                    else
-                        File.Delete(path);
-                }
-            }
-        }
-
         var dependency = new InstalledDependency(version, new()
         {
             ["wda-path"] = wdaPath,
@@ -948,8 +933,8 @@ class WdaDependency(AppiumEnvironment environment) : TestDependency(environment)
         if (!Directory.Exists(wdaPath))
             throw new DirectoryNotFoundException($"An installed dependency is missing: '{wdaPath}'. Run clean before reinstalling.");
 
-        Environment.SetEnvironmentVariable("TKUITEST_PARAM_prebuiltWDAPath", wdaPath);
-        Environment.SetEnvironmentVariable("TKUITEST_PARAM_usePreinstalledWDA", "true");
+        Environment.SetEnvironmentVariable("TKUITEST_PARAM_useXctestrunFile", "true");
+        Environment.SetEnvironmentVariable("TKUITEST_PARAM_bootstrapPath", $"{_environment.Workspace}/wda/build/Build/Products");
         Environment.SetEnvironmentVariable("TKUITEST_PARAM_updatedWDABundleId", installed.Info["wda-bundle-id"]);
     }
 
