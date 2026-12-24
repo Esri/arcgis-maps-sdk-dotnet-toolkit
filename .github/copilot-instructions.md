@@ -37,7 +37,6 @@ dotnet build src\Samples\Toolkit.SampleApp.Maui\Toolkit.SampleApp.Maui.csproj -c
 - The platform head projects mainly provide packaging, platform assets, and control templates while importing shared code through `.projitems`.
 - `src\Analyzers\` contains the MAUI Roslyn analyzer and code fix projects. The MAUI toolkit package packs those analyzers so MAUI-specific setup rules ship with the library.
 - `src\Samples\` contains the WPF, WinUI, and MAUI sample apps. These are the main functional/manual test beds for toolkit controls.
-- `src\ARToolkit`, `src\ARToolkit.Maui`, `src\ARSamples`, and `src\ProjectTemplates` are present but treated as deprecated/secondary unless the task explicitly targets AR functionality or templates.
 
 ## Key conventions
 
