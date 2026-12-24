@@ -55,6 +55,13 @@ namespace Esri.ArcGISRuntime.Toolkit.UI.Controls
         public LegendDataSource(Legend owner)
             : base(owner)
         {
+#if WPF
+            if (DesignTime.IsDesignMode)
+            {
+                // Ensure we generate the preview data in design mode
+                MarkCollectionDirty(false);
+            }
+#endif
         }
 
         // Hides any layer contents that are out of scale range
@@ -119,26 +126,24 @@ namespace Esri.ArcGISRuntime.Toolkit.UI.Controls
             _currentScale = (newGeoview as MapView)?.MapScale ?? double.NaN;
         }
 
-#if !MAUI
+#if WPF
         private List<LegendEntry> GenerateDesignData()
         {
             var items = new List<LegendEntry>();
-            if (GeoView != null)
+
+            items.Add(new LegendEntry(new ArcGISTiledLayer(new Uri("https://services.arcgisonline.com/arcgis/rest/services/World_Street_Map/MapServer")) { Name = "Layer 1" }));
+            items.Add(new LegendEntry(new DesigntimeSublayer("Sublayer A")));
+            items.Add(new LegendEntry(new DesignLegendInfo("Symbol 1", new Symbology.SimpleMarkerSymbol() { Color = System.Drawing.Color.Red })));
+            items.Add(new LegendEntry(new DesignLegendInfo("Symbol 2", new Symbology.SimpleMarkerSymbol() { Color = System.Drawing.Color.Green })));
+            items.Add(new LegendEntry(new DesignLegendInfo("Symbol 3", new Symbology.SimpleMarkerSymbol() { Color = System.Drawing.Color.Blue })));
+            items.Add(new LegendEntry(new DesigntimeSublayer("Sublayer B")));
+            items.Add(new LegendEntry(new DesignLegendInfo("Small", new Symbology.SimpleMarkerSymbol() { Size = 5 })));
+            items.Add(new LegendEntry(new DesignLegendInfo("Medium", new Symbology.SimpleMarkerSymbol() { Size = 10 })));
+            items.Add(new LegendEntry(new DesignLegendInfo("Large", new Symbology.SimpleMarkerSymbol() { Size = 15 })));
+            if (!FilterEmptyLayers)
             {
-                items.Add(new LegendEntry(new ArcGISTiledLayer(new Uri("https://services.arcgisonline.com/arcgis/rest/services/World_Street_Map/MapServer")) { Name = "Layer 1" }));
-                items.Add(new LegendEntry(new DesigntimeSublayer("Sublayer A")));
-                items.Add(new LegendEntry(new DesignLegendInfo("Symbol 1", new Symbology.SimpleMarkerSymbol() { Color = System.Drawing.Color.Red })));
-                items.Add(new LegendEntry(new DesignLegendInfo("Symbol 2", new Symbology.SimpleMarkerSymbol() { Color = System.Drawing.Color.Green })));
-                items.Add(new LegendEntry(new DesignLegendInfo("Symbol 3", new Symbology.SimpleMarkerSymbol() { Color = System.Drawing.Color.Blue })));
-                items.Add(new LegendEntry(new DesigntimeSublayer("Sublayer B")));
-                items.Add(new LegendEntry(new DesignLegendInfo("Small", new Symbology.SimpleMarkerSymbol() { Size = 5 })));
-                items.Add(new LegendEntry(new DesignLegendInfo("Medium", new Symbology.SimpleMarkerSymbol() { Size = 10 })));
-                items.Add(new LegendEntry(new DesignLegendInfo("Large", new Symbology.SimpleMarkerSymbol() { Size = 15 })));
-                if (!FilterEmptyLayers)
-                {
-                    items.Add(new LegendEntry(new ArcGISTiledLayer(new Uri("https://services.arcgisonline.com/arcgis/rest/services/World_Street_Map/MapServer")) { Name = "Layer 2" }));
-                    items.Add(new LegendEntry(new ArcGISTiledLayer(new Uri("https://services.arcgisonline.com/arcgis/rest/services/World_Street_Map/MapServer")) { Name = "Layer 3" }));
-                }
+                items.Add(new LegendEntry(new ArcGISTiledLayer(new Uri("https://services.arcgisonline.com/arcgis/rest/services/World_Street_Map/MapServer")) { Name = "Layer 2" }));
+                items.Add(new LegendEntry(new ArcGISTiledLayer(new Uri("https://services.arcgisonline.com/arcgis/rest/services/World_Street_Map/MapServer")) { Name = "Layer 3" }));
             }
 
             return items;
@@ -201,7 +206,7 @@ namespace Esri.ArcGISRuntime.Toolkit.UI.Controls
 
         protected override List<LegendEntry> OnRebuildCollection()
         {
-#if !MAUI
+#if WPF
             if (DesignTime.IsDesignMode)
             {
                 return GenerateDesignData();
