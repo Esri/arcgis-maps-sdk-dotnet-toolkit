@@ -49,6 +49,7 @@
     <WinUIVersion Condition="'$(WinUIVersion)'==''">1.8.250906003</WinUIVersion>
     <WinAppSDKVersion Condition="'$(WinAppSDKVersion)'==''">1.8.251003001</WinAppSDKVersion>
     <CsWin32Version Condition="'$(CsWin32Version)'==''">0.3.382</CsWin32Version>
+    <MarkdigVersion Condition="'$(MarkdigVersion)'==''">1.8.0</MarkdigVersion>
   </PropertyGroup>
   <PropertyGroup>
     <DisableImplicitNamespaceImports>true</DisableImplicitNamespaceImports>
