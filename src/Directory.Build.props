@@ -48,6 +48,7 @@
     <MauiVersion Condition="'$(MauiVersion)'==''">10.0.110</MauiVersion>
     <WinUIVersion Condition="'$(WinUIVersion)'==''">1.8.250906003</WinUIVersion>
     <WinAppSDKVersion Condition="'$(WinAppSDKVersion)'==''">1.8.251003001</WinAppSDKVersion>
+    <CsWin32Version Condition="'$(CsWin32Version)'==''">0.3.382</CsWin32Version>
   </PropertyGroup>
   <PropertyGroup>
     <DisableImplicitNamespaceImports>true</DisableImplicitNamespaceImports>
