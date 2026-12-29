@@ -36,8 +36,6 @@ updates:
       # Packages in these families must have matching versions.
       camerax:
         patterns: ["Xamarin.AndroidX.Camera.*"]
-      androidx-kotlin-extensions:
-        patterns: ["Xamarin.AndroidX.Tracing.*", "Xamarin.AndroidX.Concurrent.*"]
       roslyn-testing:
         patterns: ["Microsoft.CodeAnalysis.*Testing*"]
       communitytoolkit-winui:
@@ -47,8 +45,6 @@ updates:
         group-by: dependency-name
         exclude-patterns:
           - "Xamarin.AndroidX.Camera.*"
-          - "Xamarin.AndroidX.Tracing.*"
-          - "Xamarin.AndroidX.Concurrent.*"
           - "Microsoft.CodeAnalysis.*Testing*"
           - "CommunityToolkit.WinUI.*"
 
