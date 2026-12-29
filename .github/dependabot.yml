@@ -1,18 +1,63 @@
-# Documentation: https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+# Documentation: https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
 
 version: 2
 updates:
-  - package-ecosystem: "nuget" # https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference#package-ecosystem-
+  - package-ecosystem: "nuget"
+    # Nerdbank.GitVersioning and Microsoft.SourceLink.GitHub in src/Directory.Build.props are referenced
+    # only on Windows, and Dependabot runs on Linux. Updates stay on for them in case that changes.
     directories:
+      - "/src/Toolkit/*"
+      - "/src/Analyzers/*"
+      - "/src/Samples/*"
       - "/src/Tests/Toolkit.Tests"
       - "/src/Tests/UITests/*"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+    open-pull-requests-limit: 10
+    # These versions are minimums set by another product. Raising one here would raise it for every app
+    # that uses the toolkit.
     ignore:
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
-      # The MAUI analyzers ship in the package and stay on the Roslyn version of the oldest .NET 10 SDK.
+      # Follows Maps SDK releases.
+      - dependency-name: "Esri.ArcGISRuntime*"
+      # MauiVersion: the MAUI version that ships with the targeted .NET SDK.
+      - dependency-name: "Microsoft.Maui.Controls*"
+      # WinUIVersion and WinAppSDKVersion: the Windows App SDK minimum of Esri.ArcGISRuntime.WinUI.
+      - dependency-name: "Microsoft.WindowsAppSDK*"
+      # The MAUI analyzers ship in the package and stay on the Roslyn version of the oldest .NET SDK.
       - dependency-name: "Microsoft.CodeAnalysis.CSharp"
       - dependency-name: "Microsoft.CodeAnalysis.CSharp.Workspaces"
+      # Major Markdig updates might be breaking and should be done manually.
+      - dependency-name: "Markdig"
+        update-types: ["version-update:semver-major"]
+    groups:
+      # Packages in these families must have matching versions.
+      camerax:
+        patterns: ["Xamarin.AndroidX.Camera.*"]
+      androidx-kotlin-extensions:
+        patterns: ["Xamarin.AndroidX.Tracing.*", "Xamarin.AndroidX.Concurrent.*"]
+      roslyn-testing:
+        patterns: ["Microsoft.CodeAnalysis.*Testing*"]
+      communitytoolkit-winui:
+        patterns: ["CommunityToolkit.WinUI.*"]
+      # Everything else: one pull request per package, not one per project.
+      by-package:
+        group-by: dependency-name
+        exclude-patterns:
+          - "Xamarin.AndroidX.Camera.*"
+          - "Xamarin.AndroidX.Tracing.*"
+          - "Xamarin.AndroidX.Concurrent.*"
+          - "Microsoft.CodeAnalysis.*Testing*"
+          - "CommunityToolkit.WinUI.*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
     cooldown:
-      default-days: 2
+      default-days: 7
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      github-actions:
+        patterns: ["*"]
