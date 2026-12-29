@@ -529,6 +529,10 @@
     <value>Previous media</value>
     <comment>Accessible name and tooltip for the button that shows the previous item in a MediaPopupElement with multiple media</comment>
   </data>
+  <data name="PopupMediaImageLoadError" xml:space="preserve">
+    <value>Error loading media</value>
+    <comment>Error message when media fails to load</comment>
+  </data>
   <data name="PopupViewerNextMediaButtonText" xml:space="preserve">
     <value>Next media</value>
     <comment>Accessible name and tooltip for the button that shows the next item in a MediaPopupElement with multiple media</comment>

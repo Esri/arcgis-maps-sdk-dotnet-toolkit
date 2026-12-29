@@ -322,8 +322,19 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
             }
         }
 
-        // Raised when the item content's own size changes, e.g. when an image finishes downloading.
+        // Raised when the item content's actual size changes.
         private void OnCurrentItemRootSizeChanged(object sender, SizeChangedEventArgs e) => UpdateFlipViewHeight();
+
+        internal void OnMediaLoaded(PopupMediaView mediaView)
+        {
+            if (_flipView is null || !ReferenceEquals(_flipView.SelectedItem, mediaView.PopupMedia))
+            {
+                return;
+            }
+            // Asynchronously loaded media can remain constrained to the old viewport without raising SizeChanged.
+            _currentItemRoot?.InvalidateMeasure();
+            QueueFlipViewHeightUpdate();
+        }
 
         private void SetCurrentItemRoot(FrameworkElement? root)
         {
