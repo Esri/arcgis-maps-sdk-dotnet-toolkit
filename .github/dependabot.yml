@@ -32,6 +32,16 @@ updates:
       # Major Markdig updates might be breaking and should be done manually.
       - dependency-name: "Markdig"
         update-types: ["version-update:semver-major"]
+      # Toolkit.Maui ships these Android dependencies. Major-version updates should be done manually.
+      - dependency-name: "Xamarin.AndroidX.Camera.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Xamarin.AndroidX.Activity.Ktx"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Xamarin.Google.MLKit.BarcodeScanning"
+        update-types: ["version-update:semver-major"]
+      # The Appium client's major version must match the Appium server that runs the UI tests.
+      - dependency-name: "Appium.WebDriver"
+        update-types: ["version-update:semver-major"]
     groups:
       # Packages in these families must have matching versions.
       camerax:
