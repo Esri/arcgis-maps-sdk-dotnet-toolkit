@@ -171,7 +171,7 @@ internal class Program
         // Enforce vertical orientation since some tests fail on phones in landscape mode.
         var adb = Path.Join(appEnv.Workspace, "android-sdk", "platform-tools", OperatingSystem.IsWindows() ? "adb.exe" : "adb");
         Helpers.RunBinary(adb, ["shell", "settings", "put", "system", "accelerometer_rotation", "0"]);
-        Helpers.RunBinary(adb, ["shell", "settings", "put", "system", "user-rotation", "0"]);
+        Helpers.RunBinary(adb, ["shell", "settings", "put", "system", "user_rotation", "0"]);
         return buildSettings;
     }
 
