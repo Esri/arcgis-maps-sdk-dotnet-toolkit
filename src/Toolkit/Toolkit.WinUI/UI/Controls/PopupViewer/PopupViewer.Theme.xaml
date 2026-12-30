@@ -182,7 +182,7 @@
                                    VerticalAlignment="Center"
                                    HorizontalAlignment="Stretch"
                                    TextAlignment="Center"
-                                   Visibility="{x:Bind CurrentMediaView.HasImageError, Mode=OneWay, Converter={StaticResource PopupViewerVisibilityConverter}}" />
+                                   Visibility="{Binding HasImageError, ElementName=CurrentMediaView, Converter={StaticResource PopupViewerVisibilityConverter}}" />
                         <TextBlock Grid.Row="1" Text="{Binding Title, Mode=OneWay}" Style="{StaticResource PopupViewerTitleStyle}" Visibility="{Binding Title, Converter={StaticResource PopupViewerVisibilityConverter}}" />
                         <TextBlock Grid.Row="2" Text="{Binding Caption, Mode=OneWay}" Style="{ThemeResource PopupViewerCaptionStyle}" Visibility="{Binding Caption, Converter={StaticResource PopupViewerVisibilityConverter}}" />
                     </Grid>
