@@ -3,8 +3,6 @@
 version: 2
 updates:
   - package-ecosystem: "nuget"
-    # Nerdbank.GitVersioning and Microsoft.SourceLink.GitHub in src/Directory.Build.props are referenced
-    # only on Windows, and Dependabot runs on Linux. Updates stay on for them in case that changes.
     directories:
       - "/src/Toolkit/*"
       - "/src/Analyzers/*"
