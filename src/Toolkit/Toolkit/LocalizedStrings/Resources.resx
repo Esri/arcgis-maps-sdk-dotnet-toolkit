@@ -529,6 +529,12 @@
     <value>Previous media</value>
     <comment>Accessible name and tooltip for the button that shows the previous item in a MediaPopupElement with multiple media</comment>
   </data>
+  <data name="HtmlInvalidMediaUrl" xml:space="preserve">
+    <value>Invalid media URL</value>
+  </data>
+  <data name="HtmlMediaUnavailable" xml:space="preserve">
+    <value>Media not available</value>
+  </data>
   <data name="OverviewMapLoadError" xml:space="preserve">
     <value>Map failed to load. Did you forget to set an API key?</value>
   </data>

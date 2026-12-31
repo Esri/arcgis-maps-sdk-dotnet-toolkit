@@ -192,10 +192,10 @@ internal static class HtmlToView
                     }
                     else
                     {
-                        return new Label { Text = "Invalid media URL" };
+                        return new Label { Text = Properties.Resources.GetString("HtmlInvalidMediaUrl") };
                     }
                 }
-                return new Label { Text = "Media not available" };
+                return new Label { Text = Properties.Resources.GetString("HtmlMediaUnavailable") };
 #endif
 
             case MarkupType.Link:
