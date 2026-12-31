@@ -170,8 +170,7 @@ internal class FloorFilterBrowseSitesPage : ContentPage
         var searchText = _searchBar.Text;
         if (!string.IsNullOrWhiteSpace(searchText))
         {
-            var results = _ff?.AllSites?.Where(site =>
-                site.Name.Contains(searchText, StringComparison.CurrentCultureIgnoreCase));
+            var results = _ff?.AllSites?.Where(site => FloorFilterController.MatchesSearch(site, searchText));
 
             bool hasResults = results?.Any() ?? false;
 

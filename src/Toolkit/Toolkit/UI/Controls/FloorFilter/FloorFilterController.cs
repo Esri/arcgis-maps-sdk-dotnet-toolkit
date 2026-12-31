@@ -603,6 +603,21 @@ namespace Esri.ArcGISRuntime.Toolkit.UI
         }
 
         /// <summary>
+        /// Does a .Contains() match for the name of a FloorFacility or FloorSite.
+        /// </summary>
+        internal static bool MatchesSearch(object? item, string? searchText)
+        {
+            var name = item switch
+            {
+                FloorFacility facility => facility.Name,
+                FloorSite site => site.Name,
+                _ => item?.ToString() ?? string.Empty,
+            };
+
+            return name.Contains(searchText ?? string.Empty, StringComparison.CurrentCultureIgnoreCase);
+        }
+
+        /// <summary>
         /// Gets the ground floor, or the only floor, in the input facility.
         /// May return null level; some facilities do not have any levels.
         /// </summary>
