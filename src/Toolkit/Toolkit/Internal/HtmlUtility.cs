@@ -804,7 +804,7 @@ internal class HtmlUtility
         fontSizeString = fontSizeString.Trim().ToLowerInvariant();
         if (fontSizeString.EndsWith("px") || fontSizeString.EndsWith("pt"))
         {
-            if (double.TryParse(fontSizeString.Substring(0, fontSizeString.Length - 2), out var pValue))
+            if (double.TryParse(fontSizeString.Substring(0, fontSizeString.Length - 2), NumberStyles.Float, CultureInfo.InvariantCulture, out var pValue))
             {
                 // Approximate conversion: 1em == 16px == 12pt
                 var conversionFactor = fontSizeString.EndsWith("px") ? 16 : 12;
