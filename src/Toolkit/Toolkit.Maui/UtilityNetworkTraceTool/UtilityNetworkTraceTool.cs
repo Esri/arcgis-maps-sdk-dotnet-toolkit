@@ -18,6 +18,7 @@ using System.ComponentModel;
 using Esri.ArcGISRuntime.Data;
 using Esri.ArcGISRuntime.Geometry;
 using Esri.ArcGISRuntime.Symbology;
+using Esri.ArcGISRuntime.Toolkit.Internal;
 using Esri.ArcGISRuntime.Toolkit.Maui.Primitives;
 using Esri.ArcGISRuntime.UI;
 using Esri.ArcGISRuntime.UtilityNetworks;
@@ -281,6 +282,7 @@ public partial class UtilityNetworkTraceTool : TemplatedView
         if (GetTemplateChild(nameof(PART_GridResultsDisplay)) is Grid uwpResultGrid)
         {
             PART_GridResultsDisplay = uwpResultGrid;
+            PART_GridResultsDisplay.Resources["TraceFunctionTypeConverter"] = new UtilityTraceFunctionTypeConverter();
             BindableLayout.SetItemsSource(PART_GridResultsDisplay, _controller.Results);
         }
 

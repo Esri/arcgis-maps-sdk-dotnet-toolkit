@@ -713,6 +713,30 @@
     <value>Position along line</value>
     <comment>The text for updating the point location along the line.</comment>
   </data>
+  <data name="UtilityNetworkTraceToolFunctionAdd" xml:space="preserve">
+    <value>Add</value>
+    <comment>Name of the trace function that adds network attribute values.</comment>
+  </data>
+  <data name="UtilityNetworkTraceToolFunctionAverage" xml:space="preserve">
+    <value>Average</value>
+    <comment>Name of the trace function that calculates the mean.</comment>
+  </data>
+  <data name="UtilityNetworkTraceToolFunctionCount" xml:space="preserve">
+    <value>Count</value>
+    <comment>Name of the trace function that counts network elements.</comment>
+  </data>
+  <data name="UtilityNetworkTraceToolFunctionMax" xml:space="preserve">
+    <value>Maximum</value>
+    <comment>Name of the trace function that finds the largest value.</comment>
+  </data>
+  <data name="UtilityNetworkTraceToolFunctionMin" xml:space="preserve">
+    <value>Minimum</value>
+    <comment>Name of the trace function that finds the smallest value.</comment>
+  </data>
+  <data name="UtilityNetworkTraceToolFunctionSubtract" xml:space="preserve">
+    <value>Subtract</value>
+    <comment>Name of the trace function that subtracts network attribute values.</comment>
+  </data>
   <data name="UtilityNetworkTraceToolFunctionResults" xml:space="preserve">
     <value>Function results</value>
     <comment>The text for expanding function result collection.</comment>

@@ -16,6 +16,7 @@
     <internal:ListSizeVisibilityConverter x:Key="ListSizeVisibilityConverter" />
     <internal:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
     <internal:EmptyStringToVisibilityConverter x:Key="PlaceholderVisibilityConverter" />
+    <internal:UtilityTraceFunctionTypeConverter x:Key="TraceFunctionTypeConverter" />
 
     <Style
         x:Key="UNTraceFractionTextBoxStyle"
@@ -214,7 +215,7 @@
                                     ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                     Style="{StaticResource UNTraceUnstyledListView}">
                                     <ListView.ItemTemplate>
-                                        <DataTemplate>
+                                        <DataTemplate x:DataType="utilityNetworks:UtilityTraceFunctionOutput">
                                             <Border BorderBrush="{StaticResource UNTraceBorder1}" BorderThickness="0,0,0,1">
                                                 <Grid Margin="8,4,8,4">
                                                     <Grid.ColumnDefinitions>
@@ -230,7 +231,7 @@
                                                         Grid.Column="0"
                                                         Margin="2"
                                                         Style="{StaticResource UNTraceBasicText}"
-                                                        Text="{Binding Function.FunctionType, Mode=OneTime}"
+                                                        Text="{x:Bind Function.FunctionType, Mode=OneTime, Converter={StaticResource TraceFunctionTypeConverter}}"
                                                         Visibility="{Binding Function.FunctionName, Converter={StaticResource PlaceholderVisibilityConverter}}" />
                                                     <TextBlock
                                                         Margin="2"

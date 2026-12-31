@@ -215,7 +215,7 @@ xmlns:esriTK=""clr-namespace:Esri.ArcGISRuntime.Toolkit.Maui;assembly=Esri.ArcGI
                                             </Label.Triggers>
                                         </Label>
                                         <Label Text=""{{Binding Result}}"" Grid.Column=""1"" TextColor=""{foregroundColor}""  />
-                                        <Label Text=""{{Binding Function.FunctionType}}"" Grid.Row=""1"" Grid.ColumnSpan=""2"" TextColor=""{foregroundColor}"" IsVisible=""False"">
+                                        <Label Text=""{{Binding Function.FunctionType, Converter={{StaticResource TraceFunctionTypeConverter}}}}"" Grid.Row=""1"" Grid.ColumnSpan=""2"" TextColor=""{foregroundColor}"" IsVisible=""False"">
                                             <Label.Triggers>
                                                 <DataTrigger TargetType=""Label"" Binding=""{{Binding Function.FunctionName}}"" Value="""">
                                                     <Setter Property=""IsVisible"" Value=""True"" />
