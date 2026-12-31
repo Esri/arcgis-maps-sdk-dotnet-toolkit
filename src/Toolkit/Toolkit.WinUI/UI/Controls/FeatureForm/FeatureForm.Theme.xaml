@@ -527,9 +527,7 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="{internal:LocalizedString Key=FeatureFormUtilityAssociationsAssociationType}" FontWeight="Bold" />
-                            <TextBlock Grid.Column="1"
-                                       Text="{Binding AssociationResult.Association.AssociationType, RelativeSource={RelativeSource Mode=TemplatedParent}}"
-                                       HorizontalAlignment="Right" />
+                            <TextBlock Grid.Column="1" x:Name="AssociationTypeText" TextWrapping="Wrap" HorizontalAlignment="Right" />
                         </Grid>
 
                         <Grid Margin="0,8,0,0">

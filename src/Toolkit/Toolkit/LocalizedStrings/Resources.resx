@@ -361,6 +361,18 @@
     <value>Containment</value>
     <comment>Association type display name for a containment association.</comment>
   </data>
+  <data name="FeatureFormUtilityAssociationsJunctionEdgeFromSideType" xml:space="preserve">
+    <value>Junction-edge object connectivity (from side)</value>
+    <comment>Association connecting a junction to the start of an edge object.</comment>
+  </data>
+  <data name="FeatureFormUtilityAssociationsJunctionEdgeMidspanType" xml:space="preserve">
+    <value>Junction-edge object connectivity (midspan)</value>
+    <comment>Association connecting a junction along an edge object, between its endpoints.</comment>
+  </data>
+  <data name="FeatureFormUtilityAssociationsJunctionEdgeToSideType" xml:space="preserve">
+    <value>Junction-edge object connectivity (to side)</value>
+    <comment>Association connecting a junction to the end of an edge object.</comment>
+  </data>
   <data name="FeatureFormUtilityAssociationsContentVisibility" xml:space="preserve">
     <value>Content visibility</value>
     <comment>Label for the containment visibility setting on the add association review screen.</comment>
