@@ -137,6 +137,22 @@
     <value>Take Photo</value>
     <comment>Menu text for adding an attachment by taking a photo</comment>
   </data>
+  <data name="FeatureFormAttachmentTypeAudio" xml:space="preserve">
+    <value>audio</value>
+    <comment>Audio file type in the list of allowed attachments.</comment>
+  </data>
+  <data name="FeatureFormAttachmentTypeDocument" xml:space="preserve">
+    <value>document</value>
+    <comment>Document file type in the list of allowed attachments.</comment>
+  </data>
+  <data name="FeatureFormAttachmentTypeImage" xml:space="preserve">
+    <value>image</value>
+    <comment>Image file type in the list of allowed attachments.</comment>
+  </data>
+  <data name="FeatureFormAttachmentTypeVideo" xml:space="preserve">
+    <value>video</value>
+    <comment>Video file type in the list of allowed attachments.</comment>
+  </data>
   <data name="FeatureFormAttachmentTypeValidationError" xml:space="preserve">
     <value>This file type is not supported. Allowed types: {0}</value>
     <comment>Validation error shown when the selected attachment file type is unsupported; {0} is a comma-separated list of allowed types.</comment>
