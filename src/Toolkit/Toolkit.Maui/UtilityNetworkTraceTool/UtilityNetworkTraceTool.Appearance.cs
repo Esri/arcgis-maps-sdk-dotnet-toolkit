@@ -89,6 +89,8 @@ public partial class UtilityNetworkTraceTool
         var noUtilityNetworks = Properties.Resources.GetString("UtilityNetworkTraceToolNoUtilityNetworks");
         var utilityNetworks = Properties.Resources.GetString("UtilityNetworkTraceToolUtilityNetworks");
         var traceTypes = Properties.Resources.GetString("UtilityNetworkTraceToolTraceTypes");
+        var selectNetwork = Properties.Resources.GetString("UtilityNetworkTraceToolSelectNetwork");
+        var selectConfiguration = Properties.Resources.GetString("UtilityNetworkTraceToolSelectConfiguration");
         var addStartingPoint = Properties.Resources.GetString("UtilityNetworkTraceToolAddStartingPoint");
         var removeAllStartingPoints = Properties.Resources.GetString("UtilityNetworkTraceToolRemoveAllStartingPoints");
         var addBarrier = Properties.Resources.GetString("UtilityNetworkTraceToolAddBarrier");
@@ -130,9 +132,9 @@ xmlns:esriTK=""clr-namespace:Esri.ArcGISRuntime.Toolkit.Maui;assembly=Esri.ArcGI
     <esriTKPrim:SegmentedControl x:Name=""{nameof(PART_NavigationSegment)}"" Grid.Row=""1"" HeightRequest=""30"" />
     <VerticalStackLayout x:Name=""{nameof(PART_SelectContainer)}"" Grid.Row=""2"" Spacing=""8"">
         <Label x:Name=""{nameof(PART_LabelNetworks)}"" Text=""{utilityNetworks}"" FontAttributes=""Bold"" IsVisible=""false"" />
-        <Picker x:Name=""{nameof(PART_ListViewNetworks)}"" ItemDisplayBinding=""{{Binding Name}}"" IsVisible=""false"" BackgroundColor=""{{AppThemeBinding Light=#eaeaea,Dark=#151515}}"" Title=""Select a Utility Network"" />
+        <Picker x:Name=""{nameof(PART_ListViewNetworks)}"" ItemDisplayBinding=""{{Binding Name}}"" IsVisible=""false"" BackgroundColor=""{{AppThemeBinding Light=#eaeaea,Dark=#151515}}"" Title=""{selectNetwork}"" />
         <Label x:Name=""{nameof(PART_LabelTraceTypes)}"" Text=""{traceTypes}"" FontAttributes=""Bold"" IsVisible=""false"" />
-        <Picker x:Name=""{nameof(PART_ListViewTraceTypes)}"" IsVisible=""false"" ItemDisplayBinding=""{{Binding Name}}"" BackgroundColor=""{{AppThemeBinding Light=#eaeaea,Dark=#151515}}"" Title=""Select a trace configuration""  />
+        <Picker x:Name=""{nameof(PART_ListViewTraceTypes)}"" IsVisible=""false"" ItemDisplayBinding=""{{Binding Name}}"" BackgroundColor=""{{AppThemeBinding Light=#eaeaea,Dark=#151515}}"" Title=""{selectConfiguration}"" />
     </VerticalStackLayout>
     <Grid x:Name=""{nameof(PART_ConfigureContainer)}"" Grid.Row=""2"">
         <Grid.RowDefinitions>

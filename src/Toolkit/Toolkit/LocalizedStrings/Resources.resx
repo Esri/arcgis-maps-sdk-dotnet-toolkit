@@ -809,6 +809,12 @@
     <value>Run trace</value>
     <comment>The text on button for running the trace.</comment>
   </data>
+  <data name="UtilityNetworkTraceToolSelectNetwork" xml:space="preserve">
+    <value>Select a utility network</value>
+  </data>
+  <data name="UtilityNetworkTraceToolSelectConfiguration" xml:space="preserve">
+    <value>Select a trace configuration</value>
+  </data>
   <data name="UtilityNetworkTraceToolSelectFeatures" xml:space="preserve">
     <value>Select features on map</value>
     <comment>The text to enable selection of feature results.</comment>
