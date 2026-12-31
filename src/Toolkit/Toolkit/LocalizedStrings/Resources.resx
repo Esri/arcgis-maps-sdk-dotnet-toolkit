@@ -1427,7 +1427,6 @@ Navigation</value>
     <value>Start and end of image sequence reached</value>
     <comment>Screen-reader announcement when the current image has neither a previous nor a next image in its sequence.</comment>
   </data>
-  <data name="OrientedImageryViewerClose" xml:space="preserve"><value>Close oriented imagery</value></data>
   <data name="OrientedImageryViewerClosePanel" xml:space="preserve"><value>Close panel</value></data>
   <data name="OrientedImageryViewerOverlays" xml:space="preserve"><value>Overlays</value></data>
   <data name="OrientedImageryViewerMarkers" xml:space="preserve"><value>Markers</value></data>
@@ -1442,18 +1441,7 @@ Navigation</value>
   </data>
   <data name="OrientedImageryViewerMore" xml:space="preserve"><value>More</value></data>
   <data name="OrientedImageryViewerPage" xml:space="preserve"><value>Image {0} of {1}</value></data>
-  <data name="OrientedImageryViewerSelectLayer" xml:space="preserve"><value>Select layer</value></data>
-  <data name="OrientedImagerySampleToggleView" xml:space="preserve">
-    <value>2D/3D</value>
-    <comment>Button in the oriented imagery sample that switches between map and scene views.</comment>
-  </data>
-  <data name="OrientedImagerySampleToggleViewDescription" xml:space="preserve">
-    <value>Switch between 2D map and 3D scene</value>
-    <comment>Accessible description for the oriented imagery sample view switch.</comment>
-  </data>
   <data name="OrientedImageryViewerMarkerSelection" xml:space="preserve"><value>Marker selection</value></data>
-  <data name="OrientedImageryViewerMarkerOption" xml:space="preserve"><value>Marker {0}</value></data>
-  <data name="OrientedImageryViewerMarkerCircle" xml:space="preserve"><value>Circle marker</value></data>
   <data name="OrientedImageryViewerMarkerSquare" xml:space="preserve"><value>Square marker</value></data>
   <data name="OrientedImageryViewerMarkerTriangle" xml:space="preserve"><value>Triangle marker</value></data>
   <data name="OrientedImageryViewerMarkerDiamond" xml:space="preserve"><value>Diamond marker</value></data>
@@ -1463,7 +1451,6 @@ Navigation</value>
   <data name="OrientedImageryViewerModeSelection" xml:space="preserve"><value>Mode Selection</value></data>
   <data name="OrientedImageryViewerOverlaysSelection" xml:space="preserve"><value>Overlays Selection</value></data>
   <data name="OrientedImageryViewerMarkerTools" xml:space="preserve"><value>Marker Tools</value></data>
-  <data name="OrientedImageryViewerOpen" xml:space="preserve"><value>Open oriented imagery</value></data>
   <data name="OrientedImageryViewerOn" xml:space="preserve"><value>On</value></data>
   <data name="OrientedImageryViewerOff" xml:space="preserve"><value>Off</value></data>
   <data name="OrientedImageryViewerSelected" xml:space="preserve"><value>Selected</value></data>
