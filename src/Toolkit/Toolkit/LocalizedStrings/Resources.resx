@@ -1418,4 +1418,14 @@ Navigation</value>
   <data name="OrientedImageryViewerImageNavigation" xml:space="preserve"><value>Image navigation</value></data>
   <data name="OrientedImageryViewerImageNavigationHint" xml:space="preserve"><value>Use Left Arrow for the previous image or Right Arrow for the next image.</value></data>
   <data name="OrientedImageryViewerSequenceNavigation" xml:space="preserve"><value>Sequential image navigation</value></data>
+  <data name="MeasureToolbarLength" xml:space="preserve"><value>Length</value></data>
+  <data name="MeasureToolbarArea" xml:space="preserve"><value>Area</value></data>
+  <data name="MeasureToolbarFeature" xml:space="preserve"><value>Feature</value></data>
+  <data name="MeasureToolbarUnits" xml:space="preserve"><value>Units</value></data>
+  <data name="MeasureToolbarUndo" xml:space="preserve"><value>Undo</value></data>
+  <data name="MeasureToolbarRedo" xml:space="preserve"><value>Redo</value></data>
+  <data name="MeasureToolbarClear" xml:space="preserve"><value>Clear</value></data>
+  <data name="MeasureToolbarSelectMode" xml:space="preserve"><value>Toggle a measure mode</value></data>
+  <data name="MeasureToolbarTapFeature" xml:space="preserve"><value>Tap a feature</value></data>
+  <data name="MeasureToolbarTapToSketch" xml:space="preserve"><value>Tap to sketch</value></data>
 </root>
