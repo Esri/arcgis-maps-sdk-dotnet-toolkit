@@ -217,6 +217,10 @@
     <value>Minimum characters required: {0}</value>
     <comment>Input validation of entered text must be at least {0} characters long</comment>
   </data>
+  <data name="FeatureFormLessThanMinimumLengthNoRange" xml:space="preserve">
+    <value>Minimum character count not met</value>
+    <comment>Validation error when the text is too short and the minimum length is unavailable.</comment>
+  </data>
   <data name="FeatureFormLessThanNumericMinimum" xml:space="preserve">
     <value>Less than minimum value</value>
     <comment>Input validation of entered number is below the minimum require value</comment>
