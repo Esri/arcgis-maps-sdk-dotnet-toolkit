@@ -469,6 +469,26 @@
     <value>To element</value>
     <comment>Label for the selected associated feature on the add association review screen.</comment>
   </data>
+  <data name="FileSizeBytes" xml:space="preserve">
+    <value>{0} B</value>
+    <comment>File size in bytes. {0} is the localized number.</comment>
+  </data>
+  <data name="FileSizeKilobytes" xml:space="preserve">
+    <value>{0} kB</value>
+    <comment>File size in kilobytes. {0} is the localized number.</comment>
+  </data>
+  <data name="FileSizeMegabytes" xml:space="preserve">
+    <value>{0} MB</value>
+    <comment>File size in megabytes. {0} is the localized number.</comment>
+  </data>
+  <data name="FileSizeGigabytes" xml:space="preserve">
+    <value>{0} GB</value>
+    <comment>File size in gigabytes. {0} is the localized number.</comment>
+  </data>
+  <data name="FileSizeTerabytes" xml:space="preserve">
+    <value>{0} TB</value>
+    <comment>File size in terabytes. {0} is the localized number.</comment>
+  </data>
   <data name="FloorFilterAllFacilities" xml:space="preserve">
     <value>All Sites</value>
     <comment>The label and tooltip shown for the button that is used to navigate to the list of location sites in all facilities when the site browsing view is open</comment>
