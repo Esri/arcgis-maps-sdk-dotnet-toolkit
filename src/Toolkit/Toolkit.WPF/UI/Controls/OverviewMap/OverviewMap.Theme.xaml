@@ -17,7 +17,7 @@
                         BorderThickness="{TemplateBinding BorderThickness}">
                         <Grid>
                             <TextBlock
-                                Text="Map failed to load. Did you forget to set an API key?"
+                                Text="{internal:LocalizedString Key=OverviewMapLoadError}"
                                 TextWrapping="Wrap"
                                 Visibility="{Binding ElementName=PART_MapView, Path=Map.LoadStatus, Converter={StaticResource LoadStatusToVisibilityConverter}, ConverterParameter='FailedToLoad'}" />
                             <esri:MapView
