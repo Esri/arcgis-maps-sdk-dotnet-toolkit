@@ -475,7 +475,7 @@
   </data>
   <data name="FloorFilterAllFloors" xml:space="preserve">
     <value>All Floors</value>
-    <comment>Tooltip on toggle button for togling all floors on and off</comment>
+    <comment>Label and tooltip on the toggle button for showing all floors.</comment>
   </data>
   <data name="FloorFilterBackButton" xml:space="preserve">
     <value>Go Back</value>
