@@ -170,11 +170,11 @@
     <comment>Input validation of entered date Date exceeds maximum allowed</comment>
   </data>
   <data name="FeatureFormExceedsMaximumLength" xml:space="preserve">
-    <value>Maximum characters allowed: {0}</value>
+    <value>Maximum character count: {0}</value>
     <comment>Input validation of entered text exceeds the maximum length of "{0}" characters</comment>
   </data>
   <data name="FeatureFormExceedsMaximumLengthNoRange" xml:space="preserve">
-    <value>Maximum character length exceeded</value>
+    <value>Maximum character count exceeded</value>
     <comment>Input validation of entered text exceeds the maximum length of characters</comment>
   </data>
   <data name="FeatureFormExceedsNumericMaximum" xml:space="preserve">
@@ -214,7 +214,7 @@
     <comment>Input validation of entered date is before the required minimum</comment>
   </data>
   <data name="FeatureFormLessThanMinimumLength" xml:space="preserve">
-    <value>Minimum characters required: {0}</value>
+    <value>Minimum character count: {0}</value>
     <comment>Input validation of entered text must be at least {0} characters long</comment>
   </data>
   <data name="FeatureFormLessThanMinimumLengthNoRange" xml:space="preserve">
@@ -258,7 +258,7 @@
     <comment>Menu text for opening a file attachment on the device</comment>
   </data>
   <data name="FeatureFormOutsideLengthRange" xml:space="preserve">
-    <value>Enter {0} to {1} characters</value>
+    <value>Allowed character count: {0} to {1}</value>
     <comment>Input validation of entered text must be of a length between {0} and {1} characters</comment>
   </data>
   <data name="FeatureFormRemoveAttachmentMenuItem" xml:space="preserve">
@@ -282,7 +282,7 @@
     <comment>The title of the dialog used for renaming feature file attachments</comment>
   </data>
   <data name="FeatureFormSpecificLength" xml:space="preserve">
-    <value>Number of characters required: {0}</value>
+    <value>Required character count: {0}</value>
     <comment>Input validation of entered text must be exactly {0} characters long</comment>
   </data>
   <data name="FeatureFormUtilityAssociationsRemoveAssociation" xml:space="preserve">
