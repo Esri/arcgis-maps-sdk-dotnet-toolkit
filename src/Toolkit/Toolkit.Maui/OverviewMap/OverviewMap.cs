@@ -55,7 +55,7 @@ public class OverviewMap : TemplatedView
             Label label = new Label()
             {
                 TextColor = Colors.Black,
-                Text = "Map failed to load. Did you forget an API key?"
+                Text = Properties.Resources.GetString("OverviewMapLoadError")
             };
             label.SetBinding(VisualElement.IsVisibleProperty, static (MapView mapView) => mapView.Map?.LoadStatus, converter: converter, converterParameter: "FailedToLoad", source: mapView);
             root.Add(label);

@@ -198,14 +198,14 @@ internal static class HtmlToView
                     }
                     else
                     {
-                        return new TextBlock { Text = "Invalid media URL" };
+                        return new TextBlock { Text = Properties.Resources.GetString("HtmlInvalidMediaUrl") };
                     }
                 }
                 if (node.Children.Any(c => c.Type != MarkupType.Source))
                 {
                     goto case MarkupType.Block;
                 }
-                return new TextBlock { Text = "Media not available" };
+                return new TextBlock { Text = Properties.Resources.GetString("HtmlMediaUnavailable") };
 
             case MarkupType.Link:
                 // If the link wraps block content (like <img>), render it as a HyperlinkButton

@@ -180,7 +180,7 @@ internal static class HtmlToView
                 {
                     goto case MarkupType.Block;
                 }
-                return new Paragraph(new Run("Media not available"));
+                return new Paragraph(new Run(Properties.Resources.GetString("HtmlMediaUnavailable")));
 
             default:
                 return new Section(); // placeholder for unsupported things

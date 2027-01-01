@@ -106,7 +106,20 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
 
         private void UpdateView()
         {
-            var title = GetTemplateChild("Title") as TextBlock;
+            if (GetTemplateChild("AssociationTypeText") is TextBlock associationTypeText)
+            {
+                associationTypeText.Text = AssociationResult?.Association.AssociationType switch
+                {
+                    UtilityAssociationType.Attachment => Properties.Resources.GetString("FeatureFormUtilityAssociationsAttachmentType"),
+                    UtilityAssociationType.Connectivity => Properties.Resources.GetString("FeatureFormUtilityAssociationsConnectivityType"),
+                    UtilityAssociationType.Containment => Properties.Resources.GetString("FeatureFormUtilityAssociationsContainmentType"),
+                    UtilityAssociationType.JunctionEdgeObjectConnectivityFromSide => Properties.Resources.GetString("FeatureFormUtilityAssociationsJunctionEdgeFromSideType"),
+                    UtilityAssociationType.JunctionEdgeObjectConnectivityMidspan => Properties.Resources.GetString("FeatureFormUtilityAssociationsJunctionEdgeMidspanType"),
+                    UtilityAssociationType.JunctionEdgeObjectConnectivityToSide => Properties.Resources.GetString("FeatureFormUtilityAssociationsJunctionEdgeToSideType"),
+                    _ => AssociationResult?.Association.AssociationType.ToString() ?? string.Empty,
+                };
+            }
+
             var ffv = FeatureFormView.GetFeatureFormViewParent(this);
 
             if (GetTemplateChild("RemoveAssociationButton") is Button button)

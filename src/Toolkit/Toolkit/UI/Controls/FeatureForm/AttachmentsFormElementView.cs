@@ -407,19 +407,19 @@ namespace Esri.ArcGISRuntime.Toolkit.Primitives
             {
                 if (input is AudioFormInput)
                 {
-                    AddAllowedType(allowedTypes, "audio");
+                    AddAllowedType(allowedTypes, Properties.Resources.GetString("FeatureFormAttachmentTypeAudio")!);
                 }
                 else if (input is DocumentFormInput)
                 {
-                    AddAllowedType(allowedTypes, "document");
+                    AddAllowedType(allowedTypes, Properties.Resources.GetString("FeatureFormAttachmentTypeDocument")!);
                 }
                 else if (input is ImageFormInput)
                 {
-                    AddAllowedType(allowedTypes, "image");
+                    AddAllowedType(allowedTypes, Properties.Resources.GetString("FeatureFormAttachmentTypeImage")!);
                 }
                 else if (input is VideoFormInput)
                 {
-                    AddAllowedType(allowedTypes, "video");
+                    AddAllowedType(allowedTypes, Properties.Resources.GetString("FeatureFormAttachmentTypeVideo")!);
                 }
             }
 

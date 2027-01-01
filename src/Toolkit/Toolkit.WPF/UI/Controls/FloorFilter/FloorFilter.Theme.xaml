@@ -330,7 +330,7 @@
                                 <TextBlock
                                     Margin="8,0,8,0"
                                     HorizontalAlignment="Left"
-                                    Text="Browse" />
+                                    Text="{TemplateBinding BrowseLabel}" />
                             </Grid>
                         </Grid>
                     </ToggleButton>
@@ -355,7 +355,7 @@
                                 <TextBlock
                                     Margin="8,0,8,0"
                                     HorizontalAlignment="Left"
-                                    Text="All"
+                                    Text="{TemplateBinding AllFloorsLabel}"
                                     TextAlignment="Left" />
                             </Grid>
                         </Grid>

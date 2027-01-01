@@ -38,7 +38,6 @@ namespace Esri.ArcGISRuntime.Toolkit.Maui.Primitives
             Label associationTypeLabel = new Label() { FontAttributes = FontAttributes.Bold, Text = Properties.Resources.GetString("FeatureFormUtilityAssociationsAssociationType") };
             associationTypeGrid.Add(associationTypeLabel);
             Label associationTypeText = new Label() { HorizontalTextAlignment = TextAlignment.End };
-            associationTypeText.SetBinding(Label.TextProperty, static (UtilityAssociationResultDetailsView view) => view.AssociationResult?.Association.AssociationType, source: RelativeBindingSource.TemplatedParent);
             Grid.SetColumn(associationTypeText, 1);
             associationTypeGrid.Add(associationTypeText);
             layout.Add(associationTypeGrid);
@@ -108,6 +107,7 @@ namespace Esri.ArcGISRuntime.Toolkit.Maui.Primitives
 
             INameScope nameScope = new NameScope();
             NameScope.SetNameScope(layout, nameScope);
+            nameScope.RegisterName("AssociationTypeText", associationTypeText);
             nameScope.RegisterName("FromElementText", fromElementText);
             nameScope.RegisterName("ToElementText", toElementText);
             nameScope.RegisterName("FromTerminalText", fromTerminalText);

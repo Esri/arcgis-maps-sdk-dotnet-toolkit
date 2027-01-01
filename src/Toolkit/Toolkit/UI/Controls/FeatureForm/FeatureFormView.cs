@@ -633,15 +633,18 @@ namespace Esri.ArcGISRuntime.Toolkit.UI.Controls
                 if (element.Input is TextAreaFormInput area) { max = area.MaxLength; min = area.MinLength; }
                 else if (element.Input is TextBoxFormInput tb) { max = tb.MaxLength; min = tb.MinLength; }
                 else if (element.Input is BarcodeScannerFormInput bar) { max = bar.MaxLength; min = bar.MinLength; }
+
+                if (min > 0 && min == max)
+                    return string.Format(Properties.Resources.GetString("FeatureFormSpecificLength")!, min);
                 if (max > 0 && min > 0)
                     return string.Format(Properties.Resources.GetString("FeatureFormOutsideLengthRange")!, min, max);
                 if (max > 0)
                     return string.Format(Properties.Resources.GetString("FeatureFormExceedsMaximumLength")!, max);
+                if (min > 0)
+                    return string.Format(Properties.Resources.GetString("FeatureFormLessThanMinimumLength")!, min);
                 if (exception is FeatureFormExceedsMaximumLengthException)
                     return Properties.Resources.GetString("FeatureFormExceedsMaximumLengthNoRange");
-                if (min > 0)
-                    return string.Format(Properties.Resources.GetString("FeatureFormLessThanMinimumLength")!, max);
-                return Properties.Resources.GetString("FeatureFormExceedsMaximumLengthNoRange");
+                return Properties.Resources.GetString("FeatureFormLessThanMinimumLengthNoRange");
             }
             else if (exception is FeatureFormExceedsNumericMaximumException || exception is FeatureFormLessThanNumericMinimumException)
             {
@@ -677,7 +680,7 @@ namespace Esri.ArcGISRuntime.Toolkit.UI.Controls
                 if (!double.IsNaN(max))
                     return string.Format(Properties.Resources.GetString("FeatureFormExceedsNumericMaximum")!, max);
                 if (exception is FeatureFormExceedsNumericMaximumException)
-                    return Properties.Resources.GetString("FeatureFormExceedsMaximumLengthNoRange");
+                    return Properties.Resources.GetString("FeatureFormExceedsNumericMaximumNoRange");
                 return Properties.Resources.GetString("FeatureFormLessThanNumericMinimum");
             }
             else if (exception is FeatureFormNotInCodedValueDomainException)

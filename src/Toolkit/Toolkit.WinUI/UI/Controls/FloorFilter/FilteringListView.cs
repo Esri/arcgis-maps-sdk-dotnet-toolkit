@@ -14,7 +14,7 @@
 //  *   limitations under the License.
 //  ******************************************************************************/
 
-using Esri.ArcGISRuntime.Mapping.Floor;
+using Esri.ArcGISRuntime.Toolkit.UI;
 
 namespace Esri.ArcGISRuntime.Toolkit.Internal
 {
@@ -76,9 +76,9 @@ namespace Esri.ArcGISRuntime.Toolkit.Internal
             }
 
             // Update filtered list and both views' visibilities
-            if (_searchBox?.Text?.ToLower() is string searchString && !string.IsNullOrWhiteSpace(searchString))
+            if (_searchBox?.Text is string searchString && !string.IsNullOrWhiteSpace(searchString))
             {
-                _filteredList = _unfilteredList?.Where(m => AsFilterString(m).Contains(searchString)).ToList();
+                _filteredList = _unfilteredList?.Where(item => FloorFilterController.MatchesSearch(item, searchString)).ToList();
                 _filteredListView?.SetValue(ItemsSourceProperty, _filteredList);
                 _filteredListView?.SetValue(VisibilityProperty, Visibility.Visible);
                 _unfilteredListView?.SetValue(VisibilityProperty, Visibility.Collapsed);
@@ -221,25 +221,5 @@ namespace Esri.ArcGISRuntime.Toolkit.Internal
         }
 
         public event SelectionChangedEventHandler? SelectionChanged2;
-
-        private static string AsFilterString(object input)
-        {
-            if (input is string inputString)
-            {
-                return inputString;
-            }
-            else if (input is FloorFacility facilityInput)
-            {
-                return facilityInput.Name.ToLower();
-            }
-            else if (input is FloorSite siteInput)
-            {
-                return siteInput.Name.ToLower();
-            }
-            else
-            {
-                return input?.ToString() ?? string.Empty;
-            }
-        }
     }
 }

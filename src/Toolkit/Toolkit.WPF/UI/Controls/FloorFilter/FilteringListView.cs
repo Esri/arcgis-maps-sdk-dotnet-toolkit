@@ -23,7 +23,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Input;
-using Esri.ArcGISRuntime.Mapping.Floor;
 
 namespace Esri.ArcGISRuntime.Toolkit.UI.Controls
 {
@@ -171,7 +170,7 @@ namespace Esri.ArcGISRuntime.Toolkit.UI.Controls
 
             CollectionViewSource.GetDefaultView(ItemsSource).Filter = (item) =>
             {
-                return AsFilterString(item).Contains(SearchString?.ToLower() ?? string.Empty);
+                return FloorFilterController.MatchesSearch(item, SearchString);
             };
         }
 
@@ -212,26 +211,6 @@ namespace Esri.ArcGISRuntime.Toolkit.UI.Controls
         }
 
         private void HandleClearButtonClick(object? sender, RoutedEventArgs e) => SearchString = null;
-
-        private static string AsFilterString(object input)
-        {
-            if (input is string inputString)
-            {
-                return inputString;
-            }
-            else if (input is FloorFacility facilityInput)
-            {
-                return facilityInput.Name.ToLower();
-            }
-            else if (input is FloorSite siteInput)
-            {
-                return siteInput.Name.ToLower();
-            }
-            else
-            {
-                return input?.ToString() ?? string.Empty;
-            }
-        }
     }
 }
 

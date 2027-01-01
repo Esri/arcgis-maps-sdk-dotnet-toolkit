@@ -16,6 +16,7 @@
 
 #if MAUI
 #nullable enable
+using Esri.ArcGISRuntime.Toolkit.Internal;
 using Esri.ArcGISRuntime.Toolkit.Maui.Internal;
 using Microsoft.Maui.Controls.Internals;
 using Esri.ArcGISRuntime.Mapping.Popups;
@@ -279,19 +280,7 @@ namespace Esri.ArcGISRuntime.Toolkit.Maui.Primitives
                 : $"{Name}, {Size}";
 #endif
 
-            public string Size
-            {
-                get
-                {
-                    var size = Attachment.Size;
-                    if (size < 1024)
-                        return $"{size} B";
-                    else if (size < 1024 * 1024)
-                        return $"{size / 1024} kB";
-                    else
-                        return $"{Math.Round(size / 1024d / 1024d, 1)} MB";
-                }
-            }
+            public string Size => FileSizeConverter.FormatSize(Attachment.Size);
 
             private void Attachment_PropertyChanged(object? sender, PropertyChangedEventArgs e)
             {

@@ -363,9 +363,12 @@ namespace Esri.ArcGISRuntime.Toolkit.UI.Controls
 
                 if (geometry == null)
                 {
-                    var instruction = Mode == MeasureToolbarMode.None ?
-                        "Toggle a measure mode" : (Mode == MeasureToolbarMode.Feature ? "Tap a feature" : "Tap to sketch");
-                    _measureResultTextBlock.Text = instruction;
+                    _measureResultTextBlock.Text = Properties.Resources.GetString(Mode switch
+                    {
+                        MeasureToolbarMode.None => "MeasureToolbarSelectMode",
+                        MeasureToolbarMode.Feature => "MeasureToolbarTapFeature",
+                        _ => "MeasureToolbarTapToSketch",
+                    });
                 }
                 else
                 {

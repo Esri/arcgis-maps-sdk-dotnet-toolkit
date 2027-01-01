@@ -42,18 +42,7 @@ namespace Esri.ArcGISRuntime.Toolkit.Internal
                 size = intsize;
             else if (value is short shortsize)
                 size = shortsize;
-            if(size > 1024L*1024*1024*1024)
-                return $"{Math.Round(size / 1024d / 1024 / 1024 / 1024, 2)} TB";
-            else if (size > 1024*1024*1024)
-                return $"{Math.Round(size / 1024d / 1024 / 1024, 2)} GB";
-            else if (size > 1024*1024)
-                return $"{Math.Round(size / 1024d / 1024, 2)} MB";
-            else if (size > 1024)
-                return $"{Math.Round(size / 1024d, 2)} kB";
-            else if (size > 0)
-                return $"{size} B";
-            else
-                return string.Empty;
+            return FormatSize(size);
         }
 
         /// <inheritdoc />
@@ -65,6 +54,22 @@ namespace Esri.ArcGISRuntime.Toolkit.Internal
 #endif
         {
             throw new NotSupportedException();
+        }
+
+        internal static string FormatSize(long size)
+        {
+            if (size >= 1024L*1024*1024*1024)
+                return string.Format(Properties.Resources.GetString("FileSizeTerabytes")!, Math.Round(size / 1024d / 1024 / 1024 / 1024, 2));
+            else if (size >= 1024*1024*1024)
+                return string.Format(Properties.Resources.GetString("FileSizeGigabytes")!, Math.Round(size / 1024d / 1024 / 1024, 2));
+            else if (size >= 1024*1024)
+                return string.Format(Properties.Resources.GetString("FileSizeMegabytes")!, Math.Round(size / 1024d / 1024, 2));
+            else if (size >= 1024)
+                return string.Format(Properties.Resources.GetString("FileSizeKilobytes")!, Math.Round(size / 1024d, 2));
+            else if (size >= 0)
+                return string.Format(Properties.Resources.GetString("FileSizeBytes")!, size);
+            else
+                return string.Empty;
         }
     }
 }

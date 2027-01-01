@@ -137,6 +137,22 @@
     <value>Take Photo</value>
     <comment>Menu text for adding an attachment by taking a photo</comment>
   </data>
+  <data name="FeatureFormAttachmentTypeAudio" xml:space="preserve">
+    <value>audio</value>
+    <comment>Audio file type in the list of allowed attachments.</comment>
+  </data>
+  <data name="FeatureFormAttachmentTypeDocument" xml:space="preserve">
+    <value>document</value>
+    <comment>Document file type in the list of allowed attachments.</comment>
+  </data>
+  <data name="FeatureFormAttachmentTypeImage" xml:space="preserve">
+    <value>image</value>
+    <comment>Image file type in the list of allowed attachments.</comment>
+  </data>
+  <data name="FeatureFormAttachmentTypeVideo" xml:space="preserve">
+    <value>video</value>
+    <comment>Video file type in the list of allowed attachments.</comment>
+  </data>
   <data name="FeatureFormAttachmentTypeValidationError" xml:space="preserve">
     <value>This file type is not supported. Allowed types: {0}</value>
     <comment>Validation error shown when the selected attachment file type is unsupported; {0} is a comma-separated list of allowed types.</comment>
@@ -170,11 +186,11 @@
     <comment>Input validation of entered date Date exceeds maximum allowed</comment>
   </data>
   <data name="FeatureFormExceedsMaximumLength" xml:space="preserve">
-    <value>Maximum characters allowed: {0}</value>
+    <value>Maximum character count: {0}</value>
     <comment>Input validation of entered text exceeds the maximum length of "{0}" characters</comment>
   </data>
   <data name="FeatureFormExceedsMaximumLengthNoRange" xml:space="preserve">
-    <value>Maximum character length exceeded</value>
+    <value>Maximum character count exceeded</value>
     <comment>Input validation of entered text exceeds the maximum length of characters</comment>
   </data>
   <data name="FeatureFormExceedsNumericMaximum" xml:space="preserve">
@@ -214,8 +230,12 @@
     <comment>Input validation of entered date is before the required minimum</comment>
   </data>
   <data name="FeatureFormLessThanMinimumLength" xml:space="preserve">
-    <value>Minimum characters required: {0}</value>
+    <value>Minimum character count: {0}</value>
     <comment>Input validation of entered text must be at least {0} characters long</comment>
+  </data>
+  <data name="FeatureFormLessThanMinimumLengthNoRange" xml:space="preserve">
+    <value>Minimum character count not met</value>
+    <comment>Validation error when the text is too short and the minimum length is unavailable.</comment>
   </data>
   <data name="FeatureFormLessThanNumericMinimum" xml:space="preserve">
     <value>Less than minimum value</value>
@@ -254,7 +274,7 @@
     <comment>Menu text for opening a file attachment on the device</comment>
   </data>
   <data name="FeatureFormOutsideLengthRange" xml:space="preserve">
-    <value>Enter {0} to {1} characters</value>
+    <value>Allowed character count: {0} to {1}</value>
     <comment>Input validation of entered text must be of a length between {0} and {1} characters</comment>
   </data>
   <data name="FeatureFormRemoveAttachmentMenuItem" xml:space="preserve">
@@ -278,7 +298,7 @@
     <comment>The title of the dialog used for renaming feature file attachments</comment>
   </data>
   <data name="FeatureFormSpecificLength" xml:space="preserve">
-    <value>Number of characters required: {0}</value>
+    <value>Required character count: {0}</value>
     <comment>Input validation of entered text must be exactly {0} characters long</comment>
   </data>
   <data name="FeatureFormUtilityAssociationsRemoveAssociation" xml:space="preserve">
@@ -356,6 +376,18 @@
   <data name="FeatureFormUtilityAssociationsContainmentType" xml:space="preserve">
     <value>Containment</value>
     <comment>Association type display name for a containment association.</comment>
+  </data>
+  <data name="FeatureFormUtilityAssociationsJunctionEdgeFromSideType" xml:space="preserve">
+    <value>Junction-edge object connectivity (from side)</value>
+    <comment>Association connecting a junction to the start of an edge object.</comment>
+  </data>
+  <data name="FeatureFormUtilityAssociationsJunctionEdgeMidspanType" xml:space="preserve">
+    <value>Junction-edge object connectivity (midspan)</value>
+    <comment>Association connecting a junction along an edge object, between its endpoints.</comment>
+  </data>
+  <data name="FeatureFormUtilityAssociationsJunctionEdgeToSideType" xml:space="preserve">
+    <value>Junction-edge object connectivity (to side)</value>
+    <comment>Association connecting a junction to the end of an edge object.</comment>
   </data>
   <data name="FeatureFormUtilityAssociationsContentVisibility" xml:space="preserve">
     <value>Content visibility</value>
@@ -469,13 +501,33 @@
     <value>To element</value>
     <comment>Label for the selected associated feature on the add association review screen.</comment>
   </data>
+  <data name="FileSizeBytes" xml:space="preserve">
+    <value>{0} B</value>
+    <comment>File size in bytes. {0} is the localized number.</comment>
+  </data>
+  <data name="FileSizeKilobytes" xml:space="preserve">
+    <value>{0} kB</value>
+    <comment>File size in kilobytes. {0} is the localized number.</comment>
+  </data>
+  <data name="FileSizeMegabytes" xml:space="preserve">
+    <value>{0} MB</value>
+    <comment>File size in megabytes. {0} is the localized number.</comment>
+  </data>
+  <data name="FileSizeGigabytes" xml:space="preserve">
+    <value>{0} GB</value>
+    <comment>File size in gigabytes. {0} is the localized number.</comment>
+  </data>
+  <data name="FileSizeTerabytes" xml:space="preserve">
+    <value>{0} TB</value>
+    <comment>File size in terabytes. {0} is the localized number.</comment>
+  </data>
   <data name="FloorFilterAllFacilities" xml:space="preserve">
     <value>All Sites</value>
     <comment>The label and tooltip shown for the button that is used to navigate to the list of location sites in all facilities when the site browsing view is open</comment>
   </data>
   <data name="FloorFilterAllFloors" xml:space="preserve">
     <value>All Floors</value>
-    <comment>Tooltip on toggle button for togling all floors on and off</comment>
+    <comment>Label and tooltip on the toggle button for showing all floors.</comment>
   </data>
   <data name="FloorFilterBackButton" xml:space="preserve">
     <value>Go Back</value>
@@ -528,6 +580,15 @@
   <data name="PopupViewerPreviousMediaButtonText" xml:space="preserve">
     <value>Previous media</value>
     <comment>Accessible name and tooltip for the button that shows the previous item in a MediaPopupElement with multiple media</comment>
+  </data>
+  <data name="HtmlInvalidMediaUrl" xml:space="preserve">
+    <value>Invalid media URL</value>
+  </data>
+  <data name="HtmlMediaUnavailable" xml:space="preserve">
+    <value>Media not available</value>
+  </data>
+  <data name="OverviewMapLoadError" xml:space="preserve">
+    <value>Map failed to load. Did you forget to set an API key?</value>
   </data>
   <data name="PopupMediaImageLoadError" xml:space="preserve">
     <value>Error loading media</value>
@@ -713,6 +774,30 @@
     <value>Position along line</value>
     <comment>The text for updating the point location along the line.</comment>
   </data>
+  <data name="UtilityNetworkTraceToolFunctionAdd" xml:space="preserve">
+    <value>Add</value>
+    <comment>Name of the trace function that adds network attribute values.</comment>
+  </data>
+  <data name="UtilityNetworkTraceToolFunctionAverage" xml:space="preserve">
+    <value>Average</value>
+    <comment>Name of the trace function that calculates the mean.</comment>
+  </data>
+  <data name="UtilityNetworkTraceToolFunctionCount" xml:space="preserve">
+    <value>Count</value>
+    <comment>Name of the trace function that counts network elements.</comment>
+  </data>
+  <data name="UtilityNetworkTraceToolFunctionMax" xml:space="preserve">
+    <value>Maximum</value>
+    <comment>Name of the trace function that finds the largest value.</comment>
+  </data>
+  <data name="UtilityNetworkTraceToolFunctionMin" xml:space="preserve">
+    <value>Minimum</value>
+    <comment>Name of the trace function that finds the smallest value.</comment>
+  </data>
+  <data name="UtilityNetworkTraceToolFunctionSubtract" xml:space="preserve">
+    <value>Subtract</value>
+    <comment>Name of the trace function that subtracts network attribute values.</comment>
+  </data>
   <data name="UtilityNetworkTraceToolFunctionResults" xml:space="preserve">
     <value>Function results</value>
     <comment>The text for expanding function result collection.</comment>
@@ -808,6 +893,12 @@
   <data name="UtilityNetworkTraceToolRunTrace" xml:space="preserve">
     <value>Run trace</value>
     <comment>The text on button for running the trace.</comment>
+  </data>
+  <data name="UtilityNetworkTraceToolSelectNetwork" xml:space="preserve">
+    <value>Select a utility network</value>
+  </data>
+  <data name="UtilityNetworkTraceToolSelectConfiguration" xml:space="preserve">
+    <value>Select a trace configuration</value>
   </data>
   <data name="UtilityNetworkTraceToolSelectFeatures" xml:space="preserve">
     <value>Select features on map</value>
@@ -1336,7 +1427,6 @@ Navigation</value>
     <value>Start and end of image sequence reached</value>
     <comment>Screen-reader announcement when the current image has neither a previous nor a next image in its sequence.</comment>
   </data>
-  <data name="OrientedImageryViewerClose" xml:space="preserve"><value>Close oriented imagery</value></data>
   <data name="OrientedImageryViewerClosePanel" xml:space="preserve"><value>Close panel</value></data>
   <data name="OrientedImageryViewerOverlays" xml:space="preserve"><value>Overlays</value></data>
   <data name="OrientedImageryViewerMarkers" xml:space="preserve"><value>Markers</value></data>
@@ -1351,18 +1441,7 @@ Navigation</value>
   </data>
   <data name="OrientedImageryViewerMore" xml:space="preserve"><value>More</value></data>
   <data name="OrientedImageryViewerPage" xml:space="preserve"><value>Image {0} of {1}</value></data>
-  <data name="OrientedImageryViewerSelectLayer" xml:space="preserve"><value>Select layer</value></data>
-  <data name="OrientedImagerySampleToggleView" xml:space="preserve">
-    <value>2D/3D</value>
-    <comment>Button in the oriented imagery sample that switches between map and scene views.</comment>
-  </data>
-  <data name="OrientedImagerySampleToggleViewDescription" xml:space="preserve">
-    <value>Switch between 2D map and 3D scene</value>
-    <comment>Accessible description for the oriented imagery sample view switch.</comment>
-  </data>
   <data name="OrientedImageryViewerMarkerSelection" xml:space="preserve"><value>Marker selection</value></data>
-  <data name="OrientedImageryViewerMarkerOption" xml:space="preserve"><value>Marker {0}</value></data>
-  <data name="OrientedImageryViewerMarkerCircle" xml:space="preserve"><value>Circle marker</value></data>
   <data name="OrientedImageryViewerMarkerSquare" xml:space="preserve"><value>Square marker</value></data>
   <data name="OrientedImageryViewerMarkerTriangle" xml:space="preserve"><value>Triangle marker</value></data>
   <data name="OrientedImageryViewerMarkerDiamond" xml:space="preserve"><value>Diamond marker</value></data>
@@ -1372,7 +1451,6 @@ Navigation</value>
   <data name="OrientedImageryViewerModeSelection" xml:space="preserve"><value>Mode Selection</value></data>
   <data name="OrientedImageryViewerOverlaysSelection" xml:space="preserve"><value>Overlays Selection</value></data>
   <data name="OrientedImageryViewerMarkerTools" xml:space="preserve"><value>Marker Tools</value></data>
-  <data name="OrientedImageryViewerOpen" xml:space="preserve"><value>Open oriented imagery</value></data>
   <data name="OrientedImageryViewerOn" xml:space="preserve"><value>On</value></data>
   <data name="OrientedImageryViewerOff" xml:space="preserve"><value>Off</value></data>
   <data name="OrientedImageryViewerSelected" xml:space="preserve"><value>Selected</value></data>
@@ -1385,4 +1463,14 @@ Navigation</value>
   <data name="OrientedImageryViewerImageNavigation" xml:space="preserve"><value>Image navigation</value></data>
   <data name="OrientedImageryViewerImageNavigationHint" xml:space="preserve"><value>Use Left Arrow for the previous image or Right Arrow for the next image.</value></data>
   <data name="OrientedImageryViewerSequenceNavigation" xml:space="preserve"><value>Sequential image navigation</value></data>
+  <data name="MeasureToolbarLength" xml:space="preserve"><value>Length</value></data>
+  <data name="MeasureToolbarArea" xml:space="preserve"><value>Area</value></data>
+  <data name="MeasureToolbarFeature" xml:space="preserve"><value>Feature</value></data>
+  <data name="MeasureToolbarUnits" xml:space="preserve"><value>Units</value></data>
+  <data name="MeasureToolbarUndo" xml:space="preserve"><value>Undo</value></data>
+  <data name="MeasureToolbarRedo" xml:space="preserve"><value>Redo</value></data>
+  <data name="MeasureToolbarClear" xml:space="preserve"><value>Clear</value></data>
+  <data name="MeasureToolbarSelectMode" xml:space="preserve"><value>Toggle a measure mode</value></data>
+  <data name="MeasureToolbarTapFeature" xml:space="preserve"><value>Tap a feature</value></data>
+  <data name="MeasureToolbarTapToSketch" xml:space="preserve"><value>Tap to sketch</value></data>
 </root>

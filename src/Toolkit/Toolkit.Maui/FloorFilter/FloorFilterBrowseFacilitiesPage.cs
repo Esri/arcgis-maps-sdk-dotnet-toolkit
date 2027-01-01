@@ -206,11 +206,11 @@ $@"<ResourceDictionary xmlns=""http://schemas.microsoft.com/dotnet/2021/maui"" x
 
     private void HandleSearchText_Changed(object? sender, TextChangedEventArgs e)
     {
-        if (!string.IsNullOrWhiteSpace(_searchBar.Text))
+        var searchText = _searchBar.Text;
+        if (!string.IsNullOrWhiteSpace(searchText))
         {
-            var simplified = _searchBar.Text.ToLower();
             IList<FloorFacility>? facilitiesList = _isAllSites ? _ff?.AllFacilities : _ff?.SelectedSite?.Facilities?.ToList();
-            var results = facilitiesList?.Where(facility => facility.Name.ToLower().Contains(simplified));
+            var results = facilitiesList?.Where(facility => FloorFilterController.MatchesSearch(facility, searchText));
 
             _filteredListView.ItemsSource = results;
             if (results != null)
