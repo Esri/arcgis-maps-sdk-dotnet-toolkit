@@ -9,7 +9,3 @@ apiRules:
     uidRegex: ^Esri\.ArcGISRuntime\.Toolkit\.Resource
 - exclude:
     uidRegex: ^Esri\.ArcGISRuntime\.Toolkit\.Resource\.Xamarin\.Forms\.Resource
-- exclude:
-    uidRegex: ^Esri\.ArcGISRuntime\.ARToolkit\.Resource
-- exclude:
-    uidRegex: ^Esri\.ArcGISRuntime\.ARToolkit\.Resource\.Xamarin\.Forms\.Resource

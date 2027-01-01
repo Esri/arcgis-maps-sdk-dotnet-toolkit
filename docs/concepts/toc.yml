@@ -9,8 +9,6 @@
   items:
   - name: List of controls
     href: ../controls.md
-  - name: Augmented Reality View
-    href: ../ar.md
   - name: Basemap Gallery
     href: ../basemap-gallery.md
   - name: Bookmarks View
