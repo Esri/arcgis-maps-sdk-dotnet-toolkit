@@ -215,7 +215,7 @@
                             </StackPanel>
 
                         <Grid DataContext="{TemplateBinding CurrentItem}" Grid.Column="1" Grid.Row="1">
-                            <primitives:PopupMediaView x:Name="CurrentMediaView" PopupMedia="{Binding}" Margin="0,5" IsTabStop="False"/>
+                            <primitives:PopupMediaView x:Name="CurrentMediaView" PopupMedia="{Binding}" Margin="0,5" MaxHeight="470" IsTabStop="False"/>
                             <primitives:AccessibleTextBlock Text="{internal:LocalizedString Key=PopupMediaImageLoadError}" FontSize="{internal:TextScaledFontSize FontSize=12}" Foreground="Red"
                                                             AutomationProperties.Name="{internal:LocalizedString Key=PopupMediaImageLoadError}" IsAccessible="{Binding HasImageError, ElementName=CurrentMediaView}"
                                        VerticalAlignment="Center"
