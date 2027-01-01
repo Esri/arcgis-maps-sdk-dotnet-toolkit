@@ -38,7 +38,7 @@ jobs:
       uses: microsoft/setup-msbuild@v3
     
     - name: "Update windows SDK"
-      uses: fbactions/setup-winsdk@v1
+      uses: fbactions/setup-winsdk@v2
       with:
         winsdk-build-version: 19041
         
@@ -55,7 +55,7 @@ jobs:
 #       msbuild /restore /t:Build src/Esri.ArcGISRuntime.ARToolkit.sln /p:Configuration=Release
       
     - name: Upload artfacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: NuGet Packages
         path: Output/NuGet/Release
@@ -70,7 +70,7 @@ jobs:
 
     steps:
     - name: Download NuGet packages
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v8
       with:
         name: NuGet Packages
         path: Output/NuGet/Release
