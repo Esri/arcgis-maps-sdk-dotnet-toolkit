@@ -69,6 +69,17 @@ namespace Esri.ArcGISRuntime.Toolkit.UI.Controls
 
             if (Symbol == null)
             {
+#if WPF
+                if (DesignTime.IsDesignMode)
+                {
+                    var marker = new EllipseGeometry(new Point(10, 10), 9, 9);
+                    img.Source = new DrawingImage(new GeometryDrawing(Brushes.DodgerBlue, new Pen(Brushes.MidnightBlue, 2), marker));
+                    img.MaxWidth = 20;
+                    img.MaxHeight = 20;
+                    return;
+                }
+#endif
+
                 img.Source = null;
                 img.MaxWidth = 0;
                 img.MaxHeight = 0;
